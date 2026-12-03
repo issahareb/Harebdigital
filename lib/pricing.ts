@@ -17,19 +17,19 @@ export const HOSTING_MONTHLY_PRICE = 39.99
 
 export const WEBSITE_PACKAGE: Record<HdLang, { scope: string; timeline: string; extras: string }> = {
   de: {
-    scope: 'Enthalten sind bis zu fünf Inhaltsseiten, zusätzlich Impressum und Datenschutz mit von dir bereitgestellten Rechtstexten, sowie zwei gebündelte Korrekturrunden am vereinbarten Entwurf.',
+    scope: 'Enthalten sind Impressum und Datenschutz mit von dir bereitgestellten Rechtstexten sowie zwei gebündelte Korrekturrunden am vereinbarten Entwurf.',
     timeline: 'Die Umsetzung dauert etwa vier bis fünf Wochen ab vollständiger Bereitstellung der Inhalte und Abstimmung des Projektumfangs. Den konkreten Starttermin vereinbaren wir gemeinsam.',
-    extras: 'Zusätzliche Seiten, weitere Korrekturrunden, Buchungsfunktionen, Verwaltungsbereiche, Schnittstellen und KI-Telefonie werden separat angeboten.',
+    extras: 'Weitere Korrekturrunden, Buchungsfunktionen, Verwaltungsbereiche, Schnittstellen und KI-Telefonie werden separat angeboten.',
   },
   en: {
-    scope: 'Includes up to five content pages, plus legal notice and privacy pages using legal texts supplied by you, and two consolidated revision rounds on the agreed design.',
+    scope: 'Includes legal notice and privacy pages using legal texts supplied by you, and two consolidated revision rounds on the agreed design.',
     timeline: 'Delivery takes approximately four to five weeks once all content is provided and the project scope is agreed. We agree on the actual start date together.',
-    extras: 'Additional pages, further revision rounds, booking features, administration areas, integrations and AI phone assistance are quoted separately.',
+    extras: 'Further revision rounds, booking features, administration areas, integrations and AI phone assistance are quoted separately.',
   },
   es: {
-    scope: 'Incluye hasta cinco páginas de contenido, además del aviso legal y la política de privacidad con textos legales facilitados por ti, y dos rondas de revisiones agrupadas del diseño acordado.',
+    scope: 'Incluye el aviso legal y la política de privacidad con textos legales facilitados por ti, y dos rondas de revisiones agrupadas del diseño acordado.',
     timeline: 'La realización tarda aproximadamente de cuatro a cinco semanas a partir de la entrega completa de los contenidos y del acuerdo sobre el alcance. Acordamos juntos la fecha de inicio.',
-    extras: 'Las páginas adicionales, otras rondas de revisión, funciones de reserva, áreas de administración, integraciones y asistencia telefónica con IA se presupuestan por separado.',
+    extras: 'Otras rondas de revisión, funciones de reserva, áreas de administración, integraciones y asistencia telefónica con IA se presupuestan por separado.',
   },
 }
 

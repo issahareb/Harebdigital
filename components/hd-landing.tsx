@@ -18,6 +18,8 @@ import { Disclosure } from './disclosure'
 import { HomeDemo } from './home-demos'
 import { ProjectConfigurator } from './interactive-studio'
 import { Glide, PageTransition } from './page-transition'
+import { AutoplayVideo } from './autoplay-video'
+import { TENSA_GATE_URL } from './tensa-case'
 
 function Lines({ text }: { text: string }) {
   return <>{text.split('\n').map((line, i) => <span className="heading-line" key={i}>{line}</span>)}</>
@@ -156,18 +158,27 @@ export function HdLanding({ lang }: { lang: HdLang }) {
                   </div>
                 </div>
               </article>
+              <article className="work-feature work-feature-reverse">
+                <Link href={h.work.tensa.href} transitionTypes={['nav-forward']} className="work-feature-visual" aria-label={h.work.tensa.case}>
+                  <ViewTransition name="project-tensa" share="morph" default="none">
+                    <div className="work-feature-screen">
+                      <AutoplayVideo poster="/projekte/tensa/launch-poster.webp" width={884} height={438} aria-label={h.work.tensa.video}>
+                        <source src="/projekte/tensa/launch-einblick.mp4" type="video/mp4" />
+                      </AutoplayVideo>
+                    </div>
+                  </ViewTransition>
+                </Link>
+                <div className="work-feature-copy">
+                  <h3>TENSA</h3>
+                  <p>{h.work.tensa.text}</p>
+                  <ul className="tag-list">{h.work.tensa.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+                  <div className="work-links">
+                    <Link className="text-link" href={h.work.tensa.href} transitionTypes={['nav-forward']}>{h.work.tensa.case}<ArrowUpRight size={16} aria-hidden /></Link>
+                    <a className="text-link" href={TENSA_GATE_URL} data-track-id="hd-landing-tensa-site">{h.work.tensa.site}<ArrowUpRight size={16} aria-hidden /></a>
+                  </div>
+                </div>
+              </article>
               <ul className="work-list">
-                <li>
-                  <Link href={h.work.tensa.href} transitionTypes={['nav-forward']} className="work-row">
-                    <ViewTransition name="project-tensa" share="morph" default="none">
-                      <Image src="/projekte/tensa/launch-poster.webp" alt="" width={884} height={438} sizes="(max-width: 700px) 40vw, 220px" />
-                    </ViewTransition>
-                    <span className="work-row-title">TENSA</span>
-                    <span className="work-row-meta">{h.work.tensa.meta}</span>
-                    <span className="work-row-text">{h.work.tensa.text}</span>
-                    <ArrowUpRight size={20} aria-hidden />
-                  </Link>
-                </li>
                 <li>
                   <div className="work-row">
                     <Image src="/projekte/guardiangrid-login.jpg" alt="" width={1280} height={800} sizes="(max-width: 700px) 40vw, 220px" />
