@@ -30,7 +30,21 @@
 .category-list { display: grid; }
 
 .disclosure { position: relative; }
-.disclosure:not([data-ready]) > .disclosure-panel { display: none; }
+.disclosure:not([data-ready]) .disclosure-panel { display: none; }
+/* Aufklappen: die Zeile wächst von 0 auf die Höhe des Inhalts. Nachgeladene
+   Demos verlängern die Zielhöhe einfach mit. */
+.disclosure-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-move) var(--ease-morph);
+}
+.disclosure[data-open='true'] > .disclosure-body { grid-template-rows: 1fr; }
+.disclosure-body > .disclosure-panel { min-height: 0; }
+.disclosure[data-animating] > .disclosure-body > .disclosure-panel { overflow: clip; }
+/* Geschlossen trägt der Bereich keinen Leerraum. */
+.disclosure[data-open='false']:not([data-animating]) > .disclosure-body > .disclosure-panel { padding-block: 0; }
+.disclosure-panel > * { transition: opacity var(--duration-enter) var(--ease-morph), translate var(--duration-move) var(--ease-morph); }
+.disclosure[data-open='false'] .disclosure-panel > * { opacity: 0; translate: 0 -10px; }
 .disclosure-heading { margin: 0; font: inherit; }
 .disclosure-heading > button {
   display: grid;
@@ -52,7 +66,14 @@
   padding: clamp(26px, 3vw, 40px) 0 clamp(30px, 3.4vw, 44px);
 }
 .category + .category { margin-top: 0; }
-.category { --bleed: clamp(16px, 2.6vw, 40px); }
+.category {
+  --bleed: clamp(16px, 2.6vw, 40px);
+  transition:
+    background-color var(--duration-move) var(--ease-morph),
+    border-radius var(--duration-move) var(--ease-morph),
+    padding var(--duration-move) var(--ease-morph),
+    margin var(--duration-move) var(--ease-morph);
+}
 /* Geöffnet wächst die Fläche nach außen, der Inhalt bleibt, wo er ist. */
 .category[data-open='true'] {
   background: #e9e8df;
@@ -228,6 +249,9 @@ a.work-row:hover .work-row-title { text-decoration: underline; text-underline-of
   .together-faq { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .category,
+  .disclosure-body,
+  .disclosure-panel > *,
   .disclosure-toggle svg,
   .work-feature-desktop,
   .work-feature-mobile { transition: none; }

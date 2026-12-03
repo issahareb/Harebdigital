@@ -1,6 +1,6 @@
 'use client'
 
-import { startTransition, useEffect, useId, useLayoutEffect, useRef, useState, ViewTransition } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { Plus } from 'lucide-react'
 
 type Props = {
@@ -22,7 +22,10 @@ type Props = {
 
 /* Ein Bereich, der sich an Ort und Stelle öffnet. Der Inhalt bleibt im HTML
    (hidden="until-found"), damit Google ihn liest und die Seitensuche des
-   Browsers ihn findet und von selbst aufklappt. */
+   Browsers ihn findet und von selbst aufklappt.
+   Das Aufklappen ist eine lokale CSS-Animation (Grid-Zeile 0fr zu 1fr) und
+   kein seitenweiter View Transition: Safari setzt das Standbild der
+   angehefteten Kopfzeile sonst an die falsche Stelle und sie blinkt weg. */
 export function Disclosure({ id, className = '', title, summary, aside, children, lazy, headingLevel = 'h3', moreLabel, lessLabel }: Props) {
   const [open, setOpen] = useState(false)
   const panel = useRef<HTMLDivElement>(null)
@@ -43,7 +46,7 @@ export function Disclosure({ id, className = '', title, summary, aside, children
       const link = (event.target as Element | null)?.closest?.('a[href]')
       if (!link) return
       const url = new URL(link.getAttribute('href') ?? '', window.location.href)
-      if (url.pathname === window.location.pathname && url.hash === `#${id}`) startTransition(() => setOpen(true))
+      if (url.pathname === window.location.pathname && url.hash === `#${id}`) setOpen(true)
     }
     document.addEventListener('click', fromLink)
     const node = panel.current
@@ -58,35 +61,57 @@ export function Disclosure({ id, className = '', title, summary, aside, children
 
   // React rendert hidden nur als Ja/Nein. until-found setzen wir deshalb
   // selbst, sobald die Seite läuft. Bis dahin verbirgt CSS den Inhalt.
+  // Beim Schließen bleibt der Inhalt sichtbar, bis die Animation fertig ist.
+  const first = useRef(true)
   useLayoutEffect(() => {
     const node = panel.current
-    if (!node) return
-    if (open) node.removeAttribute('hidden')
-    else node.setAttribute('hidden', 'until-found')
-    node.closest('.disclosure')?.setAttribute('data-ready', '')
+    const article = node?.closest<HTMLElement>('.disclosure')
+    if (!node || !article) return
+    article.setAttribute('data-ready', '')
+    const animated = !first.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    first.current = false
+    if (open) {
+      node.removeAttribute('hidden')
+      if (!animated) return
+    } else if (!animated) {
+      node.setAttribute('hidden', 'until-found')
+      return
+    }
+    article.setAttribute('data-animating', '')
+    const body = node.parentElement!
+    const done = (event?: TransitionEvent) => {
+      if (event && (event.target !== body || event.propertyName !== 'grid-template-rows')) return
+      body.removeEventListener('transitionend', done)
+      clearTimeout(fallback)
+      article.removeAttribute('data-animating')
+      if (!open) node.setAttribute('hidden', 'until-found')
+    }
+    const fallback = window.setTimeout(done, 700)
+    body.addEventListener('transitionend', done)
+    return () => { body.removeEventListener('transitionend', done); clearTimeout(fallback) }
   }, [open])
 
-  const toggle = () => startTransition(() => setOpen(value => !value))
+  const toggle = () => setOpen(value => !value)
 
   return (
-    <ViewTransition update="unfold" default="none">
-      <article id={id} className={`disclosure ${className}`} data-open={open}>
-        <Heading className="disclosure-heading">
-          <button type="button" aria-expanded={open} aria-controls={panelId} onClick={toggle} data-track-id={`disclosure-${id}`}>
-            <span className="disclosure-title">{title}</span>
-            {summary && <span className="disclosure-summary">{summary}</span>}
-            <span className="disclosure-toggle">
-              <span className="disclosure-toggle-label">{open ? lessLabel : moreLabel}</span>
-              <Plus size={18} strokeWidth={1.6} aria-hidden />
-            </span>
-          </button>
-        </Heading>
-        {aside}
+    <article id={id} className={`disclosure ${className}`} data-open={open}>
+      <Heading className="disclosure-heading">
+        <button type="button" aria-expanded={open} aria-controls={panelId} onClick={toggle} data-track-id={`disclosure-${id}`}>
+          <span className="disclosure-title">{title}</span>
+          {summary && <span className="disclosure-summary">{summary}</span>}
+          <span className="disclosure-toggle">
+            <span className="disclosure-toggle-label">{open ? lessLabel : moreLabel}</span>
+            <Plus size={18} strokeWidth={1.6} aria-hidden />
+          </span>
+        </button>
+      </Heading>
+      {aside}
+      <div className="disclosure-body">
         <div ref={panel} id={panelId} className="disclosure-panel">
           {children}
           {open && lazy}
         </div>
-      </article>
-    </ViewTransition>
+      </div>
+    </article>
   )
 }

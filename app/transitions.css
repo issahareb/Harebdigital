@@ -97,19 +97,7 @@
   object-position: left top;
 }
 
-/* Aufklappen: die Fläche wächst und gibt ihren Inhalt frei, statt aufzuspringen.
-   Was darunter liegt, gleitet mit. */
-::view-transition-group(.unfold) {
-  overflow: clip;
-  animation-duration: var(--duration-move);
-  animation-timing-function: var(--ease-morph);
-}
-::view-transition-old(.unfold),
-::view-transition-new(.unfold) {
-  height: auto;
-  animation-duration: var(--duration-enter);
-  animation-timing-function: var(--ease-morph);
-}
+/* Abschnitte, die bei einem Seitenwechsel ihre Lage ändern, gleiten mit. */
 ::view-transition-group(.glide) {
   animation-duration: var(--duration-move);
   animation-timing-function: var(--ease-morph);
