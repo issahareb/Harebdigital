@@ -66,7 +66,8 @@ function CalendarPicker({ value, today, onChange }: { value: string; today: Date
 const exampleCustomer = { name: 'Alex Beispiel', email: 'alex@example.com', phone: '0201 123456', address: 'Beispielstraße 12, 45127 Essen', note: 'Die Küchenarmatur soll ausgetauscht werden.' }
 type CustomerField = keyof typeof exampleCustomer
 
-export function HandwerkerDemo() {
+export function HandwerkerDemo({ embedded = false }: { embedded?: boolean }) {
+  const Title = embedded ? 'h4' : 'h2'
   const [today, setToday] = useState<Date | null>(null)
   const [step, setStep] = useState(0)
   const [venue, setVenue] = useState<'customer' | 'business'>('customer')
@@ -128,7 +129,7 @@ export function HandwerkerDemo() {
   const reset = () => { setStage(-1); setStep(0); setVenue('customer'); setDate(''); setTime(''); setError(''); setToday(new Date()); editedFields.current.clear(); clearedFields.current.clear(); setCustomer(exampleCustomer) }
 
   return <section id="handwerker-demo" className={`${s.section} ${s.bookingSection} wrap section-space`} aria-labelledby="booking-demo-title" data-thread-stop data-track-section="handwerker-demo">
-    <div className="section-heading"><div><span className="eyebrow">Vom Klick zum geordneten Termin</span><h2 id="booking-demo-title">Du machst dein Handwerk.<br />Deine Website den Termin.</h2></div><p>Spiele eine Buchung durch. Sieh direkt, wie aus einer Auswahl ein geplanter Einsatz wird.</p></div>
+    <div className="section-heading"><div>{!embedded && <span className="eyebrow">Vom Klick zum geordneten Termin</span>}<Title id="booking-demo-title" className={embedded ? 'demo-title' : undefined}>Du machst dein Handwerk.<br />Deine Website den Termin.</Title></div><p>Spiele eine Buchung durch. Sieh direkt, wie aus einer Auswahl ein geplanter Einsatz wird.</p></div>
     <div className={s.demoNotice}><span className={s.liveLabel}><i />Interaktive Demo</span><p>Keine echte Buchung. Keine E-Mail wird versendet. Nutze die Beispieldaten; Eingaben werden nicht gespeichert.</p></div>
     <div className={s.bookingGrid}>
       <form ref={form} onSubmit={next} className={s.bookingForm} data-demo-form="true" data-track-ignore noValidate aria-busy={busy}>

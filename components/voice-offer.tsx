@@ -41,15 +41,17 @@ export function VoiceOffer({ lang, compact = false }: { lang: HdLang; compact?: 
   const [channel, setChannel] = useState<'dashboard' | 'mail' | 'both'>('dashboard')
   const [selectedRequest, setSelectedRequest] = useState<number | null>(null)
   const icons = [SlidersHorizontal, LayoutDashboard, Mail]
-  return <section id="ki-telefonie" className={`${styles.section} wrap section-space`} aria-labelledby="ki-telefonie-title" data-track-section="ki-telefonie">
+  const Title = compact ? 'h4' : 'h2'
+  const Feature = compact ? 'h5' : 'h3'
+  return <section id="ki-telefonie" className={`${styles.section} wrap section-space`} aria-labelledby="ki-telefonie-title" data-track-section="ki-telefonie" data-embedded={compact || undefined}>
     <div className={styles.shell}>
       <div className={styles.copy}>
-        <span className={styles.eyebrow}>{t.label}</span>
-        <h2 id="ki-telefonie-title">{t.title}</h2>
+        {!compact && <span className={styles.eyebrow}>{t.label}</span>}
+        <Title id="ki-telefonie-title" className={compact ? 'demo-title' : undefined}>{t.title}</Title>
         <p className={styles.intro}>{compact ? (lang === 'de' ? 'Anrufe annehmen. Anliegen verstehen. Rückrufe für dich vorbereiten.' : t.features[0][1]) : t.intro}</p>
-        {<ul className={styles.features}>{t.features.map(([title, detail], i) => { const Icon = icons[i]; return <li key={title}><Icon size={20} strokeWidth={1.5} /><div><h3>{title}</h3><p>{detail}</p></div></li> })}</ul>}
+        {<ul className={styles.features}>{t.features.map(([title, detail], i) => { const Icon = icons[i]; return <li key={title}><Icon size={20} strokeWidth={1.5} /><div><Feature>{title}</Feature><p>{detail}</p></div></li> })}</ul>}
         <Link className={styles.cta} href={`${localizedPath(lang, '/kontakt/')}?leistung=automatisierung&angebot=ki-telefonie`} data-track-id="voice-business-enquiry">{t.cta}<ArrowUpRight size={19} /></Link>
-        {compact ? <Link className={styles.more} href={`${localizedPath(lang, '/zusammenarbeit/')}#ki-telefonie`}>{lang === 'de' ? 'Mehr erfahren' : lang === 'en' ? 'Learn more' : 'Saber más'}<ArrowUpRight size={17} aria-hidden /></Link> : <p className={styles.scope}>{t.scope}</p>}
+        {compact ? <Link className={styles.more} href={`${localizedPath(lang, '/zusammenarbeit/')}#ki-telefonie`}>{lang === 'de' ? 'KI-Telefonie im Detail' : lang === 'en' ? 'AI phone assistant in detail' : 'Asistente telefónico IA en detalle'}<ArrowUpRight size={17} aria-hidden /></Link> : <p className={styles.scope}>{t.scope}</p>}
       </div>
       <div className={styles.experience}>
         <div className={styles.dashboard}>

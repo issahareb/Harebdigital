@@ -53,18 +53,20 @@ function SitePreview({ goal, design = 0, device = 'desktop', accent = true, name
   </div>
 }
 
-export function GoalExperience() {
+/** embedded: steht in einem aufgeklappten Bereich der Startseite. Dann ohne eigene Kapitelzeile und mit kleinerem Titel. */
+export function GoalExperience({ embedded = false }: { embedded?: boolean }) {
   const [goal, setGoal] = useState<Goal>('anfragen')
+  const Title = embedded ? 'h4' : 'h2'
   return <section id="website-erleben" className={`${s.section} wrap section-space`} aria-labelledby="experience-title" data-track-section="website-erleben" data-thread-stop>
-    <div className={s.sectionTop}><span className="eyebrow">Deine Website kann mehr.</span><span className={s.liveLabel}><i />Antippen & ausprobieren</span></div>
+    <div className={s.sectionTop}>{!embedded && <span className="eyebrow">Deine Website kann mehr.</span>}<span className={s.liveLabel}><i />Antippen & ausprobieren</span></div>
     <div className={s.experienceGrid}>
-      <div className={s.experienceCopy}><h2 id="experience-title">Was soll deine Website<br />{' '}für dich erledigen<span>?</span></h2><p>Du wählst das Ziel. Dein Auftritt nimmt Form an.</p>
+      <div className={s.experienceCopy}><Title id="experience-title" className={embedded ? 'demo-title' : undefined}>Was soll deine Website<br />{' '}für dich erledigen<span>?</span></Title><p>Du wählst das Ziel. Dein Auftritt nimmt Form an.</p>
         <div className={s.goalChoices} aria-label="Ziel deiner Website">{goals.map((item, index) => <button key={item.value} type="button" aria-pressed={goal === item.value} onClick={() => setGoal(item.value)} data-track-id={`experience-goal-${item.value}`}><span>0{index + 1}</span>{item.label}<ArrowUpRight size={19} /></button>)}</div>
         <p className={s.quiet}>Bedienbares Beispielkonzept. Dein Projekt bekommt seinen eigenen Charakter.</p>
       </div>
       <div className={s.previewStage}><SitePreview goal={goal} /><span className={s.stageCaption} aria-live="polite"><Check size={14} />{goals.find(item => item.value === goal)?.label}<span>Deine Auswahl verändert die Vorschau.</span></span></div>
     </div>
-    <a className={s.nextChapter} href="#handwerker-demo">Und was passiert nach dem Klick?<ArrowDown size={17} /></a>
+    {!embedded && <a className={s.nextChapter} href="#handwerker-demo">Und was passiert nach dem Klick?<ArrowDown size={17} /></a>}
   </section>
 }
 

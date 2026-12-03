@@ -232,3 +232,8 @@ a.work-row:hover .work-row-title { text-decoration: underline; text-underline-of
   .work-feature-desktop,
   .work-feature-mobile { transition: none; }
 }
+
+/* Demos in einem aufgeklappten Bereich: Titel eine Stufe unter dem Bereichstitel */
+.disclosure-demo .demo-title { font-size: clamp(26px, 2.6vw, 38px); line-height: 1.1; letter-spacing: -.045em; font-weight: 500; margin: 0 0 14px; white-space: pre-line; }
+.disclosure-demo .demo-title > span { color: #526726; }
+.disclosure-demo .section-heading { align-items: end; }

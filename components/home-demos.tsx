@@ -13,8 +13,8 @@ const IntroOffer = dynamic(() => import('./intro-offer').then(m => m.IntroOffer)
 export function HomeDemo({ name, lang }: { name: 'goal' | 'booking' | 'voice' | 'offers'; lang: HdLang }) {
   return (
     <div className="disclosure-demo">
-      {name === 'goal' && <GoalExperience />}
-      {name === 'booking' && <HandwerkerDemo />}
+      {name === 'goal' && <GoalExperience embedded />}
+      {name === 'booking' && <HandwerkerDemo embedded />}
       {name === 'voice' && <VoiceOffer lang={lang} compact />}
       {name === 'offers' && <IntroOffer bare />}
     </div>
