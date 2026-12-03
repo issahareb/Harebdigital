@@ -31,10 +31,10 @@ export function TaxiPerformanceCase() {
           <caption className={styles.visuallyHidden}>{mode === 'mobile' ? 'Mobile' : 'Desktop'}: Median aus je drei Lighthouse-Läufen</caption>
           <thead><tr><th scope="col">Messwert</th><th scope="col">Vorher</th><th scope="col">Nachher</th></tr></thead>
           <tbody>{metrics.map(metric => <tr key={metric.key}><th scope="row">{metric.label}</th><td>{metric.format(result.before[metric.key].median)}</td><td>{metric.format(result.after[metric.key].median)}</td></tr>)}</tbody>
-        </table><p className={styles.range}>Performance-Spannweite: vorher {result.before.performance.min}–{result.before.performance.max}, nachher {result.after.performance.min}–{result.after.performance.max}.</p></div>
+        </table><p className={styles.range}>Performance-Spannweite: vorher {result.before.performance.min} bis {result.before.performance.max}, nachher {result.after.performance.min} bis {result.after.performance.max}.</p></div>
       })}
     </div>
-    <p className={styles.note}>Barrierefreiheit, Best Practices und SEO: in allen TaxiBB-Läufen dieser Serie jeweils 100 Punkte. 90–100 Performance-Punkte auf Mobile bleiben ein Ziel; die gemessenen Werte stehen oben.</p>
+    <p className={styles.note}>Barrierefreiheit, Best Practices und SEO: in allen TaxiBB-Läufen dieser Serie jeweils 100 Punkte. 90 bis 100 Performance-Punkte auf Mobile bleiben ein Ziel; die gemessenen Werte stehen oben.</p>
     <details className={styles.method}><summary>So wurde gemessen</summary>
       <p>Am {series.localDate} mit Lighthouse {series.lighthouseVersions.join(', ')} und Chromium 134: drei Läufe je Geräteprofil vor und nach der Änderung, nacheinander, mit frischen Browserprofilen und den Standardprofilen für Mobile und Desktop. Die Startseite wurde jeweils über https://www.taxibbessen.de/ aufgerufen. Die Tabelle zeigt den Median, also den mittleren der drei Werte.</p>
       <p>Die Messungen stammen aus derselben Cloud-Testumgebung mit Netzwerkproxy und simulierter Drosselung. Gerät, Netzwerk und Serverantwort können andere Ergebnisse liefern. Das sind Labormessungen, keine Besucherdaten. TBT ersetzt keinen im Alltag gemessenen INP. „Vorher“ bezieht sich auf diese Optimierungsrunde, nicht auf den ursprünglichen Relaunch.</p>

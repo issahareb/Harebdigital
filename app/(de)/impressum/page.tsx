@@ -4,7 +4,7 @@ import { marke } from '@/lib/marke'
 import { sprache } from '@/lib/sprache'
 
 export const metadata: Metadata = {
-  title: `Impressum — ${marke.name}`,
+  title: `Impressum | ${marke.name}`,
   description: `Impressum und Anbieterkennzeichnung von ${marke.name}.`,
   alternates: { canonical: '/impressum/' },
   // Rechtstexte gehören nicht in den Index — sie sollen niemanden anziehen.

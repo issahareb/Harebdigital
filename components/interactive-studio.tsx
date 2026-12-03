@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Menu, Monitor, Smartphone, X } from 'lucide-react'
 import Link from 'next/link'
@@ -108,58 +108,4 @@ export function ProjectConfigurator() {
       <div className={s.wizardActions}>{step > 0 && <button type="button" className={s.backButton} onClick={() => setStep(step - 1)}>Zurück</button>}{step < 2 ? <button type="button" className="button" onClick={() => setStep(step + 1)}>Weiter<ArrowRight size={17} /></button> : <Link href={`/kontakt/?leistung=${goal === 'verkaufen' ? 'webanwendungen' : 'neue-website'}&projekt=${encodeURIComponent(brief)}`} className="button" data-track-id="project-configurator-enquire">Projekt besprechen<ArrowUpRight size={18} /></Link>}</div>
     </div><div className={s.configResult}><span className="eyebrow">Dein Projekt / Live-Vorschau</span><SitePreview goal={goal} industry={industry} name={`${industryName.toUpperCase()} / DEIN AUFTRITT`} /><div className={s.brief} aria-live="polite"><span>{industryName}</span><strong>{goalName}</strong><p>{selected.join(' · ') || 'Funktionen legen wir gemeinsam fest.'}</p></div><p className={s.quiet}>Deine Auswahl wird in die Anfrage übernommen. Du kannst dort alles ergänzen und selbst absenden.</p></div></div>
   </section>
-}
-
-/** One passive, rAF-batched scroll listener. No continuous render loop or scroll interception. */
-export function ExperienceThread() {
-  const root = useRef<SVGSVGElement>(null)
-  const path = useRef<SVGPathElement>(null)
-  const light = useRef<SVGPathElement>(null)
-  const dot = useRef<SVGCircleElement>(null)
-  useEffect(() => {
-    const svg = root.current, line = path.current, glow = light.current, point = dot.current
-    const main = document.querySelector<HTMLElement>('.home-compact')
-    if (!svg || !line || !glow || !point || !main) return
-    const stops = [...main.querySelectorAll<HTMLElement>('[data-thread-stop]')]
-    const preference = matchMedia('(prefers-reduced-motion: reduce)')
-    let frame = 0, length = 0, start = 0, height = 0
-    let touchTimer: ReturnType<typeof setTimeout> | undefined
-    const respond = (event: PointerEvent) => {
-      if (preference.matches || !(event.target instanceof Element) || !event.target.closest('[data-thread-stop]')) return
-      svg.dataset.touched = 'true'
-      clearTimeout(touchTimer)
-      touchTimer = setTimeout(() => { delete svg.dataset.touched }, 500)
-    }
-    const draw = () => {
-      frame = 0
-      if (document.hidden || !height) return
-      const progress = Math.max(0, Math.min(1, (scrollY + innerHeight * 0.55 - start) / height))
-      glow.style.strokeDasharray = `${length}`
-      glow.style.strokeDashoffset = `${length * (1 - (preference.matches ? 1 : progress))}`
-      const at = line.getPointAtLength(length * progress)
-      point.setAttribute('cx', String(at.x)); point.setAttribute('cy', String(at.y))
-      svg.style.setProperty('--thread-opacity', preference.matches ? '.4' : '.85')
-    }
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(draw) }
-    const measure = () => {
-      if (stops.length < 2) return
-      start = scrollY + stops[0].getBoundingClientRect().top
-      height = stops[stops.length - 1].getBoundingClientRect().bottom + scrollY - start
-      svg.style.top = `${stops[0].offsetTop}px`; svg.style.height = `${height}px`
-      svg.setAttribute('viewBox', `0 0 32 ${height}`)
-      const points = stops.map((stop, index) => ({ x: index % 2 ? 21 : 10, y: scrollY + stop.getBoundingClientRect().top - start + 30 }))
-      const d = points.map((at, index) => index === 0 ? `M ${at.x} ${at.y}` : `C ${points[index - 1].x} ${points[index - 1].y + (at.y - points[index - 1].y) / 2} ${at.x} ${at.y - (at.y - points[index - 1].y) / 2} ${at.x} ${at.y}`).join(' ')
-      line.setAttribute('d', d); glow.setAttribute('d', d); length = line.getTotalLength(); schedule()
-    }
-    const observer = new ResizeObserver(measure)
-    observer.observe(main)
-    window.addEventListener('scroll', schedule, { passive: true })
-    window.addEventListener('resize', measure)
-    preference.addEventListener('change', schedule)
-    document.addEventListener('visibilitychange', schedule)
-    main.addEventListener('pointerdown', respond, { passive: true })
-    measure()
-    return () => { cancelAnimationFrame(frame); clearTimeout(touchTimer); observer.disconnect(); window.removeEventListener('scroll', schedule); window.removeEventListener('resize', measure); preference.removeEventListener('change', schedule); document.removeEventListener('visibilitychange', schedule); main.removeEventListener('pointerdown', respond) }
-  }, [])
-  return <svg ref={root} className={s.thread} aria-hidden="true" preserveAspectRatio="none" style={{ '--thread-opacity': 0 } as CSSProperties}><path ref={path} className={s.threadBase} /><path ref={light} className={s.threadLight} /><circle ref={dot} r="4" className={s.threadPoint} /></svg>
 }

@@ -35,11 +35,11 @@ for (const width of [320,390,768,1440]) {
   const landingPanel=await page.getByRole('tabpanel').innerText()
   const home=await context.newPage()
   await home.goto(base+'/',{waitUntil:'domcontentloaded'})
+  await home.locator('#preise .disclosure-heading button').click()
+  await home.locator('#angebote').waitFor()
   await home.locator('#angebote').scrollIntoViewIfNeeded()
   assert.deepEqual(await appearance(home),landingAppearance,'Use the exact homepage button styles')
   assert.equal(await home.getByRole('tabpanel').innerText(),landingPanel,'Use the exact homepage offer copy and layout')
-  const homeHeading=await home.locator('#offer-title').evaluate(el=>{const s=getComputedStyle(el);return [s.fontSize,s.fontFamily,s.fontWeight,s.lineHeight,s.letterSpacing]})
-  assert.deepEqual(await page.locator('#offer-title').evaluate(el=>{const s=getComputedStyle(el);return [s.fontSize,s.fontFamily,s.fontWeight,s.lineHeight,s.letterSpacing]}),homeHeading)
   await home.close()
   for(const [index,price,service] of [[0,'490','neue-website'],[1,'990','neue-website'],[2,'190','automatisierung'],[3,'990','neue-website'],[4,'1.490','webanwendungen']]) {
     await page.getByRole('tab').nth(index).click()

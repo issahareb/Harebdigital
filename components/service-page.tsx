@@ -6,6 +6,7 @@ import { SeoProof } from './seo-proof'
 import { ServiceDecisionDetails } from './service-decision-details'
 import { WebdesignDetails } from './webdesign-details'
 import Link from 'next/link'
+import { ViewTransition } from 'react'
 import { ServiceVisual } from './service-visual'
 import { notFound } from 'next/navigation'
 import { ArrowUpRight } from 'lucide-react'
@@ -60,16 +61,16 @@ export function ServicePage({ lang, slug }: { lang: HdLang; slug: string }) {
     <HdUnterseite lang={lang} motiv className={lang === 'de' && i === 0 ? 'website-landing-page' : ''}>
       {lang === 'de' && i === 0 ? <WebsiteLanding /> : <>
       <nav className="breadcrumbs" aria-label={t.breadcrumb}>
-        <Link data-track-id="service-page-link-1" href={localizedPath(lang)}>{t.home}</Link>
+        <Link data-track-id="service-page-link-1" href={localizedPath(lang)} transitionTypes={['nav-back']}>{t.home}</Link>
         <span aria-hidden="true">/</span>
-        <Link data-track-id="service-page-link-2" href={`${localizedPath(lang)}#leistungen`}>{t.nav[1]}</Link>
+        <Link data-track-id="service-page-link-2" href={`${localizedPath(lang)}#leistungen`} transitionTypes={['nav-back']}>{t.nav[1]}</Link>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{t.serviceNames[i]}</span>
       </nav>
       <span className="eyebrow">
         {service.n} / {t.nav[1]}
       </span>
-      <h1 className="mt-5">{lang === 'de' && i === 0 ? 'Website erstellen lassen in Essen' : t.serviceNames[i]}</h1>
+      <ViewTransition name={`service--leistungen-${slug.replace(/[^a-z]+/g, '-')}-`} share="text-morph" default="none"><h1 className="mt-5">{lang === 'de' && i === 0 ? 'Website erstellen lassen in Essen' : t.serviceNames[i]}</h1></ViewTransition>
       <p className="service-detail-lead">{lang === 'de' && i === 0
         ? 'Du möchtest eine Website erstellen lassen und suchst einen direkten Ansprechpartner? Ich bin Issa Hareb, Webdesigner und Entwickler aus Essen. Ich plane und entwickle deinen Auftritt persönlich, von der Seitenstruktur bis zur Veröffentlichung. In Essen ansässig, betreue ich Projekte in Essen, Bonn und bundesweit.'
         : service.detail.vorspann}</p>

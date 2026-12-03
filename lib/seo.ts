@@ -15,7 +15,7 @@ export function pageMetadata(
     url: '/studio/impulse/og-impulse.jpg',
     width: 1200,
     height: 630,
-    alt: 'Hareb Digital – Webdesign, SEO & Automatisierung',
+    alt: 'Hareb Digital: Webdesign, SEO & Automatisierung',
   }
   return {
     title,

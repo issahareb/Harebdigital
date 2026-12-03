@@ -371,7 +371,7 @@ const DE: HdTexte = {
   bewegtbild: {
     label: 'Wie ich arbeite',
     titel: 'Der Nebel zieht ab, der Schreibtisch bleibt stehen.',
-    text: 'Am Anfang eines Projekts sieht niemand etwas: nicht du, weil du kein Angebot lesen kannst, das aus Fachbegriffen besteht, und nicht ich, weil ich noch nicht weiß, woran es bei dir wirklich klemmt. Das Bild klärt sich beim Bauen, nicht davor. Scroll — dann siehst du, was ich meine.',
+    text: 'Am Anfang eines Projekts sieht niemand etwas: nicht du, weil du kein Angebot lesen kannst, das aus Fachbegriffen besteht, und nicht ich, weil ich noch nicht weiß, woran es bei dir wirklich klemmt. Das Bild klärt sich beim Bauen, nicht davor. Scroll weiter. Dann siehst du, was ich meine.',
     bildAlt:
       'Ein Schreibtisch auf einem Berggipfel über dem Nebelmeer, dahinter geht die Sonne über den Tälern auf.',
   },
@@ -381,7 +381,7 @@ const DE: HdTexte = {
       {
         wortLinks: 'ALGO',
         wortRechts: 'RITHMUS',
-        titel: 'Ich weiß, wonach sortiert wird — und dass es sich verschiebt.',
+        titel: 'Ich weiß, wonach sortiert wird. Und dass es sich verschiebt.',
         text: [
           'Kein Kanal zeigt ein Video, weil es gut ist. Er zeigt es, weil Zahlen es sagen: wie lange jemand bleibt, ob er zurückspult, ob er speichert, ob er es weiterschickt. Diese Größen sind kein Geheimnis. Man muss sie nur ernst nehmen, bevor der erste Schnitt sitzt.',
           'Was diesen Monat oben steht, zählt im nächsten weniger. Die Gewichtung wird geändert, ohne Ankündigung, und jeder Trick, der auf genau eine Einstellung gebaut war, stirbt mit ihr. Deshalb hänge ich nichts an einen Trick.',
@@ -640,7 +640,7 @@ const DE: HdTexte = {
     hookAbsaetze: [
       'Die Frage kam beim Scrollen, nicht aus einem Marketingbuch: warum habe ich dieses eine Video bis zum Ende gesehen, obwohl ich das davor nach nicht einmal zwei Sekunden weggewischt habe?',
       'Die Antwort ist ein Moment, der den Zuschauer dazu bringt, sich selbst eine Frage zu stellen. Kein Versprechen, keine Ankündigung, sondern etwas, das nicht aufgeht. Solange die Frage offen ist, bleibt er.',
-      'Ein Beispiel: jemand taucht einen übergroßen Keks in Milch und beißt anschließend an der trockenen Stelle ab. Wozu dann das Eintauchen? Man schaut weiter, um es herauszufinden — und genau so lange dauert das Video.',
+      'Ein Beispiel: jemand taucht einen übergroßen Keks in Milch und beißt anschließend an der trockenen Stelle ab. Wozu dann das Eintauchen? Man schaut weiter, um es herauszufinden. Genau so lange dauert das Video.',
       'Für einen Betrieb ist das dieselbe Mechanik. Statt zu zeigen, was ein Produkt kann, wird ein Moment gebaut, der nicht zusammenpasst, und das Produkt löst ihn auf. Genau dort wird aus einem Video eine Anzeige, die niemand überspringt.',
     ],
   },
@@ -690,7 +690,7 @@ const DE: HdTexte = {
     beschreibung:
       'Kontakt zu Hareb Digital: Website, Webanwendung oder Automatisierung. Kurz beschreiben, Antwort innerhalb von 24 Stunden.',
     vorspann:
-      'Schreib mir, was ihr macht und was gerade nicht funktioniert. Drei Sätze genügen. Innerhalb von 24 Stunden bekommst du eine ehrliche Einschätzung zu Umfang, Dauer und Preis — von mir, nicht von einem Vertrieb.',
+      'Schreib mir, was ihr macht und was gerade nicht funktioniert. Drei Sätze genügen. Innerhalb von 24 Stunden bekommst du eine ehrliche Einschätzung zu Umfang, Dauer und Preis. Von mir, nicht von einem Vertrieb.',
     epost: 'E-Mail',
     telefon: 'Telefon',
     sitz: 'Postanschrift',
@@ -780,7 +780,7 @@ const EN: HdTexte = {
   bewegtbild: {
     label: 'How I work',
     titel: 'The fog lifts, the desk stays where it is.',
-    text: 'At the start of a project nobody can see anything: not you, because you cannot read a quote made of jargon, and not me, because I do not yet know what actually gets in your way. The picture clears while it is being built, not before. Scroll — then you will see what I mean.',
+    text: 'At the start of a project nobody can see anything: not you, because you cannot read a quote made of jargon, and not me, because I do not yet know what actually gets in your way. The picture clears while it is being built, not before. Keep scrolling and you will see what I mean.',
     bildAlt:
       'A desk on a mountain top above the clouds, with the sun rising over the valleys behind it.',
   },
@@ -790,7 +790,7 @@ const EN: HdTexte = {
       {
         wortLinks: 'ALGO',
         wortRechts: 'RITHM',
-        titel: 'I know what gets measured — and that it keeps moving.',
+        titel: 'I know what gets measured. And that it keeps moving.',
         text: [
           'No platform shows a video because it is good. It shows it because the numbers say so: how long someone stays, whether they rewind, whether they save it, whether they pass it on. Those figures are no secret. They just have to be taken seriously before the first cut lands.',
           'What counts most this month counts less next month. The weighting changes without notice, and every trick built for one exact setting dies with it. So I hang nothing on a trick.',
@@ -1046,7 +1046,7 @@ const EN: HdTexte = {
     hookAbsaetze: [
       'The question came while scrolling, not from a marketing book: why did I watch this one video to the end when I swiped past the one before it in under two seconds?',
       'The answer is a moment that makes the viewer ask themselves a question. Not a promise, not an announcement, but something that does not add up. As long as the question is open, they stay.',
-      'An example: someone dips an oversized cookie in milk and then bites the dry side. So why dip it at all? You keep watching to find out — and that is exactly how long the video runs.',
+      'An example: someone dips an oversized cookie in milk and then bites the dry side. So why dip it at all? You keep watching to find out. That is exactly how long the video runs.',
       'For a business the mechanism is identical. Instead of showing what a product does, you build a moment that does not fit, and the product resolves it. That is where a video turns into an ad nobody skips.',
     ],
   },
@@ -1096,7 +1096,7 @@ const EN: HdTexte = {
     beschreibung:
       'Get in touch with Hareb Digital: website, web application or automation. Describe it briefly, answer within 24 hours.',
     vorspann:
-      'Tell me what you do and what is not working right now. Three sentences will do. Within 24 hours you get an honest read on scope, timeline and price — from me, not from a sales desk.',
+      'Tell me what you do and what is not working right now. Three sentences will do. Within 24 hours you get an honest read on scope, timeline and price. From me, not from a sales desk.',
     epost: 'Email',
     telefon: 'Phone',
     sitz: 'Postal address',
@@ -1452,7 +1452,7 @@ const ES: HdTexte = {
     hookAbsaetze: [
       'La pregunta surgió mientras hacía scroll, no en un libro de marketing: ¿por qué vi este vídeo hasta el final si al anterior lo salté en menos de dos segundos?',
       'La respuesta es un momento que lleva al espectador a hacerse una pregunta a sí mismo. No una promesa ni un anuncio, sino algo que no encaja. Mientras la pregunta siga abierta, se queda.',
-      'Un ejemplo: alguien moja una galleta enorme en leche y después muerde por el lado seco. ¿Para qué mojarla entonces? Sigues mirando para averiguarlo — y el vídeo dura exactamente eso.',
+      'Un ejemplo: alguien moja una galleta enorme en leche y después muerde por el lado seco. ¿Para qué mojarla entonces? Sigues mirando para averiguarlo. El vídeo dura exactamente eso.',
       'Para una empresa el mecanismo es el mismo. En lugar de mostrar lo que hace un producto, se construye un momento que no encaja y el producto lo resuelve. Ahí es donde un vídeo se convierte en un anuncio que nadie se salta.',
     ],
   },
@@ -1502,7 +1502,7 @@ const ES: HdTexte = {
     beschreibung:
       'Contacto con Hareb Digital: web, aplicación o automatización. Cuéntalo brevemente, respuesta en 24 horas.',
     vorspann:
-      'Escríbeme a qué os dedicáis y qué no está funcionando. Con tres frases basta. En menos de 24 horas recibes una valoración honesta de alcance, plazo y precio — de mí, no de un comercial.',
+      'Escríbeme a qué os dedicáis y qué no está funcionando. Con tres frases basta. En menos de 24 horas recibes una valoración honesta de alcance, plazo y precio. De mí, no de un comercial.',
     epost: 'Correo',
     telefon: 'Teléfono',
     sitz: 'Dirección postal',

@@ -1,0 +1,242 @@
+import type { HdLang } from './hd-texte'
+import { HOSTING_MONTHLY_PRICE, ONE_PAGER_PRICE, SHOP_PRICE, WEBSITE_PRICE } from './pricing'
+
+/* Texte der Startseite. Drei Leistungsbereiche, Arbeiten, Zusammenarbeit.
+   Formulierungen stammen weitgehend aus den bisherigen Texten. */
+
+export type HomeItem = { label: string; text: string; href?: string }
+export type HomeCategory = {
+  id: string
+  title: string
+  summary: string
+  items: HomeItem[]
+  lead: string
+  proofTitle?: string
+  proof?: { value: string; text: string }[]
+  proofLink?: { label: string; href: string }
+  demos: ('goal' | 'booking' | 'voice')[]
+}
+
+const euro = (lang: HdLang, n: number) =>
+  `${n.toLocaleString(lang === 'en' ? 'en-GB' : lang === 'es' ? 'es-ES' : 'de-DE', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2 })} €`
+
+export function homeCopy(lang: HdLang) {
+  const p = (n: number) => euro(lang, n)
+  if (lang === 'de') return {
+    more: 'Mehr erfahren',
+    less: 'Weniger anzeigen',
+    servicesIntro: 'für Unternehmen in Essen, Bonn und darüber hinaus. Dazu kommen Webanwendungen, Automatisierung und Inhalte für Social Media.',
+    servicesLink: 'Webdesign und Webentwicklung',
+    categories: [
+      {
+        id: 'websites',
+        title: 'Websites',
+        summary: 'Gestaltet, entwickelt und so aufgebaut, dass Google und KI-Suchen dein Angebot verstehen.',
+        items: [
+          { label: 'Webdesign & Entwicklung', text: 'Von der ersten Idee bis zur Veröffentlichung', href: '/leistungen/neue-website/' },
+          { label: 'Website-Relaunch', text: 'Bestehendes gezielt besser machen', href: '/leistungen/website-ueberarbeiten/' },
+          { label: 'SEO, AEO & GEO', text: 'Sichtbar in Suchmaschinen und KI-Antworten', href: '/leistungen/gefunden-werden/' },
+        ],
+        lead: 'Jede Website bekommt ihr eigenes Design, eine klare Struktur und saubere Technik. Suchmaschinenoptimierung gehört dazu und ist kein Zusatz: strukturierte Daten, schnelle Ladezeiten und Antworten, die auch ChatGPT, Perplexity und Gemini richtig wiedergeben.',
+        proofTitle: 'Gemessen an taxibbessen.de',
+        proof: [
+          { value: '100 von 100', text: 'Lighthouse SEO in allen Messläufen, Mobile und Desktop' },
+          { value: '11', text: 'Landingpages für Leistungen und Stadtteile' },
+          { value: '13', text: 'KI-Crawler ausdrücklich zugelassen' },
+        ],
+        proofLink: { label: 'SEO, AEO & GEO im Detail', href: '/leistungen/gefunden-werden/' },
+        demos: ['goal'],
+      },
+      {
+        id: 'ablaeufe',
+        title: 'Abläufe & Anwendungen',
+        summary: 'Anfragen, Termine und Anrufe kommen geordnet bei dir an.',
+        items: [
+          { label: 'Automatisierung', text: 'Weniger Routine. Mehr Freiraum.', href: '/leistungen/automatisierung/' },
+          { label: 'Webanwendungen', text: 'Buchung, Verwaltung und Schnittstellen', href: '/leistungen/webanwendungen/' },
+          { label: 'KI-Telefonie', text: 'Deine KI nimmt ab, während du arbeitest', href: '/zusammenarbeit/#ki-telefonie' },
+        ],
+        lead: 'Wenn eine Website mehr können soll als informieren: Ich plane Oberfläche, Programmierung und die Abläufe dahinter gemeinsam. Probier unten aus, wie aus einer Auswahl ein geplanter Termin wird.',
+        demos: ['booking', 'voice'],
+      },
+      {
+        id: 'content',
+        title: 'Content & Motion',
+        summary: 'Videos und Social-Media-Inhalte, die neugierig machen und zur passenden Seite führen.',
+        items: [
+          { label: 'Social Media Marketing', text: 'Konzept, Kurzvideos und Landingpages', href: '/leistungen/social-media-marketing/' },
+          { label: 'Motion Design & Werbevideos', text: 'Bewegte Markenauftritte für Web und Social Media', href: '/leistungen/motion-design/' },
+        ],
+        lead: 'Bevor jemand deine Website besucht, muss er von dir gehört haben. Video-Einstiege, Schnitt und Erzählweise entscheiden, ob Menschen weiterschauen.',
+        proofTitle: 'Eigene Kanäle',
+        proof: [
+          { value: '129,2 Tsd.', text: 'Aufrufe einer eigenen TikTok-Kampagne nach 17 Stunden' },
+          { value: '1,3 Mio.', text: 'erreichte Konten mit einem Instagram-Beitrag von dailyraphood' },
+        ],
+        proofLink: { label: 'Kampagne und Auswertung ansehen', href: '/leistungen/social-media-marketing/#ttc-heading' },
+        demos: [],
+      },
+    ] as HomeCategory[],
+    work: {
+      taxiText: 'Vom Fahrtwunsch zur geordneten Anfrage: Website, Buchung und Verwaltung greifen ineinander.',
+      taxiCase: 'Umsetzung und Messwerte',
+      taxiSite: 'taxibbessen.de besuchen',
+      tensa: { meta: 'Onlineshop im Aufbau', text: 'Eine leuchtende Gate-Seite macht neugierig auf den ersten Drop der Modemarke.', href: '/projekte/tensa/' },
+      guardian: { meta: 'Eigenes Produkt, in Entwicklung' },
+    },
+    together: {
+      title: 'Klar im Ablauf.\nPersönlich im Kontakt.',
+      rows: [
+        { id: 'preise', title: 'Preise & Pakete', summary: `One-Pager ab ${p(ONE_PAGER_PRICE)}, Websites ab ${p(WEBSITE_PRICE)}, Onlineshops ab ${p(SHOP_PRICE)}. Jeweils einmalig.` },
+        { id: 'ablauf', title: 'Ablauf', summary: 'Vom ersten Gespräch bis zum Start in vier Schritten.' },
+        { id: 'hosting-wartung', title: 'Hosting & Betreuung', summary: `Hosting, Wartung und Weiterentwicklung für ${p(HOSTING_MONTHLY_PRICE)} im Monat.` },
+        { id: 'faq', title: 'Häufige Fragen', summary: 'Kosten, Dauer, Regionen und Zusammenarbeit.' },
+      ],
+      all: 'Alle Details zur Zusammenarbeit',
+    },
+  }
+  if (lang === 'en') return {
+    more: 'Learn more',
+    less: 'Show less',
+    servicesIntro: 'for businesses in Essen, Bonn and beyond, plus web applications, automation and social media content.',
+    servicesLink: 'Web design and development',
+    categories: [
+      {
+        id: 'websites',
+        title: 'Websites',
+        summary: 'Designed, built and structured so Google and AI search understand what you offer.',
+        items: [
+          { label: 'Web design & development', text: 'From the first idea to launch', href: '/en/leistungen/neue-website/' },
+          { label: 'Website redesign', text: 'Make what exists work better', href: '/en/leistungen/website-ueberarbeiten/' },
+          { label: 'SEO, AEO & GEO', text: 'Visible in search engines and AI answers', href: '/en/leistungen/gefunden-werden/' },
+        ],
+        lead: 'Every website gets its own design, a clear structure and clean code. Search optimisation is part of the build, not an extra: structured data, fast loading and answers that ChatGPT, Perplexity and Gemini can repeat correctly.',
+        proofTitle: 'Measured on taxibbessen.de',
+        proof: [
+          { value: '100 of 100', text: 'Lighthouse SEO in every measured run, mobile and desktop' },
+          { value: '11', text: 'landing pages for services and districts' },
+          { value: '13', text: 'AI crawlers explicitly allowed' },
+        ],
+        proofLink: { label: 'SEO, AEO & GEO in detail', href: '/en/leistungen/gefunden-werden/' },
+        demos: [],
+      },
+      {
+        id: 'ablaeufe',
+        title: 'Workflows & applications',
+        summary: 'Enquiries, bookings and calls arrive in order.',
+        items: [
+          { label: 'Automation', text: 'Less routine. More room to grow.', href: '/en/leistungen/automatisierung/' },
+          { label: 'Web applications', text: 'Booking, administration and integrations' },
+          { label: 'AI phone assistant', text: 'Your AI answers while you work', href: '/en/zusammenarbeit/#ki-telefonie' },
+        ],
+        lead: 'When a website needs to do more than inform: I plan the interface, the code and the workflow behind it together.',
+        demos: ['voice'],
+      },
+      {
+        id: 'content',
+        title: 'Content & motion',
+        summary: 'Videos and social media content that spark interest and lead to the right page.',
+        items: [
+          { label: 'Social media marketing', text: 'Concept, short videos and landing pages' },
+          { label: 'Motion design & ads', text: 'Animated brand moments for web and social' },
+        ],
+        lead: 'Before someone visits your website, they need to have heard of you. Openings, editing and storytelling decide whether people keep watching.',
+        proofTitle: 'Own channels',
+        proof: [
+          { value: '129.2k', text: 'views on an own TikTok campaign after 17 hours' },
+          { value: '1.3M', text: 'accounts reached by one Instagram post from dailyraphood' },
+        ],
+        demos: [],
+      },
+    ] as HomeCategory[],
+    work: {
+      taxiText: 'From ride request to an organised booking: website, booking and administration work together.',
+      taxiCase: '',
+      taxiSite: 'Visit taxibbessen.de',
+      tensa: { meta: 'Online shop in development', text: 'A glowing launch page builds anticipation for the label’s first drop.', href: '/projekte/tensa/' },
+      guardian: { meta: 'Own product, in development' },
+    },
+    together: {
+      title: 'A clear process.\nPersonal contact.',
+      rows: [
+        { id: 'preise', title: 'Prices', summary: `One-pagers from ${p(ONE_PAGER_PRICE)}, websites from ${p(WEBSITE_PRICE)}, online shops from ${p(SHOP_PRICE)}. One-off.` },
+        { id: 'ablauf', title: 'Process', summary: 'From the first conversation to launch in four steps.' },
+        { id: 'hosting-wartung', title: 'Hosting & support', summary: `Hosting, maintenance and improvements for ${p(HOSTING_MONTHLY_PRICE)} a month.` },
+        { id: 'faq', title: 'Questions', summary: 'Costs, timing, regions and working together.' },
+      ],
+      all: 'All details on working together',
+    },
+  }
+  return {
+    more: 'Saber más',
+    less: 'Mostrar menos',
+    servicesIntro: 'para empresas de Essen, Bonn y más allá, además de aplicaciones web, automatización y contenido para redes sociales.',
+    servicesLink: 'Diseño y desarrollo web',
+    categories: [
+      {
+        id: 'websites',
+        title: 'Webs',
+        summary: 'Diseñadas, desarrolladas y estructuradas para que Google y la búsqueda con IA entiendan tu oferta.',
+        items: [
+          { label: 'Diseño y desarrollo web', text: 'De la primera idea al lanzamiento', href: '/es/leistungen/neue-website/' },
+          { label: 'Rediseño web', text: 'Mejorar lo que ya existe', href: '/es/leistungen/website-ueberarbeiten/' },
+          { label: 'SEO, AEO y GEO', text: 'Visible en buscadores y respuestas de IA', href: '/es/leistungen/gefunden-werden/' },
+        ],
+        lead: 'Cada web tiene su propio diseño, una estructura clara y un código limpio. El SEO forma parte del trabajo, no es un extra: datos estructurados, carga rápida y respuestas que ChatGPT, Perplexity y Gemini reproducen bien.',
+        proofTitle: 'Medido en taxibbessen.de',
+        proof: [
+          { value: '100 de 100', text: 'SEO en Lighthouse en todas las mediciones, móvil y escritorio' },
+          { value: '11', text: 'páginas de destino para servicios y barrios' },
+          { value: '13', text: 'rastreadores de IA permitidos de forma explícita' },
+        ],
+        proofLink: { label: 'SEO, AEO y GEO en detalle', href: '/es/leistungen/gefunden-werden/' },
+        demos: [],
+      },
+      {
+        id: 'ablaeufe',
+        title: 'Procesos y aplicaciones',
+        summary: 'Consultas, citas y llamadas llegan ordenadas.',
+        items: [
+          { label: 'Automatización', text: 'Menos rutina. Más libertad.', href: '/es/leistungen/automatisierung/' },
+          { label: 'Aplicaciones web', text: 'Reservas, gestión e integraciones' },
+          { label: 'Teléfono con IA', text: 'Tu IA atiende mientras trabajas', href: '/es/zusammenarbeit/#ki-telefonie' },
+        ],
+        lead: 'Cuando una web debe hacer algo más que informar: planifico la interfaz, el código y el proceso que hay detrás.',
+        demos: ['voice'],
+      },
+      {
+        id: 'content',
+        title: 'Contenido y motion',
+        summary: 'Vídeos y contenido para redes que despiertan interés y llevan a la página adecuada.',
+        items: [
+          { label: 'Marketing en redes sociales', text: 'Concepto, vídeos cortos y páginas de destino' },
+          { label: 'Motion design y anuncios', text: 'Marcas en movimiento para web y redes' },
+        ],
+        lead: 'Antes de visitar tu web, alguien tiene que haber oído hablar de ti. El inicio, el montaje y la narración deciden si la gente sigue mirando.',
+        proofTitle: 'Canales propios',
+        proof: [
+          { value: '129,2 mil', text: 'visualizaciones de una campaña propia en TikTok tras 17 horas' },
+          { value: '1,3 M', text: 'cuentas alcanzadas con una publicación de dailyraphood' },
+        ],
+        demos: [],
+      },
+    ] as HomeCategory[],
+    work: {
+      taxiText: 'De la solicitud de viaje a una reserva ordenada: web, reservas y gestión funcionan juntas.',
+      taxiCase: '',
+      taxiSite: 'Visitar taxibbessen.de',
+      tensa: { meta: 'Tienda online en desarrollo', text: 'Una página de prelanzamiento luminosa anticipa el primer drop de la marca.', href: '/projekte/tensa/' },
+      guardian: { meta: 'Producto propio, en desarrollo' },
+    },
+    together: {
+      title: 'Un proceso claro.\nContacto directo.',
+      rows: [
+        { id: 'preise', title: 'Precios', summary: `One-pager desde ${p(ONE_PAGER_PRICE)}, webs desde ${p(WEBSITE_PRICE)}, tiendas online desde ${p(SHOP_PRICE)}. Pago único.` },
+        { id: 'ablauf', title: 'Proceso', summary: 'De la primera conversación al lanzamiento en cuatro pasos.' },
+        { id: 'hosting-wartung', title: 'Alojamiento y soporte', summary: `Alojamiento, mantenimiento y mejoras por ${p(HOSTING_MONTHLY_PRICE)} al mes.` },
+        { id: 'faq', title: 'Preguntas', summary: 'Costes, plazos, regiones y colaboración.' },
+      ],
+      all: 'Todos los detalles de la colaboración',
+    },
+  }
+}

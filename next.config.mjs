@@ -57,6 +57,10 @@ const CSP_NUR_MELDEN = [
 ].join('; ')
 
 const nextConfig = {
+  /* Seitenwechsel und aufklappende Bereiche laufen über die View Transitions
+     des Browsers. Next verbindet sie mit seinem Router. */
+  experimental: { viewTransition: true },
+
   /* Verrät die Technik hinter der Seite an jeden, der einen Header liest. */
   poweredByHeader: false,
 

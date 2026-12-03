@@ -4,7 +4,7 @@ import { marke } from '@/lib/marke'
 import { sprache } from '@/lib/sprache'
 
 export const metadata: Metadata = {
-  title: `Datenschutzerklärung — ${marke.name}`,
+  title: `Datenschutzerklärung | ${marke.name}`,
   description: `Informationen zur Datenverarbeitung auf hareb.digital und bei der Kontaktaufnahme mit ${marke.name}.`,
   alternates: { canonical: '/datenschutz/' },
   robots: { index: false, follow: true },
@@ -63,7 +63,7 @@ export default async function Datenschutz() {
           <Rechtsabschnitt titel="8. Ihre Rechte">
             <p>Unter den jeweiligen gesetzlichen Voraussetzungen können Sie Auskunft über Ihre Daten, deren Berichtigung oder Löschung, die Einschränkung der Verarbeitung und Datenübertragbarkeit verlangen. Soweit eine Verarbeitung auf Ihrer Einwilligung beruht, können Sie diese jederzeit mit Wirkung für die Zukunft widerrufen. Die Rechtmäßigkeit der bisherigen Verarbeitung bleibt davon unberührt.</p>
             <p>Bei einer Verarbeitung nach Art. 6 Abs. 1 lit. f DSGVO können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, Widerspruch einlegen. Einer Verarbeitung für Direktwerbung können Sie jederzeit widersprechen. Wenden Sie sich für die Ausübung Ihrer Rechte an {marke.kontaktEmail}.</p>
-            <p>Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere am Ort Ihres gewöhnlichen Aufenthalts, Ihres Arbeitsplatzes oder des vermuteten Verstoßes. Für Nordrhein-Westfalen: Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen, Kavalleriestraße 2–4, 40213 Düsseldorf, <a href="https://www.ldi.nrw.de/" className="underline">www.ldi.nrw.de</a>.</p>
+            <p>Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere am Ort Ihres gewöhnlichen Aufenthalts, Ihres Arbeitsplatzes oder des vermuteten Verstoßes. Für Nordrhein-Westfalen: Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen, Kavalleriestraße 2-4, 40213 Düsseldorf, <a href="https://www.ldi.nrw.de/" className="underline">www.ldi.nrw.de</a>.</p>
           </Rechtsabschnitt>
           <Rechtsabschnitt titel="9. Verlinkte Angebote">
             <p>Links zu unserem Portfolio, Projektwebsites, sozialen Netzwerken und KI-Diensten öffnen eigenständige Angebote. Erst beim Aufruf dieser Angebote entstehen Verbindungen zu deren Betreibern; dort gelten die jeweiligen Datenschutzhinweise. Diese Erklärung gilt für hareb.digital und die hier beschriebene Kommunikation mit Hareb Digital.</p>

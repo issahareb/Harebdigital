@@ -1,3 +1,4 @@
+import { ViewTransition } from 'react'
 import { MotionFeature } from './motion-feature'
 import { TikTokCaseStudy } from './tiktok-case-study'
 
@@ -21,9 +22,9 @@ export function additionalServiceMetadata(service: Service): Metadata {
 export function AdditionalServicePage({service:s}: {service:Service}) {
   const url = `${DOMAIN}/leistungen/${s.slug}/`
   return <HdUnterseite lang="de" motiv>
-    <nav className="breadcrumbs" aria-label="Brotkrumennavigation"><Link data-track-id="additional-service-page-link-1" href="/">Startseite</Link><span>/</span><Link data-track-id="additional-service-page-link-2" href="/#leistungen">Leistungen</Link><span>/</span><span aria-current="page">{s.title}</span></nav>
+    <nav className="breadcrumbs" aria-label="Brotkrumennavigation"><Link data-track-id="additional-service-page-link-1" href="/" transitionTypes={['nav-back']}>Startseite</Link><span>/</span><Link data-track-id="additional-service-page-link-2" href="/#leistungen" transitionTypes={['nav-back']}>Leistungen</Link><span>/</span><span aria-current="page">{s.title}</span></nav>
     <span className="eyebrow">HAREB DIGITAL · LEISTUNGEN</span>
-    <h1 className="mt-5">{s.title}</h1>
+    <ViewTransition name={`service--leistungen-${s.slug.replace(/[^a-z]+/g, '-')}-`} share="text-morph" default="none"><h1 className="mt-5">{s.title}</h1></ViewTransition>
     <p className="service-detail-lead">{s.lead}</p>
     <div className="service-detail-grid">
       <section data-track-section="additional-service-page-section-3"><h2>Was wir umsetzen können</h2><ul>{s.items.map(item=><li key={item}>{item}</li>)}</ul></section>

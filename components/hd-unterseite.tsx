@@ -1,6 +1,7 @@
 import { EditorialMotion } from './editorial-motion'
 import { SiteHeader } from './site-header'
 import { SiteFooter } from './site-footer'
+import { PageTransition } from './page-transition'
 import type { HdLang } from '@/lib/hd-texte'
 
 export function HdUnterseite({
@@ -17,10 +18,12 @@ export function HdUnterseite({
   return (
     <>
       <SiteHeader lang={lang} />
-      <main id="main" className={`subpage wrap${motiv ? ' subpage--editorial' : ''} ${className}`}>
-        {children}
-      </main>
-      <SiteFooter lang={lang} compact />
+      <PageTransition>
+        <main id="main" className={`subpage wrap${motiv ? ' subpage--editorial' : ''} ${className}`}>
+          {children}
+        </main>
+        <SiteFooter lang={lang} compact />
+      </PageTransition>
       <EditorialMotion />
     </>
   )

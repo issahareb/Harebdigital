@@ -132,6 +132,6 @@
  .tab small { display:block; font-size:10px; }
  .tabNumber { display:block; }
  .panel:not([hidden]) { grid-template-columns:1fr; }
- .visual { height:340px; }
+ .visual { height:auto; min-height:340px; }
  .previewWrap { padding:12px 0; }
 }

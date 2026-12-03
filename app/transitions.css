@@ -1,0 +1,145 @@
+/* Seitenwechsel und aufklappende Bereiche.
+   Grundlage sind die View Transitions des Browsers, gesteuert über Reacts
+   <ViewTransition>. Ohne Browserunterstützung wechselt der Inhalt ohne
+   Animation. Eine Kurve, drei Dauern für die ganze Seite. */
+:root {
+  --ease-morph: cubic-bezier(.2, .8, .2, 1);
+  --ease-exit: cubic-bezier(.4, 0, 1, 1);
+  --duration-exit: 160ms;
+  --duration-enter: 260ms;
+  --duration-move: 460ms;
+}
+
+@keyframes vt-fade {
+  from { opacity: 0; filter: blur(6px); }
+  to { opacity: 1; filter: blur(0); }
+}
+@keyframes vt-rise {
+  from { translate: 0 var(--rise, 18px); }
+  to { translate: 0 0; }
+}
+@keyframes vt-slide {
+  from { translate: var(--slide-offset) 0; }
+  to { translate: 0 0; }
+}
+@keyframes vt-via-blur {
+  35% { filter: blur(4px); }
+}
+
+/* Die Seite bleibt lebendig: unbenannte Bereiche frieren nicht hinter einem
+   alten Standbild ein. Was sich bewegen soll, hat eine eigene Grenze. */
+::view-transition { pointer-events: none; }
+::view-transition-old(root) { display: none; }
+::view-transition-new(root) { animation: none; }
+
+/* Kopfzeile steht still, der Inhalt wechselt darunter. */
+.site-header { view-transition-name: site-header; }
+::view-transition-group(site-header) { animation: none; z-index: 100; }
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+
+/* Seitenwechsel ohne Richtung: alter Inhalt hebt sich weg, neuer setzt auf. */
+::view-transition-old(.page) {
+  --rise: -14px;
+  animation:
+    var(--duration-exit) var(--ease-exit) both vt-fade reverse,
+    var(--duration-exit) var(--ease-exit) both vt-rise reverse;
+}
+::view-transition-new(.page) {
+  --rise: 22px;
+  animation:
+    var(--duration-enter) var(--ease-morph) var(--duration-exit) both vt-fade,
+    var(--duration-move) var(--ease-morph) var(--duration-exit) both vt-rise;
+}
+
+/* In die Tiefe (Startseite zu Leistung oder Projekt) und zurück. */
+::view-transition-old(.nav-forward) {
+  --slide-offset: -48px;
+  animation:
+    var(--duration-exit) var(--ease-exit) both vt-fade reverse,
+    var(--duration-move) var(--ease-morph) both vt-slide reverse;
+}
+::view-transition-new(.nav-forward) {
+  --slide-offset: 48px;
+  animation:
+    var(--duration-enter) var(--ease-morph) var(--duration-exit) both vt-fade,
+    var(--duration-move) var(--ease-morph) both vt-slide;
+}
+::view-transition-old(.nav-back) {
+  --slide-offset: 48px;
+  animation:
+    var(--duration-exit) var(--ease-exit) both vt-fade reverse,
+    var(--duration-move) var(--ease-morph) both vt-slide reverse;
+}
+::view-transition-new(.nav-back) {
+  --slide-offset: -48px;
+  animation:
+    var(--duration-enter) var(--ease-morph) var(--duration-exit) both vt-fade,
+    var(--duration-move) var(--ease-morph) both vt-slide;
+}
+
+/* Gemeinsame Elemente: ein Projektbild wird zum Kopfbild der Fallstudie. */
+::view-transition-group(.morph) {
+  animation-duration: var(--duration-move);
+  animation-timing-function: var(--ease-morph);
+}
+::view-transition-image-pair(.morph) { animation-name: vt-via-blur; }
+
+/* Text, der seine Größe ändert, wird nicht als Bild gestreckt. */
+::view-transition-group(.text-morph) {
+  animation-duration: var(--duration-move);
+  animation-timing-function: var(--ease-morph);
+}
+::view-transition-old(.text-morph) { display: none; }
+::view-transition-new(.text-morph) {
+  animation: none;
+  object-fit: none;
+  object-position: left top;
+}
+
+/* Aufklappen: die Fläche wächst und gibt ihren Inhalt frei, statt aufzuspringen.
+   Was darunter liegt, gleitet mit. */
+::view-transition-group(.unfold) {
+  overflow: clip;
+  animation-duration: var(--duration-move);
+  animation-timing-function: var(--ease-morph);
+}
+::view-transition-old(.unfold),
+::view-transition-new(.unfold) {
+  height: auto;
+  animation-duration: var(--duration-enter);
+  animation-timing-function: var(--ease-morph);
+}
+::view-transition-group(.glide) {
+  animation-duration: var(--duration-move);
+  animation-timing-function: var(--ease-morph);
+}
+
+/* Vollständige Seitenladevorgänge, etwa beim Sprachwechsel. */
+@view-transition {
+  navigation: auto;
+  types: document-swap;
+}
+html:active-view-transition-type(document-swap)::view-transition-old(root) {
+  display: block;
+  --rise: -14px;
+  animation:
+    var(--duration-exit) var(--ease-exit) both vt-fade reverse,
+    var(--duration-exit) var(--ease-exit) both vt-rise reverse;
+}
+html:active-view-transition-type(document-swap)::view-transition-new(root) {
+  --rise: 22px;
+  animation:
+    var(--duration-enter) var(--ease-morph) var(--duration-exit) both vt-fade,
+    var(--duration-move) var(--ease-morph) var(--duration-exit) both vt-rise;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

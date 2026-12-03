@@ -1,4 +1,4 @@
-# Hareb Digital — hareb.digital
+# Hareb Digital | hareb.digital
 
 Individuelles Digitalstudio von Issa Hareb in Essen. Next.js 16, React 19 und Tailwind 4. Alle Inhaltsseiten werden beim Build als HTML vorgerendert; `next start` übernimmt die Auslieferung und Bildoptimierung.
 
@@ -48,7 +48,9 @@ Die Hero-Kamerafahrt wird seit dem 02.11.2026 direkt mit WebGL gerendert (`lib/h
 
 Sieben zusätzliche Motive begleiten Leistungen, Studio, Social Media und Kontakt. Reale Projekt- und Instagram-Nachweise bleiben erhalten. Quellen, Prompts, Job-IDs und Dateigrößen stehen in `docs/asset-provenance.json`. Responsive AVIF-/WebP-Dateien und der Film liegen versioniert in `public/studio/impulse/`. Schriften und eigene Medien werden über die eigene Domain ausgeliefert.
 
-`components/website-showcase.tsx` zeigt vier externe Pinterest-Designinspirationen mit Quellenlinks. Die Videoadressen und Poster stehen in `lib/website-clips.ts`; sie werden direkt von Pinterest geladen. Die Galerie bleibt beim nativen vertikalen Scrollen stehen, bewegt die Videos horizontal und gibt den Seitenverlauf nach dem letzten Clip wieder frei. Nur das sichtbare Video läuft, Hintergrund-Tabs pausieren. Pfeile, Tastatur und Pause-Schalter ergänzen das Scrollen. Bei reduzierter Bewegung und sehr niedrigen Fenstern bleibt ein normaler Wischbereich; reduzierte Bewegung und Datensparmodus starten Videos erst auf Anforderung. Die frühere Studio-Codekarte zeigt den tatsächlichen Wort-Farbeffekt über `ScrollAccent`.
+Die Startseite ist seit dem 03.12.2026 bewusst knapp: Hero, Anspruch, drei Leistungsbereiche (Websites, Abläufe & Anwendungen, Content & Motion), Arbeiten, Zusammenarbeit und Projektkonfigurator. Jeder Bereich öffnet sich unter „Mehr erfahren“ an Ort und Stelle (`components/disclosure.tsx`). Der Inhalt steht weiter im HTML (`hidden="until-found"`), Google liest ihn und die Seitensuche des Browsers klappt ihn von selbst auf. Ein Anker wie `/#preise` öffnet den passenden Bereich. Die interaktiven Demos laden erst beim Öffnen (`components/home-demos.tsx`). Texte stehen in `lib/home-copy.ts`.
+
+Seitenwechsel und Aufklappen laufen über Reacts `<ViewTransition>` (`experimental.viewTransition` in `next.config.mjs`, Regeln in `app/transitions.css`). Links nach innen gleiten vorwärts, Brotkrumen und Rücklinks zurück. Leistungstitel und Projektbilder morphen von der Startseite in ihre Unterseite. Das Menü öffnet sich als Kreis aus dem Menüknopf. Bei reduzierter Bewegung bleiben nur Überblendungen. Die frühere Pinterest-Werkschau ist entfernt.
 
 Beim ersten Scrollen öffnet sich der eingerahmte Hero über einen weich interpolierten Ausschnitt auf die gesamte Bildschirmfläche. Zurückscrollen stellt denselben Ausschnitt wieder her. Die Navigation fährt mit dem oberen Rand aus dem Bild, kehrt nach dem Hero zurück und bleibt per Tastatur erreichbar. Die Filmtexte erläutern SEO/AEO und automatisierte Anfragen. `check:motion` prüft den kontinuierlichen Übergang, alle vier Vollbildecken, die Umkehr und die Rückkehr der Navigation zusätzlich zur Kamerafahrt.
 

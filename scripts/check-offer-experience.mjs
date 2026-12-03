@@ -15,10 +15,14 @@ try {
     const decline = page.getByRole('button', { name: 'Ablehnen / widerrufen', exact: true })
     if (await decline.isVisible()) await decline.click()
     const shot = async (locator, path) => locator.screenshot({ path, style: '* { animation: none !important; transition: none !important; } .site-header, .skip-link, [data-track-ignore] { visibility: hidden !important; }' })
+    // Telefonie und Angebote liegen in aufklappbaren Bereichen und laden beim Öffnen.
+    assert.equal(await page.locator('#ki-telefonie').count(), 0, 'Voice demo loads on demand')
+    await page.locator('#ablaeufe .disclosure-heading button').click()
+    await page.locator('#preise .disclosure-heading button').click()
     const offers = page.locator('#angebote')
     const voice = page.locator('#ki-telefonie')
-    assert(await voice.evaluate(element => Boolean(element.compareDocumentPosition(document.querySelector('#arbeiten')) & Node.DOCUMENT_POSITION_FOLLOWING)), 'Voice precedes work')
-    assert(await offers.evaluate(element => Boolean(element.compareDocumentPosition(document.querySelector('#leistungen')) & Node.DOCUMENT_POSITION_FOLLOWING)), 'Offers precede detailed services')
+    await voice.waitFor()
+    await offers.waitFor()
     await voice.getByRole('button', { name: 'Per E-Mail', exact: true }).click()
     assert(await voice.getByText('Neue Telefonanfrage', { exact: true }).isVisible())
     await voice.getByRole('button', { name: 'Beides', exact: true }).click()
@@ -67,6 +71,8 @@ try {
     assert.equal(await offers.getByRole('tab').nth(1).getAttribute('aria-selected'), 'true', 'Swipe changes offer')
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Page overflow at ${width}`)
 
+    // Die Wortanimation steht seit dem Umbau auf der Seite Zusammenarbeit.
+    await page.goto(`${base}/zusammenarbeit/`, { waitUntil: 'networkidle' })
     const idea = page.locator('.idea-reveal')
     const position = await idea.evaluate(el => el.getBoundingClientRect().top + scrollY)
     const seek = async fraction => {
@@ -99,8 +105,9 @@ try {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
     await page.goto(`${base}/${locale}/kontakt/?leistung=automatisierung&angebot=ki-telefonie`)
     assert((await page.locator('#nachricht').inputValue()).includes(word))
-    await page.goto(`${base}/${locale}/`)
-    assert.equal(await page.locator('#ki-telefonie').count(), 1)
+    await page.goto(`${base}/${locale}/`, { waitUntil: 'networkidle' })
+    await page.locator('#ablaeufe .disclosure-heading button').click()
+    await page.locator('#ki-telefonie').waitFor()
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     await page.close()
   }

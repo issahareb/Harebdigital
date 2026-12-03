@@ -64,3 +64,30 @@
 @media(min-width:801px) and (max-width:1050px) { .site-header .desktop-nav { display:none; } }
 
 .site-header .navigation-dialog { overflow-x:hidden; }
+
+/* Leistungen nach den drei Bereichen der Startseite. */
+.service-menu > div.service-menu-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; min-width: 640px; padding: 22px 26px 18px; border-radius: 14px; }
+.service-menu-group { display: grid; align-content: start; }
+.service-menu > div .service-menu-group a { padding: 7px 0; font-size: 13px; color: var(--muted); }
+.service-menu > div .service-menu-group a:hover { color: var(--ink); }
+.service-menu > div .service-menu-group a.service-menu-group-title { margin-bottom: 6px; padding: 0 0 10px; border-bottom: 1px solid var(--line); color: var(--ink); font-size: 14px; font-weight: 600; }
+.mobile-service-group { display: grid; align-content: start; margin-bottom: 14px; }
+.mobile-service-group > span { padding: 8px 0 4px; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+
+/* Das Menü wächst aus seinem Knopf heraus und zieht sich dorthin zurück. */
+.site-header .navigation-dialog {
+  clip-path: circle(0px at var(--menu-x, calc(100% - 40px)) var(--menu-y, 40px));
+  transform: none;
+  opacity: 1;
+  transition: clip-path .62s cubic-bezier(.2, .8, .2, 1), opacity .2s;
+}
+.site-header .navigation-dialog[data-open='true'] { clip-path: circle(150% at var(--menu-x, calc(100% - 40px)) var(--menu-y, 40px)); transform: none; }
+.site-header .navigation-dialog:not([data-open='true']) { transition: clip-path .42s cubic-bezier(.4, 0, .2, 1), opacity .2s .3s; }
+.site-header .navigation-dialog::backdrop { transition: opacity .4s; }
+@media (prefers-reduced-motion: reduce) {
+  .site-header .navigation-dialog,
+  .site-header .navigation-dialog[data-open='true'] { clip-path: none; transition: none; }
+}
+
+/* Keine Nummern vor den Menüpunkten: die Reihenfolge trägt keine Information. */
+.navigation-dialog .mobile-nav a::before { content: none; }

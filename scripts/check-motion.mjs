@@ -123,9 +123,9 @@ for (const [name, viewport, lastFrame] of [
     first,
     'Reverse scroll returns to the first camera position',
   )
-  await page.getByRole('button', { name: 'Menü öffnen' }).click()
+  await page.getByRole('button', { name: 'Menü öffnen', exact: true }).click()
   await page.waitForTimeout(650)
-  const modal = page.getByRole('dialog')
+  const modal = page.locator('#navigation-dialog')
   assert(await modal.isVisible())
   assert(
     await page.evaluate(() => document.querySelector('dialog').contains(document.activeElement)),
@@ -142,7 +142,7 @@ for (const [name, viewport, lastFrame] of [
   assert.equal(await page.evaluate(() => document.documentElement.style.overflow), '')
   assert.equal(
     await page
-      .getByRole('button', { name: 'Menü öffnen' })
+      .getByRole('button', { name: 'Menü öffnen', exact: true })
       .evaluate((el) => el === document.activeElement),
     true,
   )

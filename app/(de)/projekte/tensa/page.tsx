@@ -1,3 +1,4 @@
+import { ViewTransition } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -26,12 +27,12 @@ export default function Page() {
       author: { '@id': ORGANIZATION_ID, '@type': 'Organization', name: 'Hareb Digital', url: 'https://hareb.digital/' },
       about: { '@type': 'WebSite', name: 'TENSA', url: TENSA_GATE_URL },
     }} />
-    <nav className="breadcrumbs" aria-label="Brotkrumennavigation"><Link href="/">Startseite</Link><span>/</span><span aria-current="page">TENSA</span></nav>
+    <nav className="breadcrumbs" aria-label="Brotkrumennavigation"><Link href="/" transitionTypes={['nav-back']}>Startseite</Link><span>/</span><span aria-current="page">TENSA</span></nav>
     <span className="eyebrow">KUNDENPROJEKT · MODE · IN BEARBEITUNG</span>
     <h1 className="mt-5">TENSA. Vorfreude auf den ersten Drop.</h1>
     <p className="service-detail-lead">Für die Modemarke TENSA entwickeln wir einen eigenständigen Markenauftritt und einen umfangreichen Onlineshop. Die Gate-Seite ist bereits online. Ein leuchtender 3D-Ring setzt den Zip-Hoodie für den ersten Drop in Szene.</p>
     <a className="text-link" href={TENSA_GATE_URL}>TENSA-Gate-Seite besuchen <ArrowUpRight size={17} aria-hidden /></a>
-    <TensaVideo />
+    <ViewTransition name="project-tensa" share="morph" default="none"><div><TensaVideo /></div></ViewTransition>
     <div className="service-detail-grid">
       <section><h2>Der Launch beginnt vor dem Verkauf.</h2><p>Die Gate-Seite kündigt den ersten Drop an und macht aus dem Warten ein Markenerlebnis. Das TENSA-Logo, das Produkt und eine bewegte Lichtinszenierung stehen im Mittelpunkt. Im Video ist zu sehen, wie die Beleuchtung auf die Bewegung des Mauszeigers reagiert.</p><p>So bekommt die Marke schon vor der Shopöffnung einen eigenen Auftritt. Dahinter entsteht aktuell der eigentliche Shop.</p></section>
       <section><h2>Der Shop dahinter.</h2><p>Im Aufbau ist ein Einkaufserlebnis vom ersten Produkt bis zur Bestellung. Zum geplanten Funktionsumfang gehören:</p><ul>

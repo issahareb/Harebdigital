@@ -55,8 +55,10 @@ function OfferPreview({ index }: { index: number }) {
   </div>
 }
 
-export function IntroOffer({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h2' } = {}) {
-  const Heading = headingLevel
+export function IntroOffer({ headingLevel = 'h2', bare = false }: { headingLevel?: 'h1' | 'h2'; bare?: boolean } = {}) {
+  // Auf der Landingpage trägt die kleine Zeile den Suchbegriff als H1.
+  const Heading = 'h2'
+  const Badge = headingLevel === 'h1' ? 'h1' : 'p'
   const [active, setActive] = useState(0)
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
   const touch = useRef<{ x: number; y: number } | null>(null)
@@ -77,11 +79,11 @@ export function IntroOffer({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h2'
     if (next !== null) { event.preventDefault(); select(next, true) }
   }
 
-  return <section id="angebote" className={`${styles.section} wrap section-space`} aria-labelledby="offer-title">
-    <div className={styles.heading}>
-      <div><p className={styles.badge}><span />Begrenztes Einstiegsangebot</p><Heading id="offer-title" className={styles.title}>Was hast du vor<span>?</span></Heading></div>
+  return <section id="angebote" className={`${styles.section} wrap section-space`} aria-labelledby={bare ? undefined : 'offer-title'} aria-label={bare ? 'Angebote' : undefined}>
+    {!bare && <div className={styles.heading}>
+      <div><Badge className={styles.badge}><span />{headingLevel === 'h1' ? 'Website erstellen lassen in Essen' : 'Begrenztes Einstiegsangebot'}</Badge><Heading id="offer-title" className={styles.title}>Was hast du vor<span>?</span></Heading></div>
       <p className={styles.intro}>Eine Idee ist der Anfang.<br />{' '}Wähle, was dich weiterbringt.</p>
-    </div>
+    </div>}
     <div className={styles.gallery}>
       <div className={styles.tabs} role="tablist" aria-label="Angebot auswählen">
         {packages.map((offer, index) => <button ref={node => { tabs.current[index] = node }} type="button" role="tab" id={`offer-tab-${index}`} aria-controls={`offer-panel-${index}`} aria-selected={active === index} tabIndex={active === index ? 0 : -1} key={offer.name} onClick={() => select(index)} onKeyDown={event => keyboard(event, index)} className={styles.tab} data-track-id={`offer-select-${index}`}><offer.icon size={19} strokeWidth={1.5} /><span>{offer.name}<small>{offer.short}</small></span><span className={styles.tabNumber}>0{index + 1}</span></button>)}

@@ -67,7 +67,7 @@ for (const [name, viewport, url] of [
   }
   if (name === 'mobile') {
     await page.screenshot({ path: `${output}/mobile-hero.png` })
-    await page.getByRole('button', { name: 'Menü öffnen' }).click()
+    await page.getByRole('button', { name: 'Menü öffnen', exact: true }).click()
     console.log('Mobile menu', await page.locator('#mobile-navigation').isVisible())
     await page.keyboard.press('Escape')
   }
