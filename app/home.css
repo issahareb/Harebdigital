@@ -36,6 +36,7 @@
 .disclosure-body {
   display: grid;
   grid-template-rows: 0fr;
+  grid-template-columns: minmax(0, 1fr);
   transition: grid-template-rows var(--duration-move) var(--ease-morph);
 }
 .disclosure[data-open='true'] > .disclosure-body { grid-template-rows: 1fr; }

@@ -34,6 +34,9 @@ try {
     await offers.scrollIntoViewIfNeeded()
     for (let index = 0; index < 5; index++) {
       await offers.getByRole('tab').nth(index).click()
+      // Die alte Karte fliegt hinaus, die neue schwingt ein. Erst danach messen.
+      await page.waitForFunction(() => !document.querySelector('#angebote [data-leaving]'))
+      await page.waitForTimeout(1100)
       const panel = offers.getByRole('tabpanel')
       assert.equal(await panel.count(), 1)
       assert((await panel.innerText()).includes(['490 €', '990 €', '190 €', '990 €', '1.490 €'][index]))
