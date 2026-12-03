@@ -80,7 +80,7 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
       { label: '01 / Aus Interesse wird eine Entscheidung', title: 'Was bringt Besucher\ndazu, anzufragen?', description: 'Sie sehen dein Angebot. Doch was gibt ihnen den entscheidenden Grund, dich zu wählen?' },
       { label: '02 / Die Anfrage ist erst der Anfang', title: 'Und was passiert,\nwenn jemand anfragt?', description: 'Wie viel davon muss noch an dir hängen? Genau hier geht die Geschichte weiter.' },
     ],
-    strip: ['Strategie & Design', 'Entwicklung & Automatisierung', 'SEO & AEO'],
+    strip: ['Strategie & Design', 'Entwicklung & Automatisierung', 'SEO, AEO & GEO'],
     approachLabel: 'Der Anspruch',
     approach: ['Verstehen. Vertrauen.', 'Den nächsten Schritt machen.'],
     approachText:
@@ -88,7 +88,7 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
     servicesTitle: 'Websites entwickeln.\nAbläufe vereinfachen.',
     servicesIntro:
       'Webdesign und Webentwicklung für Unternehmen in Essen, Bonn und darüber hinaus. Dazu kommen Webanwendungen, Automatisierung und Social-Media-Inhalte, passend zu deinem Projekt.',
-    serviceNames: ['Webdesign & Entwicklung', 'Website-Relaunch', 'Automatisierung', 'SEO & AEO'],
+    serviceNames: ['Webdesign & Entwicklung', 'Website-Relaunch', 'Automatisierung', 'SEO, AEO & GEO'],
     serviceTags: [
       'Von der ersten Idee bis zur Veröffentlichung',
       'Bestehendes gezielt besser machen',
@@ -135,9 +135,9 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
           WEBSITE_PACKAGE.de.timeline,
       },
       {
-        question: 'Was ist der Unterschied zwischen SEO und AEO?',
+        question: 'Was ist der Unterschied zwischen SEO, AEO und GEO?',
         answer:
-          'SEO verbessert die Voraussetzungen dafür, dass deine Website bei passenden Suchanfragen gefunden wird. AEO steht für Answer Engine Optimization: Inhalte werden so aufbereitet, dass KI-Antwortsysteme wie ChatGPT sie leichter verstehen und als Quelle nutzen können. Dazu gehören klare Antworten und eindeutige Unternehmensangaben. Platzierungen oder Nennungen lassen sich nicht garantieren.',
+          'SEO verbessert die Voraussetzungen dafür, dass deine Website bei passenden Suchanfragen gefunden wird. AEO steht für Answer Engine Optimization: Inhalte werden so aufbereitet, dass KI-Antwortsysteme wie ChatGPT sie leichter verstehen und als Quelle nutzen können. GEO steht für Generative Engine Optimization und meint dasselbe Ziel aus Sicht der generativen Suche, etwa in Google AI Overviews, Perplexity oder Gemini. Dazu gehören klare Antworten, eindeutige Unternehmensangaben und strukturierte Daten. Platzierungen oder Nennungen lassen sich nicht garantieren.',
       },
       {
         question: 'In welchen Regionen arbeitest du?',
@@ -183,7 +183,7 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
       { label: 'SEO & AEO', title: 'More visible on Google.\nAnd in AI answers.', description: 'Help customers discover you through ChatGPT, Gemini and Claude, too.' },
       { label: 'Automation', title: 'Order received.\nConfirmation sent.', description: 'Connect payments, invoices and shipping in one automated workflow.' },
     ],
-    strip: ['Strategy & design', 'Development & automation', 'SEO & AEO'],
+    strip: ['Strategy & design', 'Development & automation', 'SEO, AEO & GEO'],
     approachLabel: 'The approach',
     approach: ['Good design draws you in.', 'Good engineering takes you further.'],
     approachText:
@@ -191,7 +191,7 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
     servicesTitle: 'The right solution.\nFor your business.',
     servicesIntro:
       'A new website, a focused redesign or an automated workflow: together, we work out what will help your business.',
-    serviceNames: ['Web design & development', 'Website redesign', 'Automation', 'SEO & AEO'],
+    serviceNames: ['Web design & development', 'Website redesign', 'Automation', 'SEO, AEO & GEO'],
     serviceTags: [
       'From the first idea to launch',
       'Make what exists work better',
@@ -237,9 +237,9 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
           WEBSITE_PACKAGE.en.timeline,
       },
       {
-        question: 'What is the difference between SEO and AEO?',
+        question: 'What is the difference between SEO, AEO and GEO?',
         answer:
-          'SEO helps your website become discoverable for relevant searches. AEO stands for Answer Engine Optimization: it prepares content so AI answer systems such as ChatGPT can understand it and use it as a source. This includes clear answers and consistent business details. Rankings and mentions cannot be guaranteed.',
+          'SEO helps your website become discoverable for relevant searches. AEO stands for Answer Engine Optimization: it prepares content so AI answer systems such as ChatGPT can understand it and use it as a source. GEO stands for Generative Engine Optimization and describes the same goal for generative search, such as Google AI Overviews, Perplexity or Gemini. This includes clear answers, consistent business details and structured data. Rankings and mentions cannot be guaranteed.',
       },
       {
         question: 'Which regions do you work with?',
@@ -285,7 +285,7 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
       { label: 'SEO y AEO', title: 'Más visible en Google.\nY en respuestas de IA.', description: 'Para que tus clientes también te descubran en ChatGPT, Gemini y Claude.' },
       { label: 'Automatización', title: 'Pedido recibido.\nConfirmación enviada.', description: 'Conecta pagos, facturas y envíos en un proceso automatizado.' },
     ],
-    strip: ['Estrategia y diseño', 'Desarrollo y automatización', 'SEO y AEO'],
+    strip: ['Estrategia y diseño', 'Desarrollo y automatización', 'SEO, AEO y GEO'],
     approachLabel: 'El enfoque',
     approach: ['El buen diseño atrae.', 'La buena tecnología te lleva más lejos.'],
     approachText:
@@ -293,7 +293,7 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
     servicesTitle: 'La solución adecuada.\nPara tu negocio.',
     servicesIntro:
       'Una web nueva, una renovación puntual o un proceso automatizado: juntos definimos qué necesita tu negocio.',
-    serviceNames: ['Diseño y desarrollo web', 'Rediseño web', 'Automatización', 'SEO y AEO'],
+    serviceNames: ['Diseño y desarrollo web', 'Rediseño web', 'Automatización', 'SEO, AEO y GEO'],
     serviceTags: [
       'De la primera idea al lanzamiento',
       'Mejorar lo que ya existe',
@@ -340,9 +340,9 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
           WEBSITE_PACKAGE.es.timeline,
       },
       {
-        question: '¿Cuál es la diferencia entre SEO y AEO?',
+        question: '¿Cuál es la diferencia entre SEO, AEO y GEO?',
         answer:
-          'El SEO ayuda a que tu web pueda encontrarse en búsquedas relevantes. AEO significa Answer Engine Optimization: prepara los contenidos para que sistemas de respuesta con IA, como ChatGPT, puedan comprenderlos y usarlos como fuente. Incluye respuestas claras y datos coherentes de la empresa. No se pueden garantizar posiciones ni menciones.',
+          'El SEO ayuda a que tu web pueda encontrarse en búsquedas relevantes. AEO significa Answer Engine Optimization: prepara los contenidos para que sistemas de respuesta con IA, como ChatGPT, puedan comprenderlos y usarlos como fuente. GEO significa Generative Engine Optimization y describe el mismo objetivo en la búsqueda generativa, por ejemplo en Google AI Overviews, Perplexity o Gemini. Incluye respuestas claras, datos coherentes de la empresa y datos estructurados. No se pueden garantizar posiciones ni menciones.',
       },
       {
         question: '¿En qué regiones trabajas?',

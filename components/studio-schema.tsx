@@ -8,6 +8,10 @@ import { ONE_PAGER_PRICE, HOSTING_MONTHLY_PRICE } from '@/lib/pricing'
 // Preserve the entity IDs already used by the portfolio and Taxi B&B.
 export const ORGANIZATION_ID = `${PORTFOLIO}/#hareb-digital`
 export const PERSON_ID = `${PORTFOLIO}/#issa-hareb`
+/* Themen, für die das Studio und Issa Hareb als Quelle gelten sollen.
+   Hilft Such- und Antwortsystemen, die Entität einzuordnen. */
+const KNOWS_ABOUT = ['Webdesign', 'Webentwicklung', 'Suchmaschinenoptimierung', 'Answer Engine Optimization', 'Generative Engine Optimization', 'Strukturierte Daten', 'Webanwendungen', 'Prozessautomatisierung', 'KI-Telefonassistenz', 'Motion Design']
+
 export function JsonLd({ data }: { data: unknown }) {
   return (
     <script
@@ -41,6 +45,8 @@ export function StudioSchema({ lang }: { lang: HdLang }) {
               addressCountry: marke.land,
             },
             areaServed: [{ '@type': 'City', name: marke.arbeitsort }, { '@type': 'City', name: 'Bonn' }, { '@type': 'Place', name: 'Ruhrgebiet' }, { '@type': 'Country', name: 'Germany' }],
+            description: t.description,
+            knowsAbout: KNOWS_ABOUT,
             sameAs: ['https://share.google/EUZlSQOOkoXIK0AMM', 'https://clutch.co/profile/hareb-digital', 'https://www.sortlist.com/fr/agency/hareb-digital'],
           },
           {
@@ -49,6 +55,7 @@ export function StudioSchema({ lang }: { lang: HdLang }) {
             name: marke.inhaber,
             url: PORTFOLIO,
             jobTitle: 'Founder & Web Developer',
+            knowsAbout: KNOWS_ABOUT,
             worksFor: { '@id': ORGANIZATION_ID },
             sameAs: ['https://www.instagram.com/issa3701__/', 'https://www.tiktok.com/@issa3701'],
           },

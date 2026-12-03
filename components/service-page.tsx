@@ -2,6 +2,7 @@ import { WebsiteLanding } from './website-landing'
 import { PricingSummary } from './pricing-summary'
 import { LocalServices } from './local-services'
 import { AiDiscovery } from './ai-discovery'
+import { SeoProof } from './seo-proof'
 import { ServiceDecisionDetails } from './service-decision-details'
 import { WebdesignDetails } from './webdesign-details'
 import Link from 'next/link'
@@ -21,19 +22,19 @@ const descriptions: Record<HdLang, string[]> = {
     'Webdesign: Websites ab 490 € einmalig. Optional auf Wunsch: Verwaltung, Hosting und Pflege für 39,99 € im Monat. Leistungsumfang und Einstiegsangebote im Überblick.',
     'Website-Relaunch mit Hareb Digital: Inhalte sinnvoll übernehmen, Design verbessern und Ladezeiten reduzieren. Direkte Abstimmung mit dem Entwickler.',
     'Wiederkehrende Aufgaben automatisieren: Angebote, Terminerinnerungen und Anfragen. Hareb Digital verbindet passende Abläufe mit deinen Werkzeugen.',
-    'Technisches SEO und AEO: klare Seitenstruktur, lokale Auffindbarkeit und verständliche Antworten. Für Unternehmen aus Essen, Bonn und darüber hinaus.',
+    'SEO, AEO und GEO aus Essen: technisches SEO, lokale Auffindbarkeit und klare Antworten für Google, ChatGPT und KI-Suche. Mit messbaren Referenzen.',
   ],
   en: [
     'Bespoke web design, responsive development and technical SEO for businesses in Essen, Bonn and beyond. Plan your new website with Issa Hareb.',
     'Redesign your website with Hareb Digital: preserve useful content, improve the design and reduce loading times. Clear planning and one point of contact.',
     'Automate recurring tasks, from quotes and appointment reminders to enquiries. Hareb Digital connects workflows with the tools your business already uses.',
-    'Technical SEO and AEO: clear site structure, local visibility and useful answers. Hareb Digital works with businesses in Essen, Bonn and beyond.',
+    'SEO, AEO and GEO: technical SEO, local visibility and clear answers for Google, ChatGPT and AI search. For businesses in Essen, Bonn and beyond.',
   ],
   es: [
     'Diseño web a medida, desarrollo adaptable y SEO técnico para empresas de Essen, Bonn y otros lugares. Planifica tu nueva web con Issa Hareb.',
     'Rediseña tu web con Hareb Digital: conserva los contenidos útiles, mejora el diseño y reduce los tiempos de carga. Planificación clara y contacto directo.',
     'Automatiza tareas recurrentes, presupuestos, recordatorios y consultas. Hareb Digital conecta procesos con las herramientas que tu empresa ya utiliza.',
-    'SEO técnico y AEO: estructura clara, visibilidad local y respuestas útiles. Hareb Digital ayuda a empresas de Essen, Bonn y otros lugares.',
+    'SEO, AEO y GEO: SEO técnico, visibilidad local y respuestas claras para Google, ChatGPT y la búsqueda con IA. Para empresas de Essen, Bonn y más.',
   ],
 }
 export function serviceMetadata(lang: HdLang, slug: string) {
@@ -41,8 +42,10 @@ export function serviceMetadata(lang: HdLang, slug: string) {
   if (index < 0) notFound()
   const title = lang === 'de' && index === 0
     ? 'Website erstellen lassen in Essen | Hareb Digital'
+    : lang === 'de' && index === 3
+      ? 'SEO, AEO & GEO in Essen | Hareb Digital'
     : lang === 'en' && index === 3
-      ? 'SEO & AEO for Search Visibility | Hareb Digital'
+      ? 'SEO, AEO & GEO for Search and AI Visibility | Hareb Digital'
     : `${STUDIO_COPY[lang].serviceNames[index]} | Hareb Digital`
   return pageMetadata(lang, `/leistungen/${slug}/`, title, descriptions[lang][index])
 }
@@ -102,6 +105,7 @@ export function ServicePage({ lang, slug }: { lang: HdLang; slug: string }) {
       {i === 0 && <PricingSummary lang={lang} />}
       {lang === 'de' && i === 0 && <WebdesignDetails />}
       {lang === 'de' && (i === 1 || i === 2) && <ServiceDecisionDetails service={i === 1 ? 'relaunch' : 'automation'} />}
+      {i === 3 && <SeoProof lang={lang} />}
       {i === 3 && <AiDiscovery lang={lang} />}
       {lang === 'de' && <LocalServices currentPath={`/leistungen/${slug}/`} />}
       <div className="mt-12 flex flex-wrap items-center gap-6">

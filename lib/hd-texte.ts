@@ -546,7 +546,7 @@ const DE: HdTexte = {
       {
         n: '04',
         slug: 'gefunden-werden',
-        titel: 'SEO & AEO',
+        titel: 'SEO, AEO & GEO',
         text: 'Technik und Inhalte so aufbereiten, dass Suchmaschinen und KI-Antwortsysteme dein Angebot besser verstehen können.',
         detail: {
           vorspann:
@@ -558,6 +558,7 @@ const DE: HdTexte = {
               'Suchbegriffe, die zu deinem Angebot, deiner Zielgruppe und gegebenenfalls deiner Region passen',
               'Einheitliche Unternehmensangaben auf deiner Website und in deinem Google-Unternehmensprofil',
               'Verständliche Antworten auf Kundenfragen, die auch KI-Antwortsysteme als Quelle nutzen können',
+              'GEO: Inhalte und Unternehmensdaten so aufbereiten, dass generative Suchen wie Google AI Overviews, Perplexity oder Gemini dich korrekt wiedergeben',
               'Auswertung verfügbarer Daten zu Sichtbarkeit, Suchanfragen und Website-Besuchen',
             ],
           },
@@ -951,7 +952,7 @@ const EN: HdTexte = {
       {
         n: '04',
         slug: 'gefunden-werden',
-        titel: 'SEO & AEO',
+        titel: 'SEO, AEO & GEO',
         text: 'Prepare your website’s technology and content so search engines and AI answer systems can better understand what you offer.',
         detail: {
           vorspann:
@@ -963,6 +964,7 @@ const EN: HdTexte = {
               'Search terms relevant to your offer, audience and, where appropriate, location',
               'Consistent business information on your website and Google Business Profile',
               'Clear answers to customer questions that AI answer systems can also use as sources',
+              'GEO: content and business data prepared so generative search such as Google AI Overviews, Perplexity or Gemini describes you correctly',
               'Analysis of available data on visibility, search queries and website visits',
             ],
           },
@@ -1356,7 +1358,7 @@ const ES: HdTexte = {
       {
         n: '04',
         slug: 'gefunden-werden',
-        titel: 'SEO y AEO',
+        titel: 'SEO, AEO y GEO',
         text: 'Preparar la tecnología y los contenidos de tu web para que los buscadores y los sistemas de respuesta con IA entiendan mejor tu oferta.',
         detail: {
           vorspann:
@@ -1368,6 +1370,7 @@ const ES: HdTexte = {
               'Términos de búsqueda adecuados para tu oferta, tu público y, cuando corresponda, tu ubicación',
               'Datos de empresa coherentes en tu web y en tu Perfil de Empresa de Google',
               'Respuestas claras a las preguntas de los clientes que también puedan servir como fuente para sistemas de IA',
+              'GEO: contenidos y datos de empresa preparados para que búsquedas generativas como Google AI Overviews, Perplexity o Gemini te describan correctamente',
               'Análisis de los datos disponibles sobre visibilidad, búsquedas y visitas a la web',
             ],
           },

@@ -44,3 +44,25 @@
 .ai-discovery-proof figcaption a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 .ai-discovery-providers { margin-bottom: 20px; }
 @media (max-width: 800px) { .ai-proof-scroll { height: 380px; max-height: 65svh; } }
+
+/* Messbare SEO-Referenz auf der SEO-, AEO- und GEO-Seite. */
+.seo-proof { margin-top: clamp(56px, 7vw, 96px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--line); }
+.seo-proof-head { display: grid; gap: 14px; max-width: 680px; }
+.seo-proof-head h2 { font-size: clamp(30px, 3.6vw, 50px); line-height: 1.04; letter-spacing: -.035em; }
+.seo-proof-head p { color: var(--muted); font-size: 16px; line-height: 1.6; }
+.seo-proof-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: clamp(28px, 4vw, 48px) 0 0; }
+.seo-proof-facts > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 10px; padding: 22px 22px 22px 0; border-top: 1px solid var(--ink); }
+.seo-proof-facts > div + div { padding-left: 22px; border-left: 1px solid var(--line); }
+.seo-proof-facts dd { margin: 0; font-family: var(--font-heading-face), Arial, sans-serif; font-size: clamp(28px, 3vw, 44px); letter-spacing: -.04em; line-height: 1; }
+.seo-proof-facts dt { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.seo-proof-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; margin-top: 24px; }
+.seo-proof-foot > p { color: var(--muted); font-size: 12px; }
+.seo-proof-foot > div { display: flex; flex-wrap: wrap; gap: 24px; }
+@media (max-width: 900px) {
+  .seo-proof-facts { grid-template-columns: 1fr 1fr; }
+  .seo-proof-facts > div:nth-child(3) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 520px) {
+  .seo-proof-facts { grid-template-columns: 1fr; }
+  .seo-proof-facts > div + div { padding-left: 0; border-left: 0; }
+}
