@@ -1,3 +1,4 @@
+import { MotionRuntime } from './motion-runtime'
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
 import { Manrope } from 'next/font/google'
@@ -43,6 +44,7 @@ export function SiteDocument({ lang, children }: { lang: HdLang; children: React
           {STUDIO_COPY[lang].skip}
         </a>
         {children}
+        <MotionRuntime />
         <ActivityTracker />
         <TikTokEnquiryTracking />
         <Script

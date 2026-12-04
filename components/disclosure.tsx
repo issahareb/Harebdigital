@@ -18,6 +18,13 @@ type Props = {
   headingLevel?: 'h2' | 'h3'
   moreLabel: string
   lessLabel: string
+  /** Bewegung beim Erscheinen, siehe motion-runtime. */
+  motion?: string
+  delay?: number
+  /** Bild, das beim Überfahren des geschlossenen Kopfes mitschwebt. */
+  previewSrc?: string
+  /** Kurze Beschriftung für den Zeiger: öffnen und schließen. */
+  cursor?: [string, string]
 }
 
 /* Ein Bereich, der sich an Ort und Stelle öffnet. Der Inhalt bleibt im HTML
@@ -26,7 +33,7 @@ type Props = {
    Das Aufklappen ist eine lokale CSS-Animation (Grid-Zeile 0fr zu 1fr) und
    kein seitenweiter View Transition: Safari setzt das Standbild der
    angehefteten Kopfzeile sonst an die falsche Stelle und sie blinkt weg. */
-export function Disclosure({ id, className = '', title, summary, aside, children, lazy, headingLevel = 'h3', moreLabel, lessLabel }: Props) {
+export function Disclosure({ id, className = '', title, summary, aside, children, lazy, headingLevel = 'h3', moreLabel, lessLabel, motion, delay, previewSrc, cursor }: Props) {
   const [open, setOpen] = useState(false)
   const panel = useRef<HTMLDivElement>(null)
   const panelId = useId()
@@ -94,9 +101,9 @@ export function Disclosure({ id, className = '', title, summary, aside, children
   const toggle = () => setOpen(value => !value)
 
   return (
-    <article id={id} className={`disclosure ${className}`} data-open={open}>
+    <article id={id} className={`disclosure ${className}`} data-open={open} data-motion={motion} style={delay ? { '--d': `${delay}ms` } as React.CSSProperties : undefined}>
       <Heading className="disclosure-heading">
-        <button type="button" aria-expanded={open} aria-controls={panelId} onClick={toggle} data-track-id={`disclosure-${id}`}>
+        <button type="button" aria-expanded={open} aria-controls={panelId} onClick={toggle} data-track-id={`disclosure-${id}`} data-cursor={cursor ? cursor[open ? 1 : 0] : undefined} data-preview-src={!open ? previewSrc : undefined}>
           <span className="disclosure-title">{title}</span>
           {summary && <span className="disclosure-summary">{summary}</span>}
           <span className="disclosure-toggle">

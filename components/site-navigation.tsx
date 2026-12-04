@@ -136,7 +136,7 @@ export function SiteNavigation({ lang, copy: t }: {
       </nav>
       <div className="header-actions">
         {languages()}
-        <Link data-track-id="site-navigation-link-5" prefetch={false} href={localizedPath(lang, '/kontakt/')} className="header-cta">{t.project}<ArrowUpRight size={16} aria-hidden /></Link>
+        <Link data-track-id="site-navigation-link-5" data-magnetic prefetch={false} href={localizedPath(lang, '/kontakt/')} className="header-cta">{t.project}<ArrowUpRight size={16} aria-hidden /></Link>
         <button data-track-id="site-navigation-button-6" ref={toggle} type="button" className="menu-toggle" aria-label={t.menu}
           aria-controls="navigation-dialog" aria-haspopup="dialog" aria-expanded={open} onClick={openMenu}><MenuGlyph /></button>
       </div>

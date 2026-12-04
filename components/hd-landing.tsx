@@ -18,8 +18,13 @@ import { Disclosure } from './disclosure'
 import { HomeDemo } from './home-demos'
 import { ProjectConfigurator } from './interactive-studio'
 import { Glide, PageTransition } from './page-transition'
+import { Marquee } from './marquee'
+import { ProofBand } from './proof-band'
 import { AutoplayVideo } from './autoplay-video'
 import { TENSA_GATE_URL } from './tensa-case'
+
+/* Motiv, das beim Überfahren einer Kategorie mitschwebt. */
+const PREVIEW: Record<string, string> = { websites: 'design', ablaeufe: 'automation', content: 'social' }
 
 function Lines({ text }: { text: string }) {
   return <>{text.split('\n').map((line, i) => <span className="heading-line" key={i}>{line}</span>)}</>
@@ -57,12 +62,14 @@ export function HdLanding({ lang }: { lang: HdLang }) {
               <br />
               <ScrollAccent text={t.approach[1]} />
             </h2>
-            <p>{lang === 'de' ? 'Zeig, was dich ausmacht. Schaffe Vertrauen. Mach den nächsten Schritt einfach. Genau dafür entwickle ich deine Website.' : t.approachText}</p>
+            <p data-motion="fade">{lang === 'de' ? 'Zeig, was dich ausmacht. Schaffe Vertrauen. Mach den nächsten Schritt einfach. Genau dafür entwickle ich deine Website.' : t.approachText}</p>
           </section>
+
+          <Marquee lang={lang} />
 
           <section id="leistungen" className="home-services wrap" aria-labelledby="services-title">
             <header className="home-heading">
-              <h2 id="services-title"><Lines text={t.servicesTitle} /></h2>
+              <h2 id="services-title" data-motion="lines"><Lines text={t.servicesTitle} /></h2>
               <p>
                 <Link href={localizedPath(lang, '/leistungen/neue-website/')} transitionTypes={['nav-forward']} data-track-id="home-local-webdesign">{h.servicesLink}</Link>{' '}
                 {h.servicesIntro}
@@ -74,6 +81,9 @@ export function HdLanding({ lang }: { lang: HdLang }) {
                   key={category.id}
                   id={category.id}
                   className="category"
+                  motion="rule fade"
+                  previewSrc={`/studio/impulse/${PREVIEW[category.id] ?? 'studio'}-640.webp`}
+                  cursor={lang === 'de' ? ['Öffnen', 'Schließen'] : lang === 'en' ? ['Open', 'Close'] : ['Abrir', 'Cerrar']}
                   title={category.title}
                   summary={category.summary}
                   moreLabel={h.more}
@@ -122,13 +132,15 @@ export function HdLanding({ lang }: { lang: HdLang }) {
             </div>
           </section>
 
+          <ProofBand lang={lang} />
+
           <Glide>
             <section id="arbeiten" className="home-work wrap" aria-labelledby="work-title">
               <header className="home-heading">
-                <h2 id="work-title"><Lines text={t.workTitle} /></h2>
+                <h2 id="work-title" data-motion="lines"><Lines text={t.workTitle} /></h2>
               </header>
               <article className="work-feature">
-                <a href="https://www.taxibbessen.de/" className="work-feature-visual" aria-label={h.work.taxiSite}>
+                <a href="https://www.taxibbessen.de/" className="work-feature-visual" aria-label={h.work.taxiSite} data-motion="media" data-parallax data-cursor={lang === 'de' ? 'Ansehen' : lang === 'en' ? 'View' : 'Ver'}>
                   <ViewTransition name="project-taxi" share="morph" default="none">
                     <Image
                       src="/studio/evidence/taxi-desktop-20261016-v9.webp"
@@ -148,7 +160,7 @@ export function HdLanding({ lang }: { lang: HdLang }) {
                     className="work-feature-mobile"
                   />
                 </a>
-                <div className="work-feature-copy">
+                <div className="work-feature-copy" data-motion="fade" style={{ '--d': '220ms' } as React.CSSProperties}>
                   <h3>Taxi B&amp;B Essen</h3>
                   <p>{h.work.taxiText}</p>
                   <ul className="tag-list">{t.caseTags.map(tag => <li key={tag}>{tag}</li>)}</ul>
@@ -159,7 +171,7 @@ export function HdLanding({ lang }: { lang: HdLang }) {
                 </div>
               </article>
               <article className="work-feature work-feature-reverse">
-                <Link href={h.work.tensa.href} transitionTypes={['nav-forward']} className="work-feature-visual" aria-label={h.work.tensa.case}>
+                <Link href={h.work.tensa.href} transitionTypes={['nav-forward']} className="work-feature-visual" aria-label={h.work.tensa.case} data-motion="media" data-parallax data-cursor={lang === 'de' ? 'Ansehen' : lang === 'en' ? 'View' : 'Ver'}>
                   <ViewTransition name="project-tensa" share="morph" default="none">
                     <div className="work-feature-screen">
                       <AutoplayVideo poster="/projekte/tensa/launch-poster.webp" width={884} height={438} aria-label={h.work.tensa.video}>
@@ -168,7 +180,7 @@ export function HdLanding({ lang }: { lang: HdLang }) {
                     </div>
                   </ViewTransition>
                 </Link>
-                <div className="work-feature-copy">
+                <div className="work-feature-copy" data-motion="fade" style={{ '--d': '220ms' } as React.CSSProperties}>
                   <h3>TENSA</h3>
                   <p>{h.work.tensa.text}</p>
                   <ul className="tag-list">{h.work.tensa.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
@@ -180,7 +192,7 @@ export function HdLanding({ lang }: { lang: HdLang }) {
               </article>
               <ul className="work-list">
                 <li>
-                  <div className="work-row">
+                  <div className="work-row" data-motion="rule fade">
                     <Image src="/projekte/guardiangrid-login.jpg" alt="" width={1280} height={800} sizes="(max-width: 700px) 40vw, 220px" />
                     <span className="work-row-title">GuardianGrid</span>
                     <span className="work-row-meta">{h.work.guardian.meta}</span>
@@ -194,7 +206,7 @@ export function HdLanding({ lang }: { lang: HdLang }) {
           <Glide>
             <section id="zusammenarbeit" className="home-together wrap" aria-labelledby="together-title">
               <header className="home-heading">
-                <h2 id="together-title"><Lines text={h.together.title} /></h2>
+                <h2 id="together-title" data-motion="lines"><Lines text={h.together.title} /></h2>
               </header>
               <div className="together-list">
                 {h.together.rows.map(row => (
@@ -202,6 +214,7 @@ export function HdLanding({ lang }: { lang: HdLang }) {
                     key={row.id}
                     id={row.id}
                     className="together"
+                    motion="rule"
                     title={row.title}
                     summary={row.summary}
                     moreLabel={h.more}

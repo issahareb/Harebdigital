@@ -68,6 +68,7 @@ export function CinematicHero({ lang, copy: t }: { lang: HdLang; copy: HeroCopy 
               prefetch={false}
               href={localizedPath(lang, '/kontakt/')}
               className="button button-accent"
+              data-magnetic
             >
               {t.project}
               <ArrowUpRight size={19} aria-hidden />

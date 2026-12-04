@@ -7,6 +7,7 @@
 @import './hosting-care.css';
 @import './transitions.css';
 @import './home.css';
+@import './motion.css';
 
 @theme inline {
   --font-display: var(--font-heading-face), Arial, sans-serif;

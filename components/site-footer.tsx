@@ -17,7 +17,7 @@ export function SiteFooter({ lang, compact = false }: { lang: HdLang; compact?: 
         <div className="footer-invite wrap" data-reveal>
           <div>
             <span className="eyebrow">{t.project}</span>
-            <h2>
+            <h2 data-motion="rise">
               {t.contactTitle[0]}
               <br />
               <span>{t.contactTitle[1]}</span>
@@ -25,12 +25,12 @@ export function SiteFooter({ lang, compact = false }: { lang: HdLang; compact?: 
           </div>
           <div className="footer-invite-right">
             <p>{t.contactText}</p>
-            <Link data-track-id="site-footer-link-2" className="button button-dark" href={localizedPath(lang, '/kontakt/')}>
+            <Link data-track-id="site-footer-link-2" data-magnetic className="button button-dark" href={localizedPath(lang, '/kontakt/')}>
               {lang === 'de' ? 'Kontakt aufnehmen' : lang === 'en' ? 'Get in touch' : 'Contactar'}
               <ArrowUpRight size={20} aria-hidden />
             </Link>
             <div className="footer-portfolio-action" style={{ marginTop: 12 }}>
-              <a data-track-id="site-footer-portfolio" className="button button-accent" href={PORTFOLIO} rel="me">
+              <a data-track-id="site-footer-portfolio" data-magnetic className="button button-accent" href={PORTFOLIO} rel="me">
                 {lang === 'de' ? 'Zum Portfolio' : lang === 'en' ? 'View portfolio' : 'Ver portfolio'}
                 <ArrowUpRight size={20} strokeWidth={1.6} aria-hidden />
               </a>
@@ -42,7 +42,7 @@ export function SiteFooter({ lang, compact = false }: { lang: HdLang; compact?: 
         </div>
       )}
       {!compact && (
-        <div className="footer-wordmark">
+        <div className="footer-wordmark" data-motion="rise" style={{ '--d': '120ms' } as React.CSSProperties}>
           <span className="footer-brand-frame">
             <Image src="/brand/hareb-digital-dark-v3.png" alt="Hareb Digital" fill sizes="(max-width: 1200px) 92vw, 1200px" className="brand-image" />
           </span>
