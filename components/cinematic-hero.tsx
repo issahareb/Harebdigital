@@ -45,6 +45,11 @@ export function CinematicHero({ lang, copy: t }: { lang: HdLang; copy: HeroCopy 
   })
   const [enabled, setEnabled] = useState(true)
   const [allowed, setAllowed] = useState(false)
+  // Bis die Einstellungen geprüft sind, hat die Bühne schon ihre volle Höhe.
+  // Sonst wächst sie nach dem Laden um fast zwei Bildschirmhöhen, und der
+  // Browser setzt die wiederhergestellte Scrollposition bei jedem Neuladen
+  // ein Stück weiter nach unten.
+  const [checked, setChecked] = useState(false)
   const unavailable = useCallback(() => setAllowed(false), [])
   const active = enabled && allowed
   useEffect(() => {
@@ -52,6 +57,7 @@ export function CinematicHero({ lang, copy: t }: { lang: HdLang; copy: HeroCopy 
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
     const sync = () => setAllowed(!preference.matches && !connection?.saveData)
     sync()
+    setChecked(true)
     preference.addEventListener('change', sync)
     return () => preference.removeEventListener('change', sync)
   }, [])
@@ -59,10 +65,12 @@ export function CinematicHero({ lang, copy: t }: { lang: HdLang; copy: HeroCopy 
     <section
       className="cinematic-stage"
       data-pointer-depth
-      data-motion={String(active)}
+      data-motion={checked ? String(active) : 'true'}
       data-chapter="0"
       aria-labelledby="hero-title"
     >
+      {/* Ohne JavaScript gibt es keine Kamerafahrt: dann keine lange Scrollstrecke. */}
+      <noscript><style>{'.cinematic-stage[data-motion]{height:auto}.cinematic-stage[data-motion] .cinematic-frame{min-height:700px}'}</style></noscript>
       <div className="cinematic-frame">
         <div className="hero-copy">
           <p className="hero-kicker">{t.kicker}</p>
