@@ -283,3 +283,31 @@
   .roll-b { display: none; }
   :is(a, button):hover > .roll .roll-a { translate: none; }
 }
+
+/* ---------- Hero beim Laden ---------- */
+/* Wörter steigen nacheinander aus ihrer Maske, danach Text und Knopf.
+   Das Bild setzt sich aus leichter Nähe und Dämmerung. Das größte Element
+   beim Laden ist das Bild, nicht die Überschrift: die Ladezeit bleibt gleich. */
+.hero-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0 .04em .14em;
+  margin: 0 -.04em -.14em;
+}
+.hero-word > span {
+  display: inline-block;
+  transform-origin: left bottom;
+  animation: hero-word 1.25s var(--ease-morph) both;
+  animation-delay: calc(var(--w, 0) * 75ms + 140ms);
+}
+@keyframes hero-word { from { transform: translateY(112%) rotate(6deg); } }
+.hero-kicker { animation: hero-fade .9s var(--ease-morph) both .05s; }
+.hero-copy > p:not(.hero-kicker) { animation: hero-fade 1.05s var(--ease-morph) both .7s; }
+.hero-actions { animation: hero-fade 1.05s var(--ease-morph) both .85s; }
+@keyframes hero-fade { from { opacity: 0; transform: translateY(18px); } }
+.hero-artwork { animation: hero-settle 2.2s var(--ease-morph) both; }
+@keyframes hero-settle { from { scale: 1.1; filter: brightness(.5) saturate(.75); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-word > span, .hero-kicker, .hero-copy > p, .hero-actions, .hero-artwork { animation: none; }
+}

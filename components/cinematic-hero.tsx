@@ -1,7 +1,7 @@
 'use client'
 import { RollText } from './roll-text'
 
-import { useCallback, useEffect, useState } from 'react'
+import { Fragment, useCallback, useEffect, useState, type CSSProperties } from 'react'
 import { preload } from 'react-dom'
 import Link from 'next/link'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
@@ -27,6 +27,12 @@ type HeroCopy = Pick<
 const HERO_AVIF_SRCSET = '/studio/impulse/hero-768.avif 768w, /studio/impulse/hero-1280.avif 1280w, /studio/impulse/hero-1920.avif 1920w'
 
 /** The page stays native-scrollable; an actual camera journey drives the frames. */
+/* Jedes Wort steigt beim Laden aus seiner eigenen Maske. Der Text steht
+   vollständig im HTML; ohne Animation ist er sofort lesbar. */
+function HeroWords({ text, start }: { text: string; start: number }) {
+  return <>{text.split(' ').map((word, i) => <Fragment key={i}>{i > 0 && ' '}<span className="hero-word"><span style={{ '--w': start + i } as CSSProperties}>{word}</span></span></Fragment>)}</>
+}
+
 export function CinematicHero({ lang, copy: t }: { lang: HdLang; copy: HeroCopy }) {
   // React does not automatically preload images inside <picture>. Start the
   // exact responsive AVIF candidate in the head, without also fetching WebP.
@@ -61,8 +67,8 @@ export function CinematicHero({ lang, copy: t }: { lang: HdLang; copy: HeroCopy 
         <div className="hero-copy">
           <p className="hero-kicker">{t.kicker}</p>
           <h1 id="hero-title">
-            {t.headline[0]} <br />
-            <span>{t.headline[1]}</span>
+            <HeroWords text={t.headline[0]} start={0} />{' '}<br />
+            <span className="hero-accent"><HeroWords text={t.headline[1]} start={t.headline[0].split(' ').length} /></span>
           </h1>
           <p>{t.intro}</p>
           <div className="hero-actions">

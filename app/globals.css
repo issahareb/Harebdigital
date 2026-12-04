@@ -433,7 +433,7 @@ h3,
   line-height: 1.05;
   font-weight: 450;
 }
-.hero-copy h1 span {
+.hero-copy h1 .hero-accent {
   color: #e5e5cc;
 }
 .hero-copy > p {
@@ -1785,7 +1785,7 @@ textarea.hd-feld {
     width: 100%;
     transform: none !important;
   }
-  .hero-copy h1 span,
+  .hero-copy h1 .hero-accent,
   .hero-copy > p {
     color: black;
   }
@@ -1860,7 +1860,7 @@ main:has(> .cinematic-stage) { display: flow-root; }
 .cinematic-stage[data-intro-hidden='true'] .hero-copy { pointer-events: none; }
 .hero-copy:focus-within { pointer-events: auto; }
 .hero-copy h1 { font-size: clamp(62px, 6.7vw, 108px); }
-.hero-copy h1 span { color: var(--accent); }
+.hero-copy h1 .hero-accent { color: var(--accent); }
 .hero-bottomline { z-index: 3; bottom: calc(24px + var(--hero-gutter) * (1 - var(--hero-expansion))); }
 .hero-material { color: #fff; }
 .journey-caption { position: absolute; left: 5.5%; bottom: 120px; right: 5.5%; pointer-events: none; }
