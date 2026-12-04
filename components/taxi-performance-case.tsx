@@ -18,10 +18,10 @@ export function TaxiPerformanceCase() {
   return <section className={styles.case} aria-labelledby="performance-case-title" id="performance">
     <span className="eyebrow">WEITERENTWICKLUNG · GEMESSEN AM {series.localDate}</span>
     <h2 id="performance-case-title">Andere reden über Qualität.<br />Wir messen sie.</h2>
-    <p className={styles.intro}>Ein konkreter Optimierungsschritt an der veröffentlichten Website: kleinere Bilddateien, weniger JavaScript beim Start und Funktionen, die erst bei Bedarf rechnen. Die Gestaltung und die Wege zur Anfrage bleiben erhalten.</p>
+    <p className={styles.intro}>Ein konkreter Optimierungsschritt an der veröffentlichten Website: kleinere Bilddateien, weniger JavaScript beim Start und Funktionen, die erst bei Bedarf rechnen. Die Gestaltung und die Wege zur Anfrage bleiben erhalten. Beide Spalten zeigen die neue Website: erst die Version direkt nach dem Relaunch, dann den optimierten Stand.</p>
     <dl className={styles.highlights}>
       <div><dt>Mobile Performance</dt><dd><span>{mobile.before.performance.median}</span><span aria-label="auf"><ArrowRight size={17} aria-hidden /></span>{mobile.after.performance.median}</dd><p>Median aus je drei Läufen · von 100 Punkten</p></div>
-      <div><dt>Größter Inhalt auf Mobile</dt><dd>{seconds(mobile.after.lcp.median)}</dd><p>Vor dieser Optimierung: {seconds(mobile.before.lcp.median)}</p></div>
+      <div><dt>Größter Inhalt auf Mobile</dt><dd>{seconds(mobile.after.lcp.median)}</dd><p>Erste Version nach dem Relaunch: {seconds(mobile.before.lcp.median)}</p></div>
       <div><dt>Weniger Daten beim Einstieg</dt><dd>{reduction} %</dd><p>Vergleich der mobilen Medianwerte</p></div>
     </dl>
     <div className={styles.tables}>
@@ -29,9 +29,9 @@ export function TaxiPerformanceCase() {
         const result = series.sites.taxi[mode]
         return <div key={mode}><h3>{mode === 'mobile' ? 'Mobile' : 'Desktop'}</h3><table>
           <caption className={styles.visuallyHidden}>{mode === 'mobile' ? 'Mobile' : 'Desktop'}: Median aus je drei Lighthouse-Läufen</caption>
-          <thead><tr><th scope="col">Messwert</th><th scope="col">Vorher</th><th scope="col">Nachher</th></tr></thead>
+          <thead><tr><th scope="col">Messwert</th><th scope="col">Erste Version</th><th scope="col">Optimiert</th></tr></thead>
           <tbody>{metrics.map(metric => <tr key={metric.key}><th scope="row">{metric.label}</th><td>{metric.format(result.before[metric.key].median)}</td><td>{metric.format(result.after[metric.key].median)}</td></tr>)}</tbody>
-        </table><p className={styles.range}>Performance-Spannweite: vorher {result.before.performance.min} bis {result.before.performance.max}, nachher {result.after.performance.min} bis {result.after.performance.max}.</p></div>
+        </table><p className={styles.range}>Performance-Spannweite: erste Version {result.before.performance.min} bis {result.before.performance.max}, optimiert {result.after.performance.min} bis {result.after.performance.max}.</p></div>
       })}
     </div>
     <p className={styles.note}>Barrierefreiheit, Best Practices und SEO: in allen TaxiBB-Läufen dieser Serie jeweils 100 Punkte. 90 bis 100 Performance-Punkte auf Mobile bleiben ein Ziel; die gemessenen Werte stehen oben.</p>
