@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Hareb Digital – Motion Ad</title>
+<style>
+  html,body{margin:0;background:#111;height:100%}
+  body{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;font:14px system-ui;color:#ccc}
+  canvas{display:block;height:88vh;aspect-ratio:9/16;background:#f3f1eb}
+  body.render canvas{height:auto;width:1080px}
+  body.render #ui{display:none}
+  #ui{display:flex;gap:10px;align-items:center;width:min(60vh,90vw)}
+  #ui input{flex:1}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="ui"><button id="pp">Pause</button><input id="sc" type="range" min="0" max="25" step="0.01" value="0"><span id="tt">0.00</span></div>
+<script src="assets/opentype.js"></script>
+<script src="motion.js"></script>
+</body>
+</html>
