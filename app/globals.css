@@ -2110,7 +2110,7 @@ body :is(button, .button, .header-cta, .hd-cta, .round-link, .motion-feature-cta
 .control-confirm[data-confirmed='true'] svg:last-child { opacity: 1; transform: rotate(0) scale(1); }
 .menu-glyph i { transition: transform .38s cubic-bezier(.22,1,.36,1), opacity .25s, width .38s; }
 @media (hover: hover) {
-  :where(.motion-toggle, .menu-toggle, .showcase-buttons button, .motion-feature-player button):not(:disabled):hover { box-shadow: 0 0 0 4px color-mix(in srgb,currentColor 8%,transparent); }
+  :where(.motion-toggle, .menu-toggle, .showcase-buttons button):not(:disabled):hover { box-shadow: 0 0 0 4px color-mix(in srgb,currentColor 8%,transparent); }
 }
 @media (prefers-reduced-motion: reduce) {
   :where(button, .button, .header-cta, .hd-cta, .round-link, .motion-feature-cta), .control-playback i, .control-sound g, .control-confirm svg, .menu-glyph i { transition: none !important; }
@@ -2210,4 +2210,4 @@ body:has(.website-landing-page) > [data-track-ignore] > button { position: stati
 .ai-proof-toolbar > span:last-child { display:flex; align-items:center; gap:6px; }
 
 .subpage .motion-feature .wrap,.subpage .ttc.wrap { width:100%; }
-.subpage .motion-feature { margin-top:70px; }
+.subpage .motion-feature { --mf-pad:clamp(20px,4vw,56px); margin-top:70px; padding-inline:var(--mf-pad); border-radius:16px; }
