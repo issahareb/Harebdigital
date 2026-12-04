@@ -1,4 +1,5 @@
 'use client'
+import { RollText } from './roll-text'
 
 import { useCallback, useEffect, useState } from 'react'
 import { preload } from 'react-dom'
@@ -51,6 +52,7 @@ export function CinematicHero({ lang, copy: t }: { lang: HdLang; copy: HeroCopy 
   return (
     <section
       className="cinematic-stage"
+      data-pointer-depth
       data-motion={String(active)}
       data-chapter="0"
       aria-labelledby="hero-title"
@@ -69,9 +71,10 @@ export function CinematicHero({ lang, copy: t }: { lang: HdLang; copy: HeroCopy 
               href={localizedPath(lang, '/kontakt/')}
               className="button button-accent"
               data-magnetic
+              data-fill
             >
-              {t.project}
-              <ArrowUpRight size={19} aria-hidden />
+              <RollText>{t.project}</RollText>
+              <span className="cta-arrow"><ArrowUpRight size={18} aria-hidden /></span>
             </Link>
           </div>
         </div>

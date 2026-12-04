@@ -1,4 +1,3 @@
-import { EditorialMotion } from './editorial-motion'
 import { SiteHeader } from './site-header'
 import { SiteFooter } from './site-footer'
 import { PageTransition } from './page-transition'
@@ -24,7 +23,6 @@ export function HdUnterseite({
         </main>
         <SiteFooter lang={lang} compact />
       </PageTransition>
-      <EditorialMotion />
     </>
   )
 }

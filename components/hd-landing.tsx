@@ -140,7 +140,7 @@ export function HdLanding({ lang }: { lang: HdLang }) {
                 <h2 id="work-title" data-motion="lines"><Lines text={t.workTitle} /></h2>
               </header>
               <article className="work-feature">
-                <a href="https://www.taxibbessen.de/" className="work-feature-visual" aria-label={h.work.taxiSite} data-motion="media" data-parallax data-cursor={lang === 'de' ? 'Ansehen' : lang === 'en' ? 'View' : 'Ver'}>
+                <a href="https://www.taxibbessen.de/" className="work-feature-visual" aria-label={h.work.taxiSite} data-motion="media" data-parallax data-tilt="4" data-cursor={lang === 'de' ? 'Ansehen' : lang === 'en' ? 'View' : 'Ver'}>
                   <ViewTransition name="project-taxi" share="morph" default="none">
                     <Image
                       src="/studio/evidence/taxi-desktop-20261016-v9.webp"
@@ -171,7 +171,7 @@ export function HdLanding({ lang }: { lang: HdLang }) {
                 </div>
               </article>
               <article className="work-feature work-feature-reverse">
-                <Link href={h.work.tensa.href} transitionTypes={['nav-forward']} className="work-feature-visual" aria-label={h.work.tensa.case} data-motion="media" data-parallax data-cursor={lang === 'de' ? 'Ansehen' : lang === 'en' ? 'View' : 'Ver'}>
+                <Link href={h.work.tensa.href} transitionTypes={['nav-forward']} className="work-feature-visual" aria-label={h.work.tensa.case} data-motion="media" data-parallax data-tilt="4" data-cursor={lang === 'de' ? 'Ansehen' : lang === 'en' ? 'View' : 'Ver'}>
                   <ViewTransition name="project-tensa" share="morph" default="none">
                     <div className="work-feature-screen">
                       <AutoplayVideo poster="/projekte/tensa/launch-poster.webp" width={884} height={438} aria-label={h.work.tensa.video}>

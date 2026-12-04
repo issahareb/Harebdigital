@@ -18,7 +18,6 @@ import { PORTFOLIO } from '@/lib/marke'
 import { SiteHeader } from './site-header'
 import { SiteFooter } from './site-footer'
 import { PageTransition } from './page-transition'
-import { EditorialMotion } from './editorial-motion'
 import { VISUAL_COPY } from '@/lib/service-visuals'
 import { StudioEvidence } from './service-visual'
 
@@ -171,5 +170,5 @@ export function CollaborationDetails({ lang }: { lang: HdLang }) {
 
 <div className="wrap section-space">{lang === 'de' && <LocalServices />}</div>
 <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', '@id': `${DOMAIN}${localizedPath(lang, '/zusammenarbeit/')}#faq`, inLanguage: lang, mainEntity: t.faq.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) }} />
-</main><SiteFooter lang={lang} /></PageTransition><EditorialMotion /></>
+</main><SiteFooter lang={lang} /></PageTransition></>
 }

@@ -1,3 +1,4 @@
+import { RollText } from './roll-text'
 import Link from 'next/link'
 import { SERVICE_LINKS } from '@/lib/service-links'
 import Image from 'next/image'
@@ -12,7 +13,7 @@ import { PrivacySettingsLink } from './privacy-settings-link'
 export function SiteFooter({ lang, compact = false }: { lang: HdLang; compact?: boolean }) {
   const t = STUDIO_COPY[lang]
   return (
-    <footer data-track-section="site-footer-footer-1" className={`site-footer${compact ? ' site-footer--compact' : ''}`}>
+    <footer data-track-section="site-footer-footer-1" className={`site-footer${compact ? ' site-footer--compact' : ''}`} data-spotlight>
       {!compact && (
         <div className="footer-invite wrap" data-reveal>
           <div>
@@ -25,14 +26,14 @@ export function SiteFooter({ lang, compact = false }: { lang: HdLang; compact?: 
           </div>
           <div className="footer-invite-right">
             <p>{t.contactText}</p>
-            <Link data-track-id="site-footer-link-2" data-magnetic className="button button-dark" href={localizedPath(lang, '/kontakt/')}>
-              {lang === 'de' ? 'Kontakt aufnehmen' : lang === 'en' ? 'Get in touch' : 'Contactar'}
-              <ArrowUpRight size={20} aria-hidden />
+            <Link data-track-id="site-footer-link-2" data-magnetic data-fill className="button button-dark" href={localizedPath(lang, '/kontakt/')}>
+              <RollText>{lang === 'de' ? 'Kontakt aufnehmen' : lang === 'en' ? 'Get in touch' : 'Contactar'}</RollText>
+              <span className="cta-arrow"><ArrowUpRight size={18} aria-hidden /></span>
             </Link>
             <div className="footer-portfolio-action" style={{ marginTop: 12 }}>
-              <a data-track-id="site-footer-portfolio" data-magnetic className="button button-accent" href={PORTFOLIO} rel="me">
-                {lang === 'de' ? 'Zum Portfolio' : lang === 'en' ? 'View portfolio' : 'Ver portfolio'}
-                <ArrowUpRight size={20} strokeWidth={1.6} aria-hidden />
+              <a data-track-id="site-footer-portfolio" data-magnetic data-fill className="button button-accent" href={PORTFOLIO} rel="me">
+                <RollText>{lang === 'de' ? 'Zum Portfolio' : lang === 'en' ? 'View portfolio' : 'Ver portfolio'}</RollText>
+                <span className="cta-arrow"><ArrowUpRight size={18} aria-hidden /></span>
               </a>
             </div>
             <a data-track-id="site-footer-a-3" className="footer-email" href={`mailto:${marke.kontaktEmail}`}>
@@ -43,7 +44,7 @@ export function SiteFooter({ lang, compact = false }: { lang: HdLang; compact?: 
       )}
       {!compact && (
         <div className="footer-wordmark" data-motion="rise" style={{ '--d': '120ms' } as React.CSSProperties}>
-          <span className="footer-brand-frame">
+          <span className="footer-brand-frame" data-tilt="7">
             <Image src="/brand/hareb-digital-dark-v3.png" alt="Hareb Digital" fill sizes="(max-width: 1200px) 92vw, 1200px" className="brand-image" />
           </span>
         </div>

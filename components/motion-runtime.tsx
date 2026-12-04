@@ -16,6 +16,13 @@ import { useEffect, useRef } from 'react'
    data-cursor="Text"    der Zeiger wird zu einem beschrifteten Kreis
    data-preview-src      beim Überfahren schwebt ein Vorschaubild mit
    data-spotlight        ein Lichtkegel folgt dem Zeiger (--mx, --my)
+   data-fill             eine Fläche füllt den Knopf vom Eintrittspunkt des Zeigers aus
+   data-tilt             eine Karte neigt sich zum Zeiger, mit Glanzlicht
+   data-recount          beim Überfahren zählen die Zahlen darin erneut
+   data-pointer-depth    --px und --py (-1 bis 1) folgen dem Zeiger für Tiefe
+
+   Auf Unterseiten bekommen h2 automatisch "rise", [data-reveal] "fade" und
+   die Leistungsbilder "media" mit Neigung: eine Grammatik für alle Seiten.
 
    Ohne JavaScript, bei reduzierter Bewegung und für Inhalte, die beim Laden
    schon sichtbar sind, passiert nichts: der Inhalt steht einfach da. */
@@ -23,7 +30,7 @@ import { useEffect, useRef } from 'react'
 type Counter = { el: HTMLElement; target: number; decimals: number; prefix: string; suffix: string }
 
 const parseCount = (el: HTMLElement): Counter | null => {
-  const raw = el.dataset.count ?? el.textContent ?? ''
+  const raw = el.dataset.countValue || el.textContent || ''
   const match = raw.match(/^(\D*?)([\d.,]+)(.*)$/s)
   if (!match) return null
   const [, prefix, number, suffix] = match
@@ -81,17 +88,25 @@ export function MotionRuntime() {
     }
 
     const scan = () => {
+      // Unterseiten folgen derselben Grammatik, ohne jede Seite einzeln anzufassen.
+      document.querySelectorAll<HTMLElement>('main:not(.home) h2:not([data-motion])').forEach(el => el.setAttribute('data-motion', 'rise'))
+      document.querySelectorAll<HTMLElement>('[data-reveal]:not([data-motion])').forEach(el => el.setAttribute('data-motion', 'fade'))
+      document.querySelectorAll<HTMLElement>('.service-detail-art:not([data-motion])').forEach(el => { el.setAttribute('data-motion', 'media'); el.setAttribute('data-tilt', '') })
       const fresh = [...document.querySelectorAll<HTMLElement>('[data-motion], [data-count]')].filter(el => !seen.has(el))
       if (!fresh.length) return
       // Erst alle Positionen lesen, dann schreiben: sonst rechnet der Browser bei jedem Element neu.
       const below = fresh.map(el => el.getBoundingClientRect().top > innerHeight * 0.92)
       fresh.forEach((el, i) => {
         seen.add(el)
-        if (!below[i]) return
         if (el.hasAttribute('data-count')) {
+          el.dataset.countValue = el.textContent ?? ''
           const counter = parseCount(el)
-          if (counter) { counters.set(el, counter); el.textContent = counter.prefix + (0).toLocaleString('de-DE', { minimumFractionDigits: counter.decimals }) + counter.suffix }
+          if (counter) {
+            counters.set(el, counter)
+            if (below[i]) el.textContent = counter.prefix + (0).toLocaleString('de-DE', { minimumFractionDigits: counter.decimals }) + counter.suffix
+          }
         }
+        if (!below[i]) return
         el.dataset.motionState = 'pending'
         el.querySelectorAll<HTMLElement>(':scope .heading-line').forEach((line, n) => line.style.setProperty('--line', String(n)))
         pending.push(el)
@@ -131,6 +146,7 @@ export function MotionRuntime() {
     const follower = { x: pointer.x, y: pointer.y, scale: 0 }
     const card = { x: pointer.x, y: pointer.y, opacity: 0 }
     let cursorTarget = 0, cursorText = '', previewSrc = '', magnet: HTMLElement | null = null
+    let tilted: HTMLElement | null = null, recounted: HTMLElement | null = null, depth: HTMLElement | null = null
 
     let hasPointer = false
     const onPointerMove = (event: PointerEvent) => {
@@ -163,6 +179,36 @@ export function MotionRuntime() {
         spot.style.setProperty('--mx', `${(clientX - box.left).toFixed(0)}px`)
         spot.style.setProperty('--my', `${(clientY - box.top).toFixed(0)}px`)
       }
+      const fill = target?.closest<HTMLElement>('[data-fill]')
+      if (fill) {
+        const box = fill.getBoundingClientRect()
+        fill.style.setProperty('--fx', `${(clientX - box.left).toFixed(0)}px`)
+        fill.style.setProperty('--fy', `${(clientY - box.top).toFixed(0)}px`)
+      }
+      // Neigung: höchstens wenige Grad, das Glanzlicht folgt dem Zeiger.
+      const nextTilt = target?.closest<HTMLElement>('[data-tilt]') ?? null
+      if (tilted && tilted !== nextTilt) { tilted.style.removeProperty('--rx'); tilted.style.removeProperty('--ry'); tilted.removeAttribute('data-tilting') }
+      tilted = nextTilt
+      if (tilted) {
+        const box = tilted.getBoundingClientRect()
+        const nx = (clientX - box.left) / box.width - 0.5, ny = (clientY - box.top) / box.height - 0.5
+        const max = Number(tilted.dataset.tilt) || 5
+        tilted.style.setProperty('--rx', `${(-ny * max).toFixed(2)}deg`)
+        tilted.style.setProperty('--ry', `${(nx * max).toFixed(2)}deg`)
+        tilted.style.setProperty('--gx', `${((nx + 0.5) * 100).toFixed(0)}%`)
+        tilted.style.setProperty('--gy', `${((ny + 0.5) * 100).toFixed(0)}%`)
+        tilted.setAttribute('data-tilting', '')
+      }
+      const nextRecount = target?.closest<HTMLElement>('[data-recount]') ?? null
+      if (nextRecount && nextRecount !== recounted) nextRecount.querySelectorAll('[data-count]').forEach(el => { const c = counters.get(el); if (c) runCounter(c) })
+      recounted = nextRecount
+      const nextDepth = target?.closest<HTMLElement>('[data-pointer-depth]') ?? null
+      if (depth && depth !== nextDepth) { depth.style.removeProperty('--px'); depth.style.removeProperty('--py') }
+      depth = nextDepth
+      if (depth) {
+        depth.style.setProperty('--px', ((clientX / innerWidth) * 2 - 1).toFixed(3))
+        depth.style.setProperty('--py', ((clientY / innerHeight) * 2 - 1).toFixed(3))
+      }
       const nextMagnet = target?.closest<HTMLElement>('[data-magnetic]') ?? null
       if (magnet && magnet !== nextMagnet) magnet.style.transform = ''
       magnet = nextMagnet
@@ -173,7 +219,7 @@ export function MotionRuntime() {
         magnet.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`
       }
     }
-    const onLeave = () => { cursorTarget = 0; previewSrc = ''; if (magnet) magnet.style.transform = ''; magnet = null; wake() }
+    const onLeave = () => { hover(null, pointer.x, pointer.y); cursorTarget = 0; previewSrc = ''; wake() }
 
     /* Eine Schleife, die nur läuft, solange sich etwas bewegt */
     let frame = 0

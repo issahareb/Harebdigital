@@ -1,3 +1,4 @@
+import { RollText } from './roll-text'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import type { HdLang } from '@/lib/hd-texte'
@@ -41,12 +42,12 @@ export function ProofBand({ lang }: { lang: HdLang }) {
     <div className="proof-band-inner wrap">
       <h2 id="proof-title" data-motion="lines">{t.title.map(line => <span key={line} className="heading-line">{line}</span>)}</h2>
       <dl className="proof-grid">
-        {t.stats.map((stat, i) => <div key={stat.text} className="proof-stat" data-motion="rule fade" style={{ '--d': `${i * 110}ms` } as React.CSSProperties}>
+        {t.stats.map((stat, i) => <div key={stat.text} className="proof-stat" data-motion="rule fade" data-tilt="6" data-recount data-cursor={lang === 'de' ? 'Nochmal' : lang === 'en' ? 'Again' : 'Otra vez'} style={{ '--d': `${i * 110}ms` } as React.CSSProperties}>
           <dt>{stat.text}</dt>
           <dd><span className="proof-value"><span data-count>{stat.value}</span>{stat.unit && <small>{stat.unit}</small>}</span><span className="proof-source">{stat.source}</span></dd>
         </div>)}
       </dl>
-      {t.link && <Link className="proof-link" href={t.link.href} transitionTypes={['nav-forward']} data-magnetic>{t.link.label}<ArrowUpRight size={18} aria-hidden /></Link>}
+      {t.link && <Link className="proof-link" href={t.link.href} transitionTypes={['nav-forward']} data-magnetic data-fill><RollText>{t.link.label}</RollText><span className="cta-arrow"><ArrowUpRight size={17} aria-hidden /></span></Link>}
     </div>
   </section>
 }
