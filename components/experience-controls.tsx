@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Check, ChevronDown } from 'lucide-react'
 import s from './interactive-studio.module.css'
 
@@ -17,7 +16,6 @@ export function AnimatedSelect({ label, value, options, onChange, placeholder = 
   const list = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
   const [focused, setFocused] = useState(0)
-  const reduced = useReducedMotion()
   const active = options.find(option => option.value === value)
   const close = (restore = false) => { setOpen(false); if (restore) trigger.current?.focus({ preventScroll: true }) }
 
@@ -42,8 +40,7 @@ export function AnimatedSelect({ label, value, options, onChange, placeholder = 
       onClick={() => open ? close() : show()} onKeyDown={event => { if (['ArrowDown', 'ArrowUp'].includes(event.key)) { event.preventDefault(); show() } }}>
       <span id={`${id}-value`}>{active?.label ?? placeholder}</span><ChevronDown size={17} aria-hidden />
     </button>
-    <AnimatePresence initial={false}>{open && <motion.div ref={list} id={`${id}-list`} role="listbox" aria-labelledby={`${id}-label`} className={s.selectMenu}
-      initial={{ opacity: 0, y: reduced ? 0 : -8, scale: reduced ? 1 : 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: reduced ? 0 : -5 }} transition={{ duration: reduced ? 0 : 0.18 }}
+    {open && <div ref={list} id={`${id}-list`} role="listbox" aria-labelledby={`${id}-label`} className={`${s.selectMenu} ${s.menuIn}`}
       onKeyDown={event => {
         if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); close(true) }
         if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); move(event.key === 'ArrowDown' ? 1 : -1) }
@@ -54,6 +51,6 @@ export function AnimatedSelect({ label, value, options, onChange, placeholder = 
         onFocus={() => setFocused(index)} onClick={() => { onChange(option.value); close(true) }}>
         <span>{option.label}{option.hint && <small>{option.hint}</small>}</span>{value === option.value && <Check size={16} aria-hidden />}
       </button>)}
-    </motion.div>}</AnimatePresence>
+    </div>}
   </div>
 }

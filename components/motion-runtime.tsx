@@ -133,9 +133,13 @@ export function MotionRuntime() {
       }
       wake()
     })
+    const bandObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) (entry.target as HTMLElement).toggleAttribute('data-offscreen', !entry.isIntersecting)
+    })
     const watchParallax = () => {
       document.querySelectorAll<HTMLElement>('[data-parallax]').forEach(el => parallaxObserver.observe(el))
       marquees = [...document.querySelectorAll<HTMLElement>('.marquee')]
+      marquees.forEach(band => bandObserver.observe(band))
     }
     watchParallax()
     const parallaxScan = new MutationObserver(() => watchParallax())
@@ -276,7 +280,7 @@ export function MotionRuntime() {
 
     return () => {
       root.classList.remove('motion-ready', 'has-follower')
-      mutations.disconnect(); parallaxObserver.disconnect(); parallaxScan.disconnect()
+      mutations.disconnect(); parallaxObserver.disconnect(); bandObserver.disconnect(); parallaxScan.disconnect()
       removeEventListener('scroll', wake)
       removeEventListener('pointermove', onPointerMove)
       document.documentElement.removeEventListener('pointerleave', onLeave)

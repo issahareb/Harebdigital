@@ -7,7 +7,9 @@ const ITEMS: Record<HdLang, string[]> = {
 }
 
 function Star() {
-  return <svg className="marquee-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z" /></svg>
+  // Gedreht wird die HTML-Hülle: Animationen direkt am SVG zwingen den Browser,
+  // jedes Bild auf dem Hauptthread neu zu berechnen.
+  return <span className="marquee-star" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z" /></svg></span>
 }
 
 /* Laufendes Band mit den Leistungen. Rein dekorativ: die Leistungen stehen

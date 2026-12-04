@@ -153,10 +153,14 @@
   white-space: nowrap;
 }
 .marquee-item:nth-child(4n + 3) { color: transparent; -webkit-text-stroke: 1px var(--ink); }
-.marquee-star { flex: none; width: clamp(18px, 2vw, 30px); height: clamp(18px, 2vw, 30px); color: #8eaa3c; animation: marquee-spin 9s linear infinite; }
+.marquee-star { display: block; flex: none; width: clamp(18px, 2vw, 30px); height: clamp(18px, 2vw, 30px); color: #8eaa3c; animation: marquee-spin 9s linear infinite; will-change: transform; }
+.marquee-star svg { display: block; width: 100%; height: 100%; }
+.marquee-track { will-change: transform; }
+/* Außerhalb des Bildes ruht das Band */
+.marquee[data-offscreen] .marquee-track, .marquee[data-offscreen] .marquee-star { animation-play-state: paused; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(-50%); } }
-@keyframes marquee-spin { to { rotate: 1turn; } }
+@keyframes marquee-spin { to { transform: rotate(1turn); } }
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-track, .marquee-star { animation: none; }
@@ -307,7 +311,7 @@
 .hero-actions { animation: hero-fade 1.05s var(--ease-morph) both .85s; }
 @keyframes hero-fade { from { opacity: 0; transform: translateY(18px); } }
 .hero-artwork { animation: hero-settle 2.2s var(--ease-morph) both; }
-@keyframes hero-settle { from { scale: 1.1; filter: brightness(.5) saturate(.75); } }
+@keyframes hero-settle { from { scale: 1.1; opacity: .5; } }
 @media (prefers-reduced-motion: reduce) {
   .hero-word > span, .hero-kicker, .hero-copy > p, .hero-actions, .hero-artwork { animation: none; }
 }

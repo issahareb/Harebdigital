@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Menu, Monitor, Smartphone, X } from 'lucide-react'
 import Link from 'next/link'
 import { AnimatedSelect } from './experience-controls'
@@ -36,7 +35,7 @@ function SitePreview({ goal, design = 0, device = 'desktop', accent = true, name
       <nav className={s.previewNav} aria-label="Navigation der Designvorschau"><span className={s.previewBrand}>{name}</span><button type="button" aria-label={menu ? 'Vorschaumenü schließen' : 'Vorschaumenü öffnen'} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X size={19} /> : <Menu size={19} />}</button></nav>
       {menu && <div className={s.previewMenu}>{(['start', 'angebot', 'kontakt'] as const).map((value, index) => <button type="button" key={value} onClick={() => { setPage(value); setMenu(false) }}><span>0{index + 1}</span>{value === 'start' ? 'Start' : value === 'angebot' ? 'Unser Angebot' : 'Kontakt'}<ArrowUpRight size={17} /></button>)}</div>}
       <div className={s.previewScroll} tabIndex={0} aria-label="Bedienbare Website-Vorschau">
-        <AnimatePresence mode="wait" initial={false}><motion.div key={`${goal}-${page}-${design}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.14 }}>
+        <div key={`${goal}-${page}-${design}`} className={s.swapIn}>
           <div className={s.previewHero}>
             <span className={s.previewEyebrow}>{goal === 'termine' ? appointment.label : goal === 'verkaufen' ? 'AUSGEWÄHLT. FÜR DEINEN ALLTAG.' : 'DEIN ANGEBOT. DEIN AUFTRITT.'}</span>
             <h3>{page === 'kontakt' ? 'Ein guter Anfang?\nEin Gespräch.' : page === 'angebot' ? goal === 'verkaufen' ? 'Weniger suchen.\nMehr entdecken.' : 'Passend zu dir.\nBis ins Detail.' : goal === 'termine' ? appointment.title : item.title}</h3>
@@ -47,7 +46,7 @@ function SitePreview({ goal, design = 0, device = 'desktop', accent = true, name
           {goal === 'verkaufen' ? <div className={s.shopGrid}>{['Contour Vase', 'Studio Tablett', 'Arc Leuchte'].map((product, index) => <article key={product}><div className={s.productObject} data-product={index}><i /></div><span>OBJEKT / 0{index + 1}</span><h4>{product}</h4><div><strong>{[49, 39, 89][index]} €</strong><button type="button" onClick={() => { setCart(cart + 1); setBasketOpen(true) }} aria-label={`${product} zum Demo-Warenkorb hinzufügen`}>Hinzufügen<ArrowUpRight size={13} /></button></div></article>)}</div> : goal === 'termine' ? <div className={s.miniBooking}><strong>Dein nächster freier Moment.</strong><span>Beispielwoche · Wähle Tag und Zeit</span><div>{[16,17,18,19,20].map((day,index) => <button type="button" key={day} aria-pressed={previewDay === day} onClick={() => setPreviewDay(day)}><small>{['Mo','Di','Mi','Do','Fr'][index]}</small>{day}</button>)}</div><div>{['10:00','11:30','14:00'].map(time => <button type="button" key={time} aria-pressed={previewTime === time} onClick={() => setPreviewTime(time)}>{time}</button>)}</div><p aria-live="polite">Tag {previewDay} · {previewTime} Uhr ausgewählt</p><a href="#handwerker-demo">Komplette Buchung durchspielen<ArrowRight size={14} /></a></div> : <div className={s.previewTiles}>{['Angebot entdecken', 'Projekt beschreiben', 'Kontakt aufnehmen'].map((label,index) => <button type="button" key={label} onClick={() => setPage(index === 2 ? 'kontakt' : 'angebot')}><span>0{index + 1}</span>{label}<ArrowUpRight size={15} /></button>)}</div>}
           {goal === 'verkaufen' && basketOpen && <div className={s.miniBasket} role="status"><strong>Dein Warenkorb <span>{cart} {cart === 1 ? 'Artikel' : 'Artikel'}</span></strong><p>{cart ? 'Deine Auswahl ist im Beispiel-Warenkorb.' : 'Entdecke die Kollektion und füge ein Objekt hinzu.'}</p><span>Shop-Konzept · keine Bestellung</span><button type="button" onClick={() => setBasketOpen(false)}>Weiter entdecken<ArrowRight size={14} /></button></div>}
           <div className={s.previewFoot}><span>Individuell gedacht. Einfach bedient.</span><button type="button" onClick={() => setPage('start')}>Zur Startansicht <ArrowRight size={14} /></button></div>
-        </motion.div></AnimatePresence>
+        </div>
       </div>
     </div>
   </div>
@@ -92,7 +91,6 @@ export function ProjectConfigurator() {
   const [goal, setGoal] = useState<Goal>('anfragen')
   const [selected, setSelected] = useState<string[]>(['Kontaktformular'])
   const [note, setNote] = useState('')
-  const reduced = useReducedMotion()
   const panel = useRef<HTMLDivElement>(null)
   const mounted = useRef(false)
   useEffect(() => { if (mounted.current) panel.current?.focus({ preventScroll: true }); mounted.current = true }, [step])
@@ -103,9 +101,9 @@ export function ProjectConfigurator() {
     <div className="section-heading"><div><span className="eyebrow">Deine Idee nimmt Form an</span><h2 id="configurator-title">Was bauen wir<br />für dich?</h2></div><p>Drei kurze Schritte. Eine konkrete Richtung für unser erstes Gespräch.</p></div>
     <div className={s.configGrid}><div className={s.configControls}><ol className={s.stepper} aria-label="Projektplanung">{['Branche', 'Ziel', 'Funktionen'].map((name, index) => <li key={name} data-active={step === index} data-complete={step > index}><button type="button" onClick={() => setStep(index)} aria-current={step === index ? 'step' : undefined}><span>{step > index ? <Check size={14} /> : `0${index + 1}`}</span>{name}</button></li>)}</ol>
       <div ref={panel} tabIndex={-1} className={s.configPanel}>
-        <AnimatePresence mode="wait" initial={false}><motion.div key={step} initial={{ opacity: 0, x: reduced ? 0 : 14 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: reduced ? 0 : -10 }} transition={{ duration: reduced ? 0 : 0.18 }}>
+        <div key={step} className={s.stepIn}>
           {step === 0 ? <><h3>In welcher Branche bist du unterwegs?</h3><AnimatedSelect label="Deine Branche" options={industries} value={industry} onChange={setIndustry} /><p className={s.quiet}>Ob neuer Betrieb oder nächster großer Schritt: Wir starten bei deinem Unternehmen.</p></> : step === 1 ? <><h3>Was möchtest du erreichen?</h3><div className={s.goalChoices}>{goals.map(item => <button key={item.value} type="button" aria-pressed={goal === item.value} onClick={() => setGoal(item.value)}>{item.label}{goal === item.value ? <Check size={18} /> : <ArrowUpRight size={18} />}</button>)}</div></> : <><h3>Was soll deine Website können?</h3><div className={s.features}>{features.map(feature => <label key={feature}><input type="checkbox" checked={selected.includes(feature)} onChange={() => setSelected(current => current.includes(feature) ? current.filter(item => item !== feature) : [...current, feature])} /><span>{feature}</span><Check size={15} aria-hidden /></label>)}</div><label className={s.inputLabel}>Noch eine Idee? <span>Optional</span><textarea value={note} onChange={event => setNote(event.target.value)} maxLength={600} rows={3} placeholder="Was ist dir besonders wichtig?" /></label></>}
-        </motion.div></AnimatePresence>
+        </div>
       </div>
       <div className={s.wizardActions}>{step > 0 && <button type="button" className={s.backButton} onClick={() => setStep(step - 1)}>Zurück</button>}{step < 2 ? <button type="button" className="button" onClick={() => setStep(step + 1)}>Weiter<ArrowRight size={17} /></button> : <Link href={`/kontakt/?leistung=${goal === 'verkaufen' ? 'webanwendungen' : 'neue-website'}&projekt=${encodeURIComponent(brief)}`} className="button" data-track-id="project-configurator-enquire">Projekt besprechen<ArrowUpRight size={18} /></Link>}</div>
     </div><div className={s.configResult}><span className="eyebrow">Dein Projekt / Live-Vorschau</span><SitePreview goal={goal} industry={industry} name={`${industryName.toUpperCase()} / DEIN AUFTRITT`} /><div className={s.brief} aria-live="polite"><span>{industryName}</span><strong>{goalName}</strong><p>{selected.join(' · ') || 'Funktionen legen wir gemeinsam fest.'}</p></div><p className={s.quiet}>Deine Auswahl wird in die Anfrage übernommen. Du kannst dort alles ergänzen und selbst absenden.</p></div></div>
