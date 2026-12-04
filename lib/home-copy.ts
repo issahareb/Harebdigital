@@ -81,7 +81,7 @@ export function homeCopy(lang: HdLang) {
       taxiText: 'Vom Fahrtwunsch zur geordneten Anfrage: Website, Buchung und Verwaltung greifen ineinander.',
       taxiCase: 'Umsetzung und Messwerte',
       taxiSite: 'taxibbessen.de besuchen',
-      tensa: { text: 'Für die Modemarke TENSA entsteht ein umfangreicher Onlineshop mit Kundenkonten, Produktvarianten, Warenkorb und modernen Zahlungsarten. Die leuchtende Gate-Seite für den ersten Drop ist schon online.', href: '/projekte/tensa/', tags: ['Onlineshop', 'Launch-Inszenierung', 'Kundenkonten'], case: 'Einblick ins Projekt', site: 'tensa.shop besuchen', video: 'Vorschauvideo der TENSA-Gate-Seite mit bewegtem Licht' },
+      tensa: { text: 'Issa Hareb (Hareb Digital) hat die Gate-Seite für die Modemarke TENSA gestaltet und entwickelt. Sie ist live. Der Onlineshop mit Kundenkonten, Produktvarianten und Checkout ist im Aufbau.', href: '/projekte/tensa/', tags: ['Onlineshop', 'Launch-Inszenierung', 'Kundenkonten'], case: 'TENSA-Projektbericht lesen', site: 'TENSA-Gate-Seite besuchen', video: 'Vorschauvideo der TENSA-Gate-Seite mit bewegtem Licht' },
       guardian: { meta: 'Eigenes Produkt, in Entwicklung' },
     },
     together: {
@@ -153,7 +153,7 @@ export function homeCopy(lang: HdLang) {
       taxiText: 'From ride request to an organised booking: website, booking and administration work together.',
       taxiCase: '',
       taxiSite: 'Visit taxibbessen.de',
-      tensa: { text: 'A comprehensive online shop is taking shape for fashion label TENSA, with customer accounts, product variants, cart and modern payment methods. The glowing launch page for the first drop is already live.', href: '/projekte/tensa/', tags: ['Online shop', 'Launch experience', 'Customer accounts'], case: 'Project details (German)', site: 'Visit tensa.shop', video: 'Preview video of the TENSA launch page with moving light' },
+      tensa: { text: 'Issa Hareb (Hareb Digital) designed and built the live launch page for fashion label TENSA. The online shop, with customer accounts, product variants and checkout, is in development.', href: '/projekte/tensa/', tags: ['Online shop', 'Launch experience', 'Customer accounts'], case: 'Read the TENSA case study (German)', site: 'Visit the TENSA launch page', video: 'Preview video of the TENSA launch page with moving light' },
       guardian: { meta: 'Own product, in development' },
     },
     together: {
@@ -225,7 +225,7 @@ export function homeCopy(lang: HdLang) {
       taxiText: 'De la solicitud de viaje a una reserva ordenada: web, reservas y gestión funcionan juntas.',
       taxiCase: '',
       taxiSite: 'Visitar taxibbessen.de',
-      tensa: { text: 'Estamos creando una tienda online completa para la marca de moda TENSA, con cuentas de cliente, variantes, carrito y métodos de pago modernos. La página de prelanzamiento del primer drop ya está en línea.', href: '/projekte/tensa/', tags: ['Tienda online', 'Prelanzamiento', 'Cuentas de cliente'], case: 'Detalles del proyecto (alemán)', site: 'Visitar tensa.shop', video: 'Vídeo de la página de prelanzamiento de TENSA con luz en movimiento' },
+      tensa: { text: 'Issa Hareb (Hareb Digital) diseñó y desarrolló la página de prelanzamiento de la marca de moda TENSA, que ya está en línea. La tienda, con cuentas, variantes de producto y proceso de compra, está en desarrollo.', href: '/projekte/tensa/', tags: ['Tienda online', 'Prelanzamiento', 'Cuentas de cliente'], case: 'Leer el caso de TENSA (en alemán)', site: 'Visitar el prelanzamiento de TENSA', video: 'Vídeo de la página de prelanzamiento de TENSA con luz en movimiento' },
       guardian: { meta: 'Producto propio, en desarrollo' },
     },
     together: {

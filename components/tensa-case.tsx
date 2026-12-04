@@ -4,7 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import type { HdLang } from '@/lib/hd-texte'
 import styles from './tensa-case.module.css'
 
-export const TENSA_GATE_URL = 'https://tensa.shop/'
+export const TENSA_GATE_URL = 'https://tensa.shop/gate'
 
 const COPY = {
   de: {
