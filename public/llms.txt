@@ -14,7 +14,7 @@ Weitere Korrekturrunden, Buchungsfunktionen, Verwaltungsbereiche, Schnittstellen
 - [Websites und Webdesign](https://hareb.digital/leistungen/neue-website/): Individuelle Gestaltung, mobile Umsetzung und Webentwicklung.
 - [Website-Relaunch](https://hareb.digital/leistungen/website-ueberarbeiten/): Bestehende Websites gestalterisch und technisch überarbeiten.
 - [Webanwendungen und Software](https://hareb.digital/leistungen/webanwendungen/): Individuelle Anwendungen, Verwaltungsbereiche und Schnittstellen.
-- [KI-Agenten](https://hareb.digital/#ki-telefonie): KI-Telefonassistenz mit Anfragen per Dashboard, E-Mail oder beidem.
+- [KI-Telefonassistenz](https://hareb.digital/leistungen/ki-telefonie/): KI-Telefonassistenz mit Anfragen per Dashboard, E-Mail oder beidem.
 - [SEO, AEO und GEO](https://hareb.digital/leistungen/gefunden-werden/): Technische Suchmaschinenoptimierung, Answer Engine Optimization und Generative Engine Optimization. Verständliche Inhalte und strukturierte Daten für Google, ChatGPT, Perplexity und Gemini. Referenz: taxibbessen.de mit 100 von 100 Lighthouse-SEO-Punkten in allen gemessenen Läufen.
 - [Automatisierung](https://hareb.digital/leistungen/automatisierung/): Wiederkehrende Aufgaben und Geschäftsabläufe verbinden.
 - [Social Media Marketing](https://hareb.digital/leistungen/social-media-marketing/): Inhalte und Kurzvideos für Unternehmen.

@@ -51,7 +51,7 @@ export function VoiceOffer({ lang, compact = false }: { lang: HdLang; compact?: 
         <p className={styles.intro}>{compact ? (lang === 'de' ? 'Anrufe annehmen. Anliegen verstehen. Rückrufe für dich vorbereiten.' : t.features[0][1]) : t.intro}</p>
         {<ul className={styles.features}>{t.features.map(([title, detail], i) => { const Icon = icons[i]; return <li key={title}><Icon size={20} strokeWidth={1.5} /><div><Feature>{title}</Feature><p>{detail}</p></div></li> })}</ul>}
         <Link className={styles.cta} href={`${localizedPath(lang, '/kontakt/')}?leistung=automatisierung&angebot=ki-telefonie`} data-track-id="voice-business-enquiry">{t.cta}<ArrowUpRight size={19} /></Link>
-        {compact ? <Link className={styles.more} href={`${localizedPath(lang, '/zusammenarbeit/')}#ki-telefonie`}>{lang === 'de' ? 'KI-Telefonie im Detail' : lang === 'en' ? 'AI phone assistant in detail' : 'Asistente telefónico IA en detalle'}<ArrowUpRight size={17} aria-hidden /></Link> : <p className={styles.scope}>{t.scope}</p>}
+        {compact ? <Link className={styles.more} href={lang === 'de' ? '/leistungen/ki-telefonie/' : `${localizedPath(lang, '/zusammenarbeit/')}#ki-telefonie`}>{lang === 'de' ? 'KI-Telefonie im Detail' : lang === 'en' ? 'AI phone assistant in detail' : 'Asistente telefónico IA en detalle'}<ArrowUpRight size={17} aria-hidden /></Link> : <p className={styles.scope}>{t.scope}</p>}
       </div>
       <div className={styles.experience}>
         <div className={styles.dashboard}>

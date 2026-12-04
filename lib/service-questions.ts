@@ -9,6 +9,11 @@ export const SERVICE_QUESTIONS: Record<string, { question: string; answer: strin
     { question: 'Wie werden Aufwand und Preis festgelegt?', answer: 'Wir definieren Nutzerrollen, die wichtigsten Abläufe und benötigte Schnittstellen. Daraus entsteht ein klar begrenzter erster Funktionsumfang mit Angebot und Zeitplan. Hosting, externe Dienste, Wartung und spätere Erweiterungen werden transparent getrennt.' },
     { question: 'Was passiert nach der Veröffentlichung?', answer: 'Wir vereinbaren Verantwortlichkeiten für Updates, Datensicherung und Support. Neue Funktionen werden nach Bedarf geplant. Zugriffsrechte und der Umgang mit personenbezogenen Daten werden bereits bei der Konzeption berücksichtigt.' },
   ],
+  'ki-telefonie': [
+    { question: 'Merken Anrufer, dass sie mit einer KI sprechen?', answer: 'Ja. Der Assistent sagt zu Beginn, dass eine KI spricht. Das ist ehrlich gegenüber deinen Kunden und rechtlich der saubere Weg.' },
+    { question: 'Was passiert mit den Gesprächen?', answer: 'Anliegen und Rückrufwünsche werden strukturiert erfasst und an dich weitergegeben: per E-Mail, im Dashboard oder beides. Welche Daten gespeichert werden und wie lange, legen wir vorab fest. Die Datenschutzhinweise deiner Website ergänzen wir passend.' },
+    { question: 'Was kostet ein eigener KI-Telefonassistent?', answer: 'Der Preis richtet sich nach Gesprächsablauf, Wissensumfang, Weitergabe der Anfragen und laufenden Telefonkosten. Nach einem kurzen Gespräch erhältst du ein Angebot mit einmaligen und laufenden Kosten getrennt aufgeführt.' },
+  ],
   'motion-design': [
     { question: 'Was muss ich mitbringen?', answer: 'Dein Angebot, die Zielgruppe und den gewünschten Einsatzort. Vorhandene Logos, Texte oder Aufnahmen helfen. Wenn noch keine konkrete Idee besteht, entwickeln wir zuerst ein Konzept und stimmen den Stil gemeinsam ab.' },
     { question: 'Was kostet ein Werbevideo?', answer: 'Länge allein bestimmt den Aufwand nicht. Entscheidend sind unter anderem Konzept, Animation, 3D-Anteile, Ton, Material und Ausgabeformate. Du erhältst vor Produktionsbeginn ein Festpreisangebot mit vereinbarten Korrekturrunden. Lizenzen und zusätzliche Versionen werden im Angebot benannt.' },

@@ -35,4 +35,16 @@ export const ADDITIONAL_SERVICES = [
     proofHref: '/leistungen/motion-design/#motion-design',
     proofLabel: 'Werbefilm für Hareb Digital ansehen',
   },
+  {
+    slug: 'ki-telefonie',
+    title: 'KI-Telefonassistenz',
+    description: 'KI-Telefonassistent für Unternehmen in Essen und NRW: nimmt Anrufe an, beantwortet Fragen zu deinem Betrieb und erfasst Rückrufwünsche. Mit eigenem Dashboard. Jetzt live anrufen und testen.',
+    lead: 'Wenn du beim Kunden, auf der Baustelle oder im Termin bist, klingelt das Telefon trotzdem. Ich entwickle für dein Unternehmen einen KI-Telefonassistenten, der Anrufe annimmt, Fragen mit deinem Wissen beantwortet und Anliegen so aufnimmt, dass du gezielt zurückrufen kannst.',
+    items: ['Begrüßung, Ton und Wissen passend zu deinem Unternehmen', 'Antworten auf häufige Fragen zu deinen Leistungen und Abläufen', 'Rückrufwünsche mit Name, Nummer und Anliegen erfassen', 'Neue Anfragen per E-Mail, im eigenen Dashboard oder beides', 'Klarer Hinweis im Gespräch, dass eine KI spricht'],
+    process: 'Wir klären, welche Anrufe der Assistent übernehmen soll und welches Wissen er dafür braucht. Danach richte ich Stimme, Gesprächsablauf und die Weitergabe der Anfragen ein. Du testest den Assistenten selbst am Telefon, bevor er live geht. Für die Telefonverbindung setze ich Telnyx ein; die Datenschutzhinweise erklären, welche Daten dabei verarbeitet werden.',
+    proofTitle: 'Selbst ausprobieren',
+    proof: 'Ruf LUKAS an, meinen eigenen KI-Telefonassistenten. Frag ihn zum Beispiel, was Hareb Digital für dein Unternehmen tun kann. Es gelten die Telefonkosten deines Tarifs.',
+    proofHref: '/leistungen/ki-telefonie/#ki-telefonie',
+    proofLabel: 'Zur Live-Demo mit LUKAS',
+  },
 ] as const

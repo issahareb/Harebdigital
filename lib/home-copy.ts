@@ -54,7 +54,7 @@ export function homeCopy(lang: HdLang) {
         items: [
           { label: 'Automatisierung', text: 'Weniger Routine. Mehr Freiraum.', href: '/leistungen/automatisierung/' },
           { label: 'Webanwendungen', text: 'Buchung, Verwaltung und Schnittstellen', href: '/leistungen/webanwendungen/' },
-          { label: 'KI-Telefonie', text: 'Deine KI nimmt ab, während du arbeitest', href: '/zusammenarbeit/#ki-telefonie' },
+          { label: 'KI-Telefonie', text: 'Deine KI nimmt ab, während du arbeitest', href: '/leistungen/ki-telefonie/' },
         ],
         lead: 'Wenn eine Website mehr können soll als informieren: Ich plane Oberfläche, Programmierung und die Abläufe dahinter gemeinsam. Probier unten aus, wie ein Ablauf von selbst läuft und wie aus einer Auswahl ein geplanter Termin wird.',
         demos: ['automation', 'booking', 'voice'],
