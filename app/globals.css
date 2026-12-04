@@ -458,21 +458,14 @@ h3,
 /* Stable ink, with light following the contours behind each letter. */
 .accent-accessible-text { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .scroll-accent-word { display: inline-block; white-space: nowrap; }
-.scroll-accent-letter { position: relative; color: #787a6f; }
-.scroll-accent-letter::before {
-  content: attr(data-letter);
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  color: transparent;
-  opacity: var(--letter-reveal, 0);
-  text-shadow: 0 0 .035em #b5c98a, 0 0 .12em #9fb874b3, 0 0 .3em #839b5a73;
-  -webkit-text-stroke: .012em #b3c58999;
-  z-index: -1;
+.scroll-accent-letter {
+  position: relative;
+  color: color-mix(in srgb, #5d7726 calc(var(--letter-reveal, 0) * 100%), #787a6f);
+  text-shadow: 0 0 calc(var(--letter-reveal, 0) * .28em) #a8c26f66;
 }
 .scroll-accent { isolation: isolate; }
 @media (prefers-reduced-motion: reduce) {
-  .scroll-accent-letter::before { display: none; }
+  .scroll-accent-letter { color: #5d7726; text-shadow: none; }
 }
 .featured-work {
   display: grid;

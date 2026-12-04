@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, Menu, Monitor, Smartphone, X } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Menu, Monitor, Smartphone, X, Plus } from 'lucide-react'
 import Link from 'next/link'
 import { AnimatedSelect } from './experience-controls'
 import s from './interactive-studio.module.css'
@@ -88,24 +88,42 @@ const features = ['Kontaktformular', 'Terminbuchung', 'Online-Shop', 'KI-Telefon
 export function ProjectConfigurator() {
   const [step, setStep] = useState(0)
   const [industry, setIndustry] = useState('handwerk')
+  // Mehrere Ziele sind möglich. Die Vorschau zeigt das zuletzt gewählte.
+  const [chosenGoals, setChosenGoals] = useState<Goal[]>(['anfragen'])
   const [goal, setGoal] = useState<Goal>('anfragen')
   const [selected, setSelected] = useState<string[]>(['Kontaktformular'])
+  const goalFeature: Partial<Record<Goal, string>> = { termine: 'Terminbuchung', verkaufen: 'Online-Shop' }
+  const toggleGoal = (value: Goal) => {
+    if (chosenGoals.includes(value)) {
+      if (chosenGoals.length === 1) return
+      const rest = chosenGoals.filter(item => item !== value)
+      setChosenGoals(rest)
+      if (goal === value) setGoal(rest[rest.length - 1])
+    } else {
+      setChosenGoals([...chosenGoals, value])
+      setGoal(value)
+      // Passende Funktion gleich mit vormerken
+      const feature = goalFeature[value]
+      if (feature) setSelected(current => current.includes(feature) ? current : [...current, feature])
+    }
+  }
+  const allGoals = chosenGoals.length === goals.length
   const [note, setNote] = useState('')
   const panel = useRef<HTMLDivElement>(null)
   const mounted = useRef(false)
   useEffect(() => { if (mounted.current) panel.current?.focus({ preventScroll: true }); mounted.current = true }, [step])
   const industryName = industries.find(item => item.value === industry)!.label
-  const goalName = goals.find(item => item.value === goal)!.label
-  const brief = `Mein Projekt mit Hareb Digital\n\nBranche: ${industryName}\nZiel: ${goalName}\nGewünschte Funktionen: ${selected.join(', ') || 'Noch gemeinsam festlegen'}${note.trim() ? `\n\nMeine Idee: ${note.trim()}` : ''}`
+  const goalName = goals.filter(item => chosenGoals.includes(item.value)).map(item => item.label).join(', ')
+  const brief = `Mein Projekt mit Hareb Digital\n\nBranche: ${industryName}\n${chosenGoals.length > 1 ? 'Ziele' : 'Ziel'}: ${goalName}\nGewünschte Funktionen: ${selected.join(', ') || 'Noch gemeinsam festlegen'}${note.trim() ? `\n\nMeine Idee: ${note.trim()}` : ''}`
   return <section id="projekt-planen" className={`${s.section} wrap section-space`} aria-labelledby="configurator-title" data-thread-stop data-track-section="projekt-planen">
     <div className="section-heading"><div><span className="eyebrow">Deine Idee nimmt Form an</span><h2 id="configurator-title">Was bauen wir<br />für dich?</h2></div><p>Drei kurze Schritte. Eine konkrete Richtung für unser erstes Gespräch.</p></div>
     <div className={s.configGrid}><div className={s.configControls}><ol className={s.stepper} aria-label="Projektplanung">{['Branche', 'Ziel', 'Funktionen'].map((name, index) => <li key={name} data-active={step === index} data-complete={step > index}><button type="button" onClick={() => setStep(index)} aria-current={step === index ? 'step' : undefined}><span>{step > index ? <Check size={14} /> : `0${index + 1}`}</span>{name}</button></li>)}</ol>
       <div ref={panel} tabIndex={-1} className={s.configPanel}>
         <div key={step} className={s.stepIn}>
-          {step === 0 ? <><h3>In welcher Branche bist du unterwegs?</h3><AnimatedSelect label="Deine Branche" options={industries} value={industry} onChange={setIndustry} /><p className={s.quiet}>Ob neuer Betrieb oder nächster großer Schritt: Wir starten bei deinem Unternehmen.</p></> : step === 1 ? <><h3>Was möchtest du erreichen?</h3><div className={s.goalChoices}>{goals.map(item => <button key={item.value} type="button" aria-pressed={goal === item.value} onClick={() => setGoal(item.value)}>{item.label}{goal === item.value ? <Check size={18} /> : <ArrowUpRight size={18} />}</button>)}</div></> : <><h3>Was soll deine Website können?</h3><div className={s.features}>{features.map(feature => <label key={feature}><input type="checkbox" checked={selected.includes(feature)} onChange={() => setSelected(current => current.includes(feature) ? current.filter(item => item !== feature) : [...current, feature])} /><span>{feature}</span><Check size={15} aria-hidden /></label>)}</div><label className={s.inputLabel}>Noch eine Idee? <span>Optional</span><textarea value={note} onChange={event => setNote(event.target.value)} maxLength={600} rows={3} placeholder="Was ist dir besonders wichtig?" /></label></>}
+          {step === 0 ? <><h3>In welcher Branche bist du unterwegs?</h3><AnimatedSelect label="Deine Branche" options={industries} value={industry} onChange={setIndustry} /><p className={s.quiet}>Ob neuer Betrieb oder nächster großer Schritt: Wir starten bei deinem Unternehmen.</p></> : step === 1 ? <><h3>Was möchtest du erreichen?</h3><p className={s.quiet}>Wähle alles, was zutrifft. Mehrere Ziele sind möglich.</p><div className={`${s.goalChoices} ${s.goalMulti}`} role="group" aria-label="Ziele, Mehrfachauswahl">{goals.map(item => <button key={item.value} type="button" aria-pressed={chosenGoals.includes(item.value)} onClick={() => toggleGoal(item.value)}>{item.label}{chosenGoals.includes(item.value) ? <Check size={18} aria-hidden /> : <Plus size={18} aria-hidden />}</button>)}<button type="button" className={s.goalAll} aria-pressed={allGoals} onClick={() => { if (allGoals) { setChosenGoals([goal]) } else { setChosenGoals(goals.map(item => item.value)); setSelected(current => [...new Set([...current, 'Terminbuchung', 'Online-Shop'])]) } }}>Alles davon{allGoals ? <Check size={18} aria-hidden /> : <Plus size={18} aria-hidden />}</button></div></> : <><h3>Was soll deine Website können?</h3><div className={s.features}>{features.map(feature => <label key={feature}><input type="checkbox" checked={selected.includes(feature)} onChange={() => setSelected(current => current.includes(feature) ? current.filter(item => item !== feature) : [...current, feature])} /><span>{feature}</span><Check size={15} aria-hidden /></label>)}</div><label className={s.inputLabel}>Noch eine Idee? <span>Optional</span><textarea value={note} onChange={event => setNote(event.target.value)} maxLength={600} rows={3} placeholder="Was ist dir besonders wichtig?" /></label></>}
         </div>
       </div>
-      <div className={s.wizardActions}>{step > 0 && <button type="button" className={s.backButton} onClick={() => setStep(step - 1)}>Zurück</button>}{step < 2 ? <button type="button" className="button" onClick={() => setStep(step + 1)}>Weiter<ArrowRight size={17} /></button> : <Link href={`/kontakt/?leistung=${goal === 'verkaufen' ? 'webanwendungen' : 'neue-website'}&projekt=${encodeURIComponent(brief)}`} className="button" data-track-id="project-configurator-enquire">Projekt besprechen<ArrowUpRight size={18} /></Link>}</div>
+      <div className={s.wizardActions}>{step > 0 && <button type="button" className={s.backButton} onClick={() => setStep(step - 1)}>Zurück</button>}{step < 2 ? <button type="button" className="button" onClick={() => setStep(step + 1)}>Weiter<ArrowRight size={17} /></button> : <Link href={`/kontakt/?leistung=${chosenGoals.includes('verkaufen') ? 'webanwendungen' : 'neue-website'}&projekt=${encodeURIComponent(brief)}`} className="button" data-track-id="project-configurator-enquire">Projekt besprechen<ArrowUpRight size={18} /></Link>}</div>
     </div><div className={s.configResult}><span className="eyebrow">Dein Projekt / Live-Vorschau</span><SitePreview goal={goal} industry={industry} name={`${industryName.toUpperCase()} / DEIN AUFTRITT`} /><div className={s.brief} aria-live="polite"><span>{industryName}</span><strong>{goalName}</strong><p>{selected.join(' · ') || 'Funktionen legen wir gemeinsam fest.'}</p></div><p className={s.quiet}>Deine Auswahl wird in die Anfrage übernommen. Du kannst dort alles ergänzen und selbst absenden.</p></div></div>
   </section>
 }

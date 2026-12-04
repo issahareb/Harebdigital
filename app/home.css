@@ -27,6 +27,8 @@
 
 /* Leistungen in drei Bereichen. */
 .home-services { padding-bottom: clamp(80px, 9vw, 140px); }
+/* Luft zwischen Laufband und der Überschrift darunter */
+.marquee + .home-services { padding-top: clamp(72px, 9vw, 140px); }
 .category-list { display: grid; }
 
 .disclosure { position: relative; }

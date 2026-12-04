@@ -346,3 +346,9 @@
 @keyframes stepIn { from { opacity: 0; transform: translateX(14px); } }
 @keyframes menuIn { from { opacity: 0; transform: translateY(-8px) scale(.98); } }
 @media (prefers-reduced-motion: reduce) { .swapIn, .stepIn, .menuIn { animation: none; } }
+
+/* Ziele: Mehrfachauswahl, Haken statt gedrehtem Pfeil */
+.goalMulti button[aria-pressed=true] svg { transform: none; }
+.goalMulti { margin-top: 18px; }
+.goalAll { color: var(--muted); font-size: 14px !important; }
+.goalAll[aria-pressed=true] { color: var(--ink); }
