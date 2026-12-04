@@ -14,7 +14,7 @@ export type HomeCategory = {
   proofTitle?: string
   proof?: { value: string; text: string }[]
   proofLink?: { label: string; href: string }
-  demos: ('goal' | 'booking' | 'voice')[]
+  demos: ('goal' | 'automation' | 'booking' | 'voice')[]
 }
 
 const euro = (lang: HdLang, n: number) =>
@@ -56,8 +56,8 @@ export function homeCopy(lang: HdLang) {
           { label: 'Webanwendungen', text: 'Buchung, Verwaltung und Schnittstellen', href: '/leistungen/webanwendungen/' },
           { label: 'KI-Telefonie', text: 'Deine KI nimmt ab, während du arbeitest', href: '/zusammenarbeit/#ki-telefonie' },
         ],
-        lead: 'Wenn eine Website mehr können soll als informieren: Ich plane Oberfläche, Programmierung und die Abläufe dahinter gemeinsam. Probier unten aus, wie aus einer Auswahl ein geplanter Termin wird.',
-        demos: ['booking', 'voice'],
+        lead: 'Wenn eine Website mehr können soll als informieren: Ich plane Oberfläche, Programmierung und die Abläufe dahinter gemeinsam. Probier unten aus, wie ein Ablauf von selbst läuft und wie aus einer Auswahl ein geplanter Termin wird.',
+        demos: ['automation', 'booking', 'voice'],
       },
       {
         id: 'content',

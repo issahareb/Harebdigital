@@ -1,3 +1,4 @@
+import { AutomationDemo } from './automation-demo'
 import { WebsiteLanding } from './website-landing'
 import { PricingSummary } from './pricing-summary'
 import { LocalServices } from './local-services'
@@ -105,6 +106,7 @@ export function ServicePage({ lang, slug }: { lang: HdLang; slug: string }) {
       </div>
       {i === 0 && <PricingSummary lang={lang} />}
       {lang === 'de' && i === 0 && <WebdesignDetails />}
+      {lang === 'de' && i === 2 && <AutomationDemo />}
       {lang === 'de' && (i === 1 || i === 2) && <ServiceDecisionDetails service={i === 1 ? 'relaunch' : 'automation'} />}
       {i === 3 && <SeoProof lang={lang} />}
       {i === 3 && <AiDiscovery lang={lang} />}
