@@ -1,12 +1,13 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowDownRight, ArrowUpRight, Phone, Send, X } from 'lucide-react'
 import type { HdLang } from '@/lib/hd-texte'
 import { localizedPath } from '@/lib/locale'
 import { marke } from '@/lib/marke'
 import { widgetCopy } from './copy'
 import { LukasAvatar } from './lukas-avatar'
+import { animateWidgetMorph } from './widget-morph'
 import { ChatRateLimitError, streamReply, type ChatMessage } from './public-chat'
 import styles from './lukas-widget.module.css'
 
@@ -14,6 +15,7 @@ export function LukasWidget({ lang }: { lang: HdLang }) {
   const copy = widgetCopy[lang]
   const launcher = useRef<HTMLButtonElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
+  const motion = useRef<{ animations: Animation[]; direction: 'opening' | 'closing' } | null>(null)
   const scroll = useRef<HTMLDivElement>(null)
   const request = useRef<AbortController | null>(null)
   const follow = useRef(true)
@@ -25,6 +27,54 @@ export function LukasWidget({ lang }: { lang: HdLang }) {
   const [error, setError] = useState<'limited' | 'error' | null>(null)
 
   useEffect(() => () => request.current?.abort(), [])
+
+  function finishMorph(panel: HTMLDialogElement, direction: 'opening' | 'closing', animations: Animation[]) {
+    const current = { direction, animations }
+    motion.current = current
+    void Promise.all(animations.map(animation => animation.finished)).then(() => {
+      if (motion.current !== current) return
+      if (direction === 'closing') panel.close()
+      delete panel.dataset.morph
+      animations.forEach(animation => animation.cancel())
+      motion.current = null
+    }, () => {})
+  }
+
+  useLayoutEffect(() => {
+    const panel = dialog.current
+    const button = launcher.current
+    if (!open || !panel || !button || panel.open) return
+    const viewport = window.visualViewport
+    if (viewport) {
+      panel.style.setProperty('--viewport-height', `${viewport.height}px`)
+      panel.style.setProperty('--viewport-top', `${viewport.offsetTop}px`)
+    }
+    panel.showModal()
+    const animations = animateWidgetMorph(panel, button, 'opening')
+    if (animations.length) finishMorph(panel, 'opening', animations)
+  }, [open])
+
+  useLayoutEffect(() => () => {
+    motion.current?.animations.forEach(animation => animation.cancel())
+    motion.current = null
+  }, [])
+
+  function closeWidget() {
+    const panel = dialog.current
+    const button = launcher.current
+    if (!panel?.open || !button || motion.current?.direction === 'closing') return
+    const running = motion.current
+    if (running?.direction === 'opening' && running.animations.every(animation => animation.playState === 'running')) {
+      panel.dataset.morph = 'closing'
+      running.animations.forEach(animation => animation.reverse())
+      finishMorph(panel, 'closing', running.animations)
+      return
+    }
+    running?.animations.forEach(animation => animation.cancel())
+    const animations = animateWidgetMorph(panel, button, 'closing')
+    if (animations.length) finishMorph(panel, 'closing', animations)
+    else panel.close()
+  }
 
   useEffect(() => {
     const viewport = window.visualViewport
@@ -79,33 +129,34 @@ export function LukasWidget({ lang }: { lang: HdLang }) {
   return (
     <div data-track-ignore>
       <button type="button" ref={launcher} className={styles.launcher} aria-label={copy.open}
-        aria-haspopup="dialog" aria-controls="lukas-chat" aria-expanded={open} onClick={() => {
-          dialog.current?.showModal()
-          setOpen(true)
-        }}>
+        aria-haspopup="dialog" aria-controls="lukas-chat" aria-expanded={open} onClick={() => setOpen(true)}>
         <LukasAvatar expression="happy" />
-        <span>L.U.K.A.S.</span>
+        <span data-chat-launcher-label>L.U.K.A.S.</span>
         <ArrowUpRight size={15} aria-hidden="true" />
       </button>
 
       <dialog ref={dialog} id="lukas-chat" className={styles.dialog} aria-labelledby="lukas-chat-title"
+        onCancel={event => { event.preventDefault(); closeWidget() }}
         onClose={() => {
           setOpen(false)
-          launcher.current?.focus({ preventScroll: true })
+          requestAnimationFrame(() => {
+            if (!dialog.current?.open) launcher.current?.focus({ preventScroll: true })
+          })
         }}>
         {open && <>
+          <span className={styles.morphLabel} data-chat-morph-label aria-hidden="true">L.U.K.A.S. <ArrowUpRight size={15} /></span>
           <header className={styles.header}>
             <LukasAvatar mood={reply ? 'speaking' : pending ? 'thinking' : draft.trim() ? 'listening' : 'idle'}
-              expression={reply ? 'happy' : pending ? 'curious' : 'neutral'} />
-            <div>
+              expression={reply ? 'happy' : pending ? 'curious' : 'happy'} />
+            <div data-chat-morph-content>
               <h2 id="lukas-chat-title">L.U.K.A.S.</h2>
               <p>{copy.role}</p>
             </div>
             <button type="button" autoFocus aria-label={copy.close} className={styles.close}
-              onClick={() => dialog.current?.close()}><X size={20} aria-hidden="true" /></button>
+              data-chat-morph-content onClick={closeWidget}><X size={20} aria-hidden="true" /></button>
           </header>
 
-          <div className={styles.scroll} ref={scroll} onScroll={event => {
+          <div className={styles.scroll} data-chat-morph-content ref={scroll} onScroll={event => {
             const area = event.currentTarget
             follow.current = area.scrollHeight - area.clientHeight - area.scrollTop < 50
           }}>
@@ -136,7 +187,7 @@ export function LukasWidget({ lang }: { lang: HdLang }) {
             </div>}
           </div>
 
-          <footer className={styles.footer}>
+          <footer className={styles.footer} data-chat-morph-content>
             <div className={styles.phone}>
               <button type="button" disabled={!!pending} onClick={() => void send(copy.phone)}>
                 <Phone size={15} aria-hidden="true" />{copy.phone}
