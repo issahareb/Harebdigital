@@ -49,7 +49,7 @@ const CSP_NUR_MELDEN = [
   "font-src 'self' data:",
   "img-src 'self' data: blob:",
   "media-src 'self' blob:",
-  "connect-src 'self'",
+  "connect-src 'self' https://lukas.issahareb.me",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
