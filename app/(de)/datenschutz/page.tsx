@@ -15,7 +15,7 @@ export default async function Datenschutz() {
     <HdUnterseite lang={await sprache()}>
       <div lang="de">
         <h1 className="font-display text-4xl font-bold tracking-tight">Datenschutzerklärung</h1>
-        <p className="mt-4 text-sm">Stand: 27. Oktober 2026</p>
+        <p className="mt-4 text-sm">Stand: 5. Dezember 2026</p>
         <div className="mt-10 max-w-2xl space-y-8">
           <Rechtsabschnitt titel="1. Verantwortlicher und Kontakt">
             <p>{marke.inhaber}, handelnd unter {marke.name}<br />{marke.co}<br />{marke.strasse}<br />{marke.plz} {marke.ort}, Deutschland</p>
@@ -49,6 +49,7 @@ export default async function Datenschutz() {
           </Rechtsabschnitt>
           <Rechtsabschnitt titel="5. KI-gestützte Bearbeitung mit LUKAS und Telefonkontakt">
             <p>Issa Hareb bearbeitet Anfragen mit Unterstützung des eigenen KI-Assistenten LUKAS. Hierzu können Kontaktdaten, Nachrichten und bisheriger Gesprächskontext im System gespeichert, zugeordnet, zusammengefasst und für Antwortentwürfe verarbeitet werden. LUKAS ist Software und kein zusätzlicher Mitarbeiter. Für die KI-Verarbeitung wird die OpenAI-API eingesetzt; dafür können die zur Bearbeitung übergebenen Inhalte an OpenAI Ireland Ltd. und deren technische Dienstleister übermittelt werden.</p>
+            <p>Wenn Sie den Website-Chat mit LUKAS nutzen, werden Ihre Nachricht und der bisherige Gesprächsverlauf zum Erstellen der Antwort an den LUKAS-Server bei Railway und zur KI-Verarbeitung an OpenAI übermittelt. Der Chat setzt keine Cookies, speichert den Verlauf im Browser nur für die laufende Seite und legt serverseitig keinen Chatverlauf an. Die IP-Adresse wird für den Betrieb und zum Begrenzen von Anfragen verarbeitet. Bitte geben Sie im Chat keine vertraulichen Informationen ein. Für konkrete Anfragen können Sie das Kontaktformular nutzen.</p>
             <p>Über die angegebene Telefonnummer kann LUKAS Anfragen entgegennehmen. Für die Telefonverbindung wird Telnyx eingesetzt. Dabei werden Rufnummer, Verbindungszeit und Verbindungsdauer sowie die Gesprächsinhalte zur Sprachverarbeitung verarbeitet. Aus dem Gespräch können Transkripte, Zusammenfassungen und Kontaktnotizen für die weitere Bearbeitung entstehen. Diese Verarbeitung ist vom bloßen Besuch der Website getrennt.</p>
             <p>Die Bearbeitung einer konkreten Vertrags- oder Projektanfrage erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO; die unterstützende Organisation und Zuordnung von Anfragen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse ist eine erreichbare, nachvollziehbare und effiziente Bearbeitung. Beim bloßen Besuch dieser Website findet keine ausschließlich automatisierte Entscheidung mit rechtlicher oder ähnlich erheblicher Wirkung im Sinne von Art. 22 DSGVO statt. Für Fragen zur KI-Verarbeitung und zur Ausübung Ihrer Rechte wenden Sie sich bitte an die oben genannte Kontaktadresse.</p>
             <p>Weitere Informationen: <a href="https://openai.com/policies/data-processing-addendum/" className="underline">OpenAI Auftragsverarbeitung</a>, <a href="https://telnyx.com/privacy-policy" className="underline">Telnyx Datenschutz</a> und <a href="https://telnyx.com/legal/data-processing-addendum" className="underline">Telnyx Auftragsverarbeitung</a>.</p>

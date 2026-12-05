@@ -6,6 +6,7 @@ import type { HdLang } from '@/lib/hd-texte'
 import { DOMAIN } from '@/lib/marke'
 import { STUDIO_COPY } from '@/lib/studio-copy'
 import '@/app/globals.css'
+import { LukasWidget } from './lukas-widget/lukas-widget'
 import { ActivityTracker } from './activity-tracker'
 import { TikTokEnquiryTracking } from './tiktok-enquiry-tracking'
 
@@ -44,6 +45,7 @@ export function SiteDocument({ lang, children }: { lang: HdLang; children: React
           {STUDIO_COPY[lang].skip}
         </a>
         {children}
+        <LukasWidget lang={lang} />
         <MotionRuntime />
         <ActivityTracker />
         <TikTokEnquiryTracking />
