@@ -1,4 +1,4 @@
-import raw from '../voice_timing.json';
+import raw from '../voice_timing.corrected.json';
 
 export const FPS = 30;
 export const WIDTH = 1080;

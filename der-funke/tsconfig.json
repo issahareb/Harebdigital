@@ -11,5 +11,5 @@
     "noEmit": true,
     "lib": ["DOM", "ES2022"]
   },
-  "include": ["src", "voice_timing.json"]
+  "include": ["src", "voice_timing.json", "voice_timing.corrected.json"]
 }

@@ -1,0 +1,522 @@
+import React from 'react';
+import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {noise2D, noise3D} from '@remotion/noise';
+import {CanvasLayer} from '../components/CanvasLayer';
+import {clamp, easeIn, easeInOut, easeOut, expoInOut, mix, mixRgb, prog, rgba, rng, sp, win} from '../lib/anim';
+import {BLADE_F280, BLADE_PIVOT, BUST_RIGHT, PROFILE_LEFT, Pt, polyPath, sampleInside, sampleOutline, smoothPath, spiralPts, transformPts} from '../lib/geometry';
+import {C, FONT, L, MONO} from '../lib/theme';
+import {voiceLevel} from '../lib/voice';
+import {Q} from '../cues';
+
+export const FIN_FROM = Q.principleEnd - 4;
+const N = 720;
+const GOLD = Math.PI * (3 - Math.sqrt(5));
+
+// ---------- shape states (deterministic) ----------
+const R = rng(99);
+const ORB: Pt[] = Array.from({length: N}, (_, i) => {
+  const r = 205 * Math.sqrt((i + 0.5) / N), th = i * GOLD;
+  return [L.cx + Math.cos(th) * r, L.cy + Math.sin(th) * r];
+});
+// figure (bust facing right) and its reflection behind the mirror plane
+const MIRROR_X = 520, PANE = {x0: MIRROR_X, x1: 905, y0: 470, y1: 1100};
+const FIG_SC = 0.5, FIG_X = 150, FIG_Y = 715;
+const figPoly = BUST_RIGHT.map(([x, y]) => [FIG_X + x * FIG_SC, FIG_Y + y * FIG_SC] as Pt);
+const NF = 430;
+const FIG_IN = sampleInside(figPoly, NF, rng(5));
+const FIG_OUT = sampleOutline(figPoly, 150);
+const FIGURE: Pt[] = Array.from({length: N}, (_, i) => {
+  if (i < NF) return i < 150 ? FIG_OUT[i] : FIG_IN[i];
+  const j = (i - NF) % NF;
+  const p = j < 150 ? FIG_OUT[j] : FIG_IN[j];
+  return [2 * MIRROR_X - p[0], p[1]];
+});
+const NECK_Y = FIG_Y + 600 * FIG_SC; // head above this line
+const EYE: Pt = [FIG_X + (400 - 58 + 60) * FIG_SC, FIG_Y + 226 * FIG_SC];
+const SPIRAL_C: Pt = [L.cx, L.cy];
+const SPIRAL_LINE = spiralPts(SPIRAL_C[0], SPIRAL_C[1], 4.25, 360, 500);
+const SPIRAL: Pt[] = sampleOutline(SPIRAL_LINE, N, false);
+const SYMBOL_LINE = spiralPts(L.cx, 760, 3.2, 128, 300);
+const SYMBOL: Pt[] = Array.from({length: N}, (_, i) => {
+  if (i < 300) return sampleOutline(SYMBOL_LINE, 300, false)[i];
+  const th = ((i - 300) / (N - 300)) * Math.PI * 2;
+  const rr = 1 + 0.06 * (R() - 0.5);
+  return [L.cx + Math.cos(th) * 330 * rr, 760 + Math.sin(th) * 110 * rr];
+});
+const AXIS_Y = 1010, AX0 = 170, AX1 = 900;
+const DOTS = 26;
+const AXIS: Pt[] = Array.from({length: N}, (_, i) => {
+  const k = i % DOTS;
+  return [mix(AX0 + 20, AX1 - 20, k / (DOTS - 1)), AXIS_Y];
+});
+const curveY = (u: number) => AXIS_Y - (Math.pow(2, u * 7.5) - 1) / (Math.pow(2, 7.5) - 1) * 640;
+const CURVE_TIP: Pt = [AX1, curveY(1)];
+const CURVE: Pt[] = Array.from({length: N}, (_, i) => {
+  const u = (i % DOTS) / (DOTS - 1);
+  return [mix(AX0 + 20, AX1 - 20, u), curveY(u)];
+});
+// final pose: blade as in clip-1 frame 0 (tip left, lying on the stone)
+const BLADE_WIDE: Pt[] = BLADE_F280.map(([x, y]) => [BLADE_PIVOT[0] + (x - BLADE_PIVOT[0]) * 1.7, y]);
+const BLADE_END = transformPts(BLADE_WIDE, {pivot: BLADE_PIVOT, scale: 1.12, rot: (-101.5 * Math.PI) / 180, tx: 590, ty: 960});
+const BLADE_PTS: Pt[] = sampleOutline(BLADE_END, N);
+const STONE: Pt[] = [[0, 1700], [0, 1330], [70, 1250], [170, 1180], [300, 1130], [430, 1100], [560, 1102], [660, 1130], [780, 1210], [880, 1300], [960, 1420], [995, 1560], [990, 1700]];
+
+const morph = (A: Pt[], B: Pt[], t: number, i: number, stagger = 0.35, arc = 60): Pt => {
+  const d = ((i * 0.6180339) % 1) * stagger;
+  const ti = clamp((t - d) / (1 - stagger));
+  const e = ti < 0.5 ? 4 * ti * ti * ti : 1 - Math.pow(-2 * ti + 2, 3) / 2;
+  const a = A[i % A.length], b = B[i % B.length];
+  const k = Math.sin(Math.PI * e) * arc * (((i * 7) % 11) / 11 - 0.5) * 2;
+  const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
+  return [mix(a[0], b[0], e) - (dy / len) * k, mix(a[1], b[1], e) + (dx / len) * k];
+};
+
+const fmtX = ['×2', '×4', '×8', '×16'];
+
+export const Finale: React.FC = () => {
+  const f = useCurrentFrame();
+  if (f < FIN_FROM || f >= Q.sagenEnd) return null;
+  // phases
+  const tFig = prog(f, Q.principleEnd - 2, Q.ist + 26);
+  const tSpiral = prog(f, Q.einige - 6, Q.spiralism - 6);
+  const tSymbol = prog(f, Q.spiralEnd - 10, Q.religion + 6);
+  const tCollapse = prog(f, Q.menschenEnd + 2, Q.ai + 14, easeIn);
+  const tAxis = prog(f, Q.antworten + 16, Q.fragenEnd + 8);
+    const tTunnel = prog(f, Q.leistungEnd + 2, Q.wir2 + 18, expoInOut);
+  const tSpark = prog(f, Q.nur - 4, Q.vollbracht - 6, easeInOut);
+  const tBlade = prog(f, Q.vollbracht - 2, Q.vollbracht + 16, easeOut);
+  const sb = sp(f, Q.selbstbewusst, {damping: 12, stiffness: 120});
+  const lvl = voiceLevel(f);
+
+  // camera drift (calm moments) + slow push in the pause
+  const push = 1 + 0.06 * prog(f, Q.ist, Q.selbstbewusst, easeInOut) * (1 - prog(f, Q.selbstbewusstEnd, Q.einige + 20)) + 0.05 * prog(f, Q.kann - 30, Q.sagenEnd);
+  const driftX = 8 * noise2D('dx', f * 0.008, 0), driftY = 8 * noise2D('dy', 0, f * 0.008);
+
+  return (
+    <AbsoluteFill style={{transform: `translate(${driftX}px,${driftY}px) scale(${push})`, transformOrigin: '50% 45%'}}>
+      <CanvasLayer
+        draw={(ctx) => {
+          // ---------- mirror pane ----------
+          const paneA = win(f, Q.principleEnd + 4, Q.einige + 40, 18, 30);
+          if (paneA > 0) {
+            ctx.save();
+            const swirl = prog(f, Q.einige - 6, Q.spiralism, easeIn);
+            const gg = ctx.createLinearGradient(PANE.x0, PANE.y0, PANE.x1, PANE.y1);
+            gg.addColorStop(0, `rgba(150,180,220,${0.07 * paneA})`);
+            gg.addColorStop(0.5, `rgba(60,80,120,${0.04 * paneA})`);
+            gg.addColorStop(1, `rgba(150,180,220,${0.09 * paneA})`);
+            ctx.fillStyle = gg;
+            ctx.translate(L.cx, L.cy);
+            ctx.rotate(swirl * 1.2);
+            ctx.scale(1 - swirl * 0.5, 1 - swirl * 0.5);
+            ctx.translate(-L.cx, -L.cy);
+            ctx.beginPath();
+            ctx.roundRect(PANE.x0, PANE.y0, PANE.x1 - PANE.x0, PANE.y1 - PANE.y0, 26);
+            ctx.fill();
+            ctx.strokeStyle = `rgba(200,220,255,${0.35 * paneA})`;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            // shimmer streak (glass) – strong on "selbstbewusst?"
+            const sh = ((f * 4) % 900) - 200 + sb * 0;
+            const shimmer = 0.08 + 0.5 * Math.max(0, 1 - Math.abs(f - Q.selbstbewusst - 4) / 14);
+            const lg = ctx.createLinearGradient(PANE.x0 + sh - 120, PANE.y0, PANE.x0 + sh + 120, PANE.y1);
+            lg.addColorStop(0, 'rgba(255,255,255,0)');
+            lg.addColorStop(0.5, `rgba(220,235,255,${shimmer * paneA})`);
+            lg.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.fillStyle = lg;
+            ctx.fill();
+            ctx.restore();
+          }
+
+          if (paneA > 0) {
+            const cone = ctx.createLinearGradient(0, 300, 0, 1150);
+            cone.addColorStop(0, `rgba(255,214,170,${0.0})`);
+            cone.addColorStop(0.35, `rgba(255,214,170,${0.07 * paneA})`);
+            cone.addColorStop(1, 'rgba(255,214,170,0)');
+            ctx.fillStyle = cone;
+            ctx.beginPath();
+            ctx.moveTo(240, 250); ctx.lineTo(340, 250); ctx.lineTo(520, 1150); ctx.lineTo(40, 1150);
+            ctx.fill();
+            ctx.strokeStyle = `rgba(255,255,255,${0.12 * paneA})`;
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(90, 1102); ctx.lineTo(990, 1102); ctx.stroke();
+          }
+          // ---------- particles ----------
+          const stillness = 1 - 0.8 * prog(f, Q.nunEnd, Q.nunEnd + 10) * (1 - prog(f, Q.selbstbewusst - 2, Q.selbstbewusst));
+          for (let i = 0; i < N; i++) {
+            let p: Pt;
+            const isRefl = i >= NF;
+            if (f < Q.einige - 6) {
+              p = morph(ORB, FIGURE, tFig, i, 0.4, 90);
+              // the reflection reacts differently on "selbstbewusst?": its head turns towards us
+              if (isRefl && p[1] < NECK_Y && sb > 0) {
+                const ang = -0.16 * sb;
+                const px = 2 * MIRROR_X - (FIG_X + 300 * FIG_SC), py = NECK_Y;
+                const dx = p[0] - px, dy = p[1] - py;
+                p = [px + dx * Math.cos(ang) - dy * Math.sin(ang) - 10 * sb, py + dx * Math.sin(ang) + dy * Math.cos(ang)];
+              }
+            } else if (f < Q.spiralEnd - 10) {
+              const sw = morph(FIGURE, SPIRAL, tSpiral, i, 0.5, 160);
+              p = sw;
+            } else if (f < Q.menschenEnd + 2) {
+              p = morph(SPIRAL, SYMBOL, tSymbol, i, 0.3, 40);
+              if (i >= 300) {
+                // ring particles orbit
+                const th = ((i - 300) / (N - 300)) * Math.PI * 2 + (f - Q.spiralEnd) * 0.012;
+                const ring: Pt = [L.cx + Math.cos(th) * 330, 760 + Math.sin(th) * 110];
+                p = [mix(p[0], ring[0], tSymbol), mix(p[1], ring[1], tSymbol)];
+              }
+            } else if (f < Q.alle - 4) {
+              const center: Pt[] = [[L.cx, 760]];
+              const c0 = morph(SYMBOL, center, tCollapse, i, 0.25, 30);
+              p = tAxis > 0 ? morph(center, AXIS, tAxis, i, 0.4, 50) : c0;
+            } else if (f < Q.leistungEnd + 2) {
+              // each data point rises onto the curve when the stroke reaches it
+              const u = (i % DOTS) / (DOTS - 1);
+              const drawn = prog(f, Q.alle, Q.leistung + 4, (t) => t * t * (3 - 2 * t));
+              const t = clamp((drawn - u) * 5 + 0.02);
+              const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+              p = [mix(AXIS[i][0], CURVE[i][0], e), mix(AXIS[i][1], CURVE[i][1], e)];
+            } else {
+              p = CURVE[i];
+            }
+            // per-particle jitter
+            const j = 2.2 * stillness;
+            const x = p[0] + j * noise2D('px', i * 0.37, f * 0.03), y = p[1] + j * noise2D('py', f * 0.03, i * 0.37);
+            // visibility windows
+            let a = 0.85;
+            if (f > Q.menschenEnd + 2 && f < Q.antworten + 16) a *= 1 - tCollapse; // hidden during hype bubble
+            if (f >= Q.antworten + 16 && f < Q.alle - 4) a = tAxis * (i < DOTS ? 1 : 0.0);
+            if (f >= Q.alle - 4) a = i < DOTS ? 0.9 : 0;
+            if (f >= Q.leistungEnd + 2) a *= 1 - tTunnel;
+            if (a <= 0.01) continue;
+            const warm = f < Q.einige ? (isRefl ? 0.15 : 0.55) : f < Q.menschenEnd ? 0.9 : 0.7;
+            const col = mixRgb(C.machine, C.spark, warm);
+            const size = f >= Q.antworten + 16 ? 5 : isRefl && f < Q.einige ? 1.8 : 2.3;
+            ctx.fillStyle = `rgba(${col[0] | 0},${col[1] | 0},${col[2] | 0},${a})`;
+            ctx.beginPath();
+            ctx.arc(x, y, size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          // reflection's eye lights up on "selbstbewusst?"
+          if (sb > 0 && f < Q.einige) {
+            const ex = 2 * MIRROR_X - EYE[0] - 4, ey = EYE[1] + 4;
+            const g = ctx.createRadialGradient(ex, ey, 0, ex, ey, 46);
+            g.addColorStop(0, `rgba(210,240,255,${0.95 * sb})`);
+            g.addColorStop(0.3, rgba(C.machine, 0.6 * sb));
+            g.addColorStop(1, rgba(C.machine, 0));
+            ctx.fillStyle = g;
+            ctx.fillRect(ex - 50, ey - 50, 100, 100);
+          }
+
+          // ---------- spiral stroke draws itself ----------
+          const draw = prog(f, Q.spiralism - 2, Q.spiralism + 22, easeOut);
+          if (draw > 0 && f < Q.religion + 20) {
+            const toSym = tSymbol;
+            ctx.save();
+            ctx.shadowColor = C.spark;
+            ctx.shadowBlur = 24;
+            ctx.strokeStyle = rgba(C.spark, 0.95 * (1 - toSym));
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            const n = Math.floor(SPIRAL_LINE.length * draw);
+            for (let k = 0; k < n; k++) {
+              const q = SPIRAL_LINE[k];
+              const rot = (f - Q.spiralism) * 0.01;
+              const dx = q[0] - SPIRAL_C[0], dy = q[1] - SPIRAL_C[1];
+              const X = SPIRAL_C[0] + dx * Math.cos(rot) - dy * Math.sin(rot), Y = SPIRAL_C[1] + dx * Math.sin(rot) + dy * Math.cos(rot);
+              k ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y);
+            }
+            ctx.stroke();
+            ctx.restore();
+          }
+          // symbol spiral (small) glow
+          if (tSymbol > 0 && f < Q.ai + 14) {
+            ctx.save();
+            ctx.shadowColor = C.spark;
+            ctx.shadowBlur = 20;
+            ctx.strokeStyle = rgba(C.spark, tSymbol * (1 - tCollapse));
+            ctx.lineWidth = 4;
+            ctx.translate(L.cx, 760);
+            ctx.rotate(f * 0.01);
+            ctx.scale(1 - tCollapse, 1 - tCollapse);
+            ctx.translate(-L.cx, -760);
+            ctx.beginPath();
+            SYMBOL_LINE.forEach((q, k) => (k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])));
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // ---------- agents orbiting (congregation) ----------
+          const agA = prog(f, Q.religion - 6, Q.religion + 14) * (1 - tCollapse);
+          if (agA > 0.01) {
+            const NA = 12;
+            const list: {x: number; y: number; z: number; k: number}[] = [];
+            for (let k = 0; k < NA; k++) {
+              const th = (k / NA) * Math.PI * 2 + (f - Q.religion) * 0.014;
+              const rr = mix(330, 0, tCollapse);
+              list.push({x: L.cx + Math.cos(th) * rr, y: 760 + Math.sin(th) * rr * 0.34, z: Math.sin(th), k});
+            }
+            list.sort((a, b) => a.z - b.z);
+            for (const ag of list) {
+              const s = (0.72 + 0.32 * (ag.z + 1) / 2) * mix(0.6, 1, sp(f, Q.religion + ag.k * 2, {damping: 14}));
+              const w = 92 * s, h = 64 * s;
+              ctx.save();
+              ctx.globalAlpha = agA * (0.45 + 0.55 * (ag.z + 1) / 2);
+              ctx.translate(ag.x, ag.y);
+              ctx.fillStyle = 'rgba(12,18,28,.92)';
+              ctx.strokeStyle = ag.k % 3 === 0 ? C.spark : rgba(C.machine, 0.9);
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.roundRect(-w / 2, -h / 2, w, h, 10 * s);
+              ctx.fill();
+              ctx.stroke();
+              ctx.fillStyle = rgba(C.machine, 0.8);
+              [0, 1, 2].forEach((d) => ctx.fillRect(-w / 2 + (8 + d * 9) * s, -h / 2 + 7 * s, 5 * s, 5 * s));
+              ctx.fillStyle = ag.k % 3 === 0 ? C.spark : '#CFE6FF';
+              ctx.font = `600 ${Math.round(22 * s)}px "JetBrains Mono", monospace`;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(ag.k % 2 ? '>_' : '◉ ◉', 0, 8 * s);
+              ctx.restore();
+            }
+          }
+          // human silhouette at the edge dissolves ("nicht von Menschen")
+          const hA = prog(f, Q.ki - 4, Q.ki + 14) * (1 - prog(f, Q.menschenEnd, Q.menschenEnd + 10));
+          if (hA > 0) {
+            const dis = prog(f, Q.nicht, Q.menschenEnd + 6, easeIn);
+            const hp = sampleOutline(PROFILE_LEFT.map(([x, y]) => [880 - x * 0.42, 980 + y * 0.42] as Pt), 160);
+            hp.forEach((q, k) => {
+              const d = dis * (0.4 + ((k * 0.618) % 1));
+              const x = q[0] + d * 160 * noise2D('hx', k, 1) + d * 60, y = q[1] - d * 220 * (0.5 + ((k * 0.37) % 1));
+              ctx.fillStyle = `rgba(244,241,236,${hA * (1 - clamp(d * 1.1)) * 0.9})`;
+              ctx.beginPath();
+              ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+              ctx.fill();
+            });
+          }
+
+          // ---------- HYPE bubble inflates and pops; Q/A bubbles shrink to data points ----------
+          const inflate = prog(f, Q.ai + 6, Q.hype, easeIn);
+          const pop = f >= Q.hype;
+          if (inflate > 0 && !pop) {
+            const r = mix(20, 250, inflate) * (1 + 0.05 * Math.sin(f * 0.9) * inflate);
+            ctx.save();
+            ctx.translate(L.cx, 790);
+            const wob = (k: number) => 1 + 0.04 * noise2D('bub', k, f * 0.1) * inflate;
+            ctx.beginPath();
+            for (let k = 0; k <= 60; k++) {
+              const th = (k / 60) * Math.PI * 2;
+              const X = Math.cos(th) * r * 1.15 * wob(k), Y = Math.sin(th) * r * 0.82 * wob(k);
+              k ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y);
+            }
+            ctx.closePath();
+            ctx.moveTo(-r * 0.4, r * 0.7);
+            ctx.lineTo(-r * 0.75, r * 1.12);
+            ctx.lineTo(-r * 0.05, r * 0.8);
+            ctx.fillStyle = 'rgba(255,255,255,.06)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,.85)';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+            ctx.fillStyle = C.white;
+            ctx.font = `800 ${Math.round(r * 0.62)}px "${FONT}"`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('HYPE', 0, 6);
+            ctx.restore();
+          }
+          if (pop && f < Q.hype + 24) {
+            const t = prog(f, Q.hype, Q.hype + 22, easeOut);
+            const r = rng(31);
+            for (let k = 0; k < 90; k++) {
+              const th = r() * Math.PI * 2, v = 120 + r() * 420;
+              const x = L.cx + Math.cos(th) * (250 + v * t), y = 790 + Math.sin(th) * (200 + v * t * 0.9) + 120 * t * t;
+              ctx.strokeStyle = `rgba(255,255,255,${(1 - t) * 0.9})`;
+              ctx.lineWidth = 3;
+              ctx.beginPath();
+              ctx.moveTo(x, y);
+              ctx.lineTo(x - Math.cos(th) * 18 * (1 - t), y - Math.sin(th) * 18 * (1 - t));
+              ctx.stroke();
+            }
+            const fl = 1 - prog(f, Q.hype, Q.hype + 6);
+            ctx.fillStyle = `rgba(255,240,220,${0.35 * fl})`;
+            ctx.fillRect(0, 0, 1080, 1920);
+          }
+          const qa = win(f, Q.antworten - 8, Q.fragenEnd + 6, 10, 12);
+          if (qa > 0) {
+            const r = rng(41);
+            for (let k = 0; k < 12; k++) {
+              const shrink = prog(f, Q.antworten + 8 + k * 2, Q.fragenEnd - 4 + k, easeIn);
+              const sx = 200 + (k % 4) * 220 + (r() - 0.5) * 90, sy = 470 + Math.floor(k / 4) * 170 + (r() - 0.5) * 70;
+              const target = AXIS[k * 2];
+              const x = mix(sx, target[0], shrink), y = mix(sy + 10 * Math.sin(f * 0.1 + k), target[1], shrink);
+              const s = mix(1, 0.08, shrink);
+              ctx.save();
+              ctx.globalAlpha = qa * sp(f, Q.antworten - 8 + k * 2, {damping: 14});
+              ctx.translate(x, y);
+              ctx.scale(s, s);
+              ctx.fillStyle = k % 2 ? 'rgba(58,160,255,.2)' : 'rgba(255,255,255,.1)';
+              ctx.strokeStyle = k % 2 ? C.machine : 'rgba(255,255,255,.8)';
+              ctx.lineWidth = 3;
+              ctx.beginPath();
+              ctx.roundRect(-70, -38, 140, 76, 30);
+              ctx.fill();
+              ctx.stroke();
+              ctx.fillStyle = C.white;
+              ctx.font = `800 40px "${FONT}"`;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(k % 2 ? 'A' : '?', 0, 3);
+              ctx.restore();
+            }
+          }
+
+          // ---------- axis + exponential curve ----------
+          const axA = prog(f, Q.antworten + 10, Q.fragenEnd) * (1 - tTunnel);
+          if (axA > 0) {
+            ctx.strokeStyle = `rgba(255,255,255,${0.35 * axA})`;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(AX0, AXIS_Y + 30);
+            ctx.lineTo(mix(AX0, AX1 + 20, prog(f, Q.antworten + 10, Q.fragenEnd)), AXIS_Y + 30);
+            ctx.stroke();
+            const yAx = prog(f, Q.alle - 2, Q.verdoppelt);
+            ctx.beginPath();
+            ctx.moveTo(AX0, AXIS_Y + 30);
+            ctx.lineTo(AX0, AXIS_Y + 30 - 720 * yAx);
+            ctx.stroke();
+          }
+          const cDraw = prog(f, Q.alle, Q.leistung + 4, (t) => t * t * (3 - 2 * t));
+          if (cDraw > 0 && tTunnel < 1) {
+            ctx.save();
+            const n = 200;
+            const lastU = cDraw * 1.08;
+            ctx.shadowColor = C.spark;
+            ctx.shadowBlur = 26;
+            ctx.lineWidth = 6;
+            const grad = ctx.createLinearGradient(AX0, AXIS_Y, AX1, curveY(1));
+            grad.addColorStop(0, rgba(C.spark, 0.9));
+            grad.addColorStop(1, '#FFF2E0');
+            ctx.strokeStyle = grad;
+            ctx.globalAlpha = 1 - tTunnel;
+            ctx.beginPath();
+            let tip: Pt = [AX0, AXIS_Y];
+            for (let k = 0; k <= n; k++) {
+              const u = (k / n) * Math.min(1, lastU);
+              const X = mix(AX0 + 20, AX1 - 20, u), Y = curveY(u) - (lastU > 1 ? (lastU - 1) * 900 * u ** 8 : 0);
+              tip = [X, Y];
+              k ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y);
+            }
+            ctx.stroke();
+            const tg = ctx.createRadialGradient(tip[0], tip[1], 0, tip[0], tip[1], 60);
+            tg.addColorStop(0, 'rgba(255,250,240,1)');
+            tg.addColorStop(1, rgba(C.spark, 0));
+            ctx.fillStyle = tg;
+            ctx.fillRect(tip[0] - 60, tip[1] - 60, 120, 120);
+            ctx.restore();
+          }
+
+          // ---------- particle tunnel ----------
+          const tunA = prog(f, Q.leistungEnd, Q.wir2 + 10) * (1 - prog(f, Q.nur + 10, Q.vollbracht - 10));
+          if (tunA > 0 || tSpark > 0) {
+            const r = rng(77);
+            const speed = 0.045 + 0.03 * prog(f, Q.zeitalter2, Q.wandels) - 0.03 * prog(f, Q.wandelsEnd, Q.nur);
+            const cx = mix(CURVE_TIP[0], L.cx, prog(f, Q.leistungEnd, Q.wir2 + 18, expoInOut));
+            const cy = mix(CURVE_TIP[1], L.cy, prog(f, Q.leistungEnd, Q.wir2 + 18, expoInOut));
+            const travel = (f - Q.leistungEnd) * speed;
+            const wFlash = Math.max(0, 1 - Math.abs(f - Q.wandels) / 10);
+            for (let k = 0; k < 900; k++) {
+              const th = r() * Math.PI * 2, z0 = r() * 6, rad = 0.85 + r() * 0.5;
+              let z = ((z0 - travel) % 6 + 6) % 6 + 0.12;
+              const proj = 540 / z;
+              const spin = th + f * 0.004;
+              let x = cx + Math.cos(spin) * rad * proj, y = cy + Math.sin(spin) * rad * proj * 1.0;
+              const zPrev = z + speed * 2.2;
+              let xp = cx + Math.cos(spin) * rad * (540 / zPrev), yp = cy + Math.sin(spin) * rad * (540 / zPrev);
+              // contract to the single spark
+              const ct = clamp(tSpark * 1.15 - ((k * 0.618) % 1) * 0.15);
+              x = mix(x, L.cx, ct); y = mix(y, L.cy, ct); xp = mix(xp, L.cx, ct); yp = mix(yp, L.cy, ct);
+              const near = clamp(1.6 / z);
+              const a = (tunA + tSpark * 0.6) * near * (1 - clamp((tSpark - 0.8) * 5));
+              if (a < 0.02) continue;
+              const col = k % 4 === 0 ? C.machine : C.spark;
+              ctx.strokeStyle = rgba(col, Math.min(1, a + wFlash * 0.5));
+              ctx.lineWidth = 1 + 3 * near;
+              ctx.beginPath();
+              ctx.moveTo(xp, yp);
+              ctx.lineTo(x, y);
+              ctx.stroke();
+            }
+            // depth rings
+            for (let k = 0; k < 5; k++) {
+              const z = ((k * 1.2 - travel * 1.0) % 6 + 6) % 6 + 0.15;
+              const rr = 540 / z;
+              ctx.strokeStyle = rgba(C.spark, 0.12 * tunA * clamp(1.4 / z));
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.ellipse(cx, cy, rr, rr, 0, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+          }
+          // the single spark
+          const sparkA = prog(f, Q.nur + 20, Q.vollbracht - 10) * (1 - tBlade);
+          if (sparkA > 0) {
+            const rr = 10 + 4 * Math.sin(f * 0.3);
+            const g = ctx.createRadialGradient(L.cx, L.cy, 0, L.cx, L.cy, rr * 7);
+            g.addColorStop(0, `rgba(255,240,220,${sparkA})`);
+            g.addColorStop(0.2, rgba(C.spark, sparkA * 0.8));
+            g.addColorStop(1, rgba(C.spark, 0));
+            ctx.fillStyle = g;
+            ctx.fillRect(L.cx - rr * 7, L.cy - rr * 7, rr * 14, rr * 14);
+          }
+          // spark bursts into the outline of the first tool
+          if (tBlade > 0) {
+            for (let i = 0; i < N; i++) {
+              const b = BLADE_PTS[i];
+              const d = ((i * 0.618) % 1) * 0.3;
+              const t = clamp((tBlade - d) / 0.7);
+              const x = mix(L.cx, b[0], t), y = mix(L.cy, b[1], t);
+              ctx.fillStyle = rgba(i % 3 ? C.spark : C.sparkHot, 0.9 * (1 - prog(f, Q.vollbracht + 14, Q.kann + 6)));
+              ctx.beginPath();
+              ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }}
+      />
+      <EndBlade />
+    </AbsoluteFill>
+  );
+};
+
+/** Final image: the first tool, glowing, lying on its stone — matches the composition of clip-1 frame 0 (loop). */
+const EndBlade: React.FC = () => {
+  const f = useCurrentFrame();
+  const a = prog(f, Q.vollbracht + 4, Q.vollbracht + 20, easeOut);
+  if (a <= 0) return null;
+  const glim = 0.75 + 0.25 * noise2D('glim', f * 0.12, 0) + 0.35 * prog(f, Q.kann, Q.sagen) + 0.25 * voiceLevel(f);
+  const stoneA = prog(f, Q.vollbracht + 6, Q.kann, easeInOut);
+  return (
+    <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+      <defs>
+        <filter id="eglow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation={12 * glim} result="b" />
+          <feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+        <linearGradient id="stoneG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#2a2018" />
+          <stop offset="0.25" stopColor="#120e0b" />
+          <stop offset="1" stopColor="#07080A" />
+        </linearGradient>
+        <radialGradient id="emb" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor={C.spark} stopOpacity={0.35 * glim} />
+          <stop offset="1" stopColor={C.spark} stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      <ellipse cx={560} cy={1060} rx={560} ry={260} fill="url(#emb)" opacity={a} />
+      <path d={smoothPath(STONE)} fill="url(#stoneG)" opacity={stoneA} stroke={rgba(C.spark, 0.35 * glim)} strokeWidth={2} />
+      <path d={polyPath(BLADE_END)} fill="#15100c" fillOpacity={a} stroke={C.spark} strokeWidth={3 + 2 * glim} strokeLinejoin="round" filter="url(#eglow)" opacity={a} />
+    </svg>
+  );
+};
