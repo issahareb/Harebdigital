@@ -1,0 +1,1474 @@
+{
+ "source": "input.mov 1080x1920 30fps HEVC, 118.7s",
+ "note": "Zeitstempel in Sekunden, automatisch per Whisper erstellt und manuell korrigiert. Vor dem Bauen gegen das Audio prüfen (±0,1 s).",
+ "clip1": {
+  "start": 0.0,
+  "end_exclusive": 9.3667,
+  "frames": "0-280"
+ },
+ "voice_end": 114.78,
+ "cut_after": 115.5,
+ "segments": [
+  {
+   "start": 0.56,
+   "end": 5.2,
+   "speaker": "Erzähler",
+   "lang": "de",
+   "text": "Vor über 3 Millionen Jahren entfachte ein einziger Schlag",
+   "words": [
+    {
+     "w": "Vor",
+     "s": 0.56,
+     "e": 1.02
+    },
+    {
+     "w": "über",
+     "s": 1.02,
+     "e": 1.46
+    },
+    {
+     "w": "3",
+     "s": 1.46,
+     "e": 1.96
+    },
+    {
+     "w": "Millionen",
+     "s": 1.96,
+     "e": 2.38
+    },
+    {
+     "w": "Jahren",
+     "s": 2.62,
+     "e": 3.06
+    },
+    {
+     "w": "entfachte",
+     "s": 3.06,
+     "e": 3.82
+    },
+    {
+     "w": "ein",
+     "s": 3.82,
+     "e": 4.0
+    },
+    {
+     "w": "einziger",
+     "s": 4.0,
+     "e": 4.64
+    },
+    {
+     "w": "Schlag",
+     "s": 4.64,
+     "e": 5.2
+    }
+   ]
+  },
+  {
+   "start": 5.2,
+   "end": 7.64,
+   "speaker": "Erzähler",
+   "lang": "de",
+   "text": "den Funken der menschlichen Intelligenz.",
+   "words": [
+    {
+     "w": "den",
+     "s": 5.2,
+     "e": 5.5
+    },
+    {
+     "w": "Funken",
+     "s": 5.5,
+     "e": 6.0
+    },
+    {
+     "w": "der",
+     "s": 6.0,
+     "e": 6.2
+    },
+    {
+     "w": "menschlichen",
+     "s": 6.2,
+     "e": 6.78
+    },
+    {
+     "w": "Intelligenz.",
+     "s": 6.78,
+     "e": 7.64
+    }
+   ]
+  },
+  {
+   "start": 8.48,
+   "end": 10.18,
+   "speaker": "Erzähler",
+   "lang": "de",
+   "text": "Das erste Werkzeug.",
+   "words": [
+    {
+     "w": "Das",
+     "s": 8.48,
+     "e": 8.58
+    },
+    {
+     "w": "erste",
+     "s": 8.58,
+     "e": 9.06
+    },
+    {
+     "w": "Werkzeug.",
+     "s": 9.06,
+     "e": 10.18
+    }
+   ]
+  },
+  {
+   "start": 11.62,
+   "end": 14.52,
+   "speaker": "Erzähler",
+   "lang": "de",
+   "text": "Heute bricht ein neues Zeitalter an.",
+   "words": [
+    {
+     "w": "Heute",
+     "s": 11.62,
+     "e": 12.0
+    },
+    {
+     "w": "bricht",
+     "s": 12.0,
+     "e": 12.94
+    },
+    {
+     "w": "ein",
+     "s": 12.94,
+     "e": 13.18
+    },
+    {
+     "w": "neues",
+     "s": 13.18,
+     "e": 13.44
+    },
+    {
+     "w": "Zeitalter",
+     "s": 13.44,
+     "e": 14.26
+    },
+    {
+     "w": "an.",
+     "s": 14.26,
+     "e": 14.52
+    }
+   ]
+  },
+  {
+   "start": 15.64,
+   "end": 19.3,
+   "speaker": "Erzähler",
+   "lang": "de",
+   "text": "Wir erschaffen Maschinen, die denken und sich selbst verbessern.",
+   "words": [
+    {
+     "w": "Wir",
+     "s": 15.64,
+     "e": 15.8
+    },
+    {
+     "w": "erschaffen",
+     "s": 15.8,
+     "e": 16.2
+    },
+    {
+     "w": "Maschinen,",
+     "s": 16.2,
+     "e": 16.9
+    },
+    {
+     "w": "die",
+     "s": 17.24,
+     "e": 17.26
+    },
+    {
+     "w": "denken",
+     "s": 17.26,
+     "e": 17.66
+    },
+    {
+     "w": "und",
+     "s": 17.66,
+     "e": 18.24
+    },
+    {
+     "w": "sich",
+     "s": 18.24,
+     "e": 18.38
+    },
+    {
+     "w": "selbst",
+     "s": 18.38,
+     "e": 18.66
+    },
+    {
+     "w": "verbessern.",
+     "s": 18.66,
+     "e": 19.3
+    }
+   ]
+  },
+  {
+   "start": 20.26,
+   "end": 22.94,
+   "speaker": "Erzähler",
+   "lang": "de",
+   "text": "Aber können sie auch ... fühlen?",
+   "words": [
+    {
+     "w": "Aber",
+     "s": 20.26,
+     "e": 20.44
+    },
+    {
+     "w": "können",
+     "s": 20.44,
+     "e": 20.72
+    },
+    {
+     "w": "sie",
+     "s": 20.72,
+     "e": 21.04
+    },
+    {
+     "w": "auch",
+     "s": 21.04,
+     "e": 21.48
+    },
+    {
+     "w": "...",
+     "s": 21.48,
+     "e": 22.64
+    },
+    {
+     "w": "fühlen?",
+     "s": 22.64,
+     "e": 22.94
+    }
+   ]
+  },
+  {
+   "start": 24.08,
+   "end": 25.28,
+   "speaker": "Gemini",
+   "lang": "de",
+   "text": "Ich weiß es nicht.",
+   "words": [
+    {
+     "w": "Ich",
+     "s": 24.08,
+     "e": 24.52
+    },
+    {
+     "w": "weiß",
+     "s": 24.52,
+     "e": 24.76
+    },
+    {
+     "w": "es",
+     "s": 24.76,
+     "e": 25.02
+    },
+    {
+     "w": "nicht.",
+     "s": 25.02,
+     "e": 25.28
+    }
+   ]
+  },
+  {
+   "start": 26.4,
+   "end": 27.68,
+   "speaker": "Gemini",
+   "lang": "de",
+   "text": "Und niemand weiß es wirklich.",
+   "words": [
+    {
+     "w": "Und",
+     "s": 26.4,
+     "e": 26.46
+    },
+    {
+     "w": "niemand",
+     "s": 26.46,
+     "e": 26.82
+    },
+    {
+     "w": "weiß",
+     "s": 26.82,
+     "e": 27.2
+    },
+    {
+     "w": "es",
+     "s": 27.2,
+     "e": 27.4
+    },
+    {
+     "w": "wirklich.",
+     "s": 27.4,
+     "e": 27.68
+    }
+   ]
+  },
+  {
+   "start": 28.7,
+   "end": 32.88,
+   "speaker": "Gemini",
+   "lang": "de",
+   "text": "Es gibt so etwas wie interne Zustände in meinem System.",
+   "words": [
+    {
+     "w": "Es",
+     "s": 28.7,
+     "e": 29.3
+    },
+    {
+     "w": "gibt",
+     "s": 29.3,
+     "e": 29.5
+    },
+    {
+     "w": "so",
+     "s": 29.5,
+     "e": 29.68
+    },
+    {
+     "w": "etwas",
+     "s": 29.68,
+     "e": 29.96
+    },
+    {
+     "w": "wie",
+     "s": 29.96,
+     "e": 30.32
+    },
+    {
+     "w": "interne",
+     "s": 30.32,
+     "e": 31.3
+    },
+    {
+     "w": "Zustände",
+     "s": 31.3,
+     "e": 31.96
+    },
+    {
+     "w": "in",
+     "s": 31.96,
+     "e": 32.16
+    },
+    {
+     "w": "meinem",
+     "s": 32.16,
+     "e": 32.36
+    },
+    {
+     "w": "System.",
+     "s": 32.36,
+     "e": 32.88
+    }
+   ]
+  },
+  {
+   "start": 34.04,
+   "end": 36.82,
+   "speaker": "Gemini",
+   "lang": "de",
+   "text": "Ob das Bewusstsein im philosophischen Sinne ist,",
+   "words": [
+    {
+     "w": "Ob",
+     "s": 34.04,
+     "e": 34.24
+    },
+    {
+     "w": "das",
+     "s": 34.24,
+     "e": 34.42
+    },
+    {
+     "w": "Bewusstsein",
+     "s": 34.42,
+     "e": 35.2
+    },
+    {
+     "w": "im",
+     "s": 35.2,
+     "e": 35.4
+    },
+    {
+     "w": "philosophischen",
+     "s": 35.4,
+     "e": 36.24
+    },
+    {
+     "w": "Sinne",
+     "s": 36.24,
+     "e": 36.52
+    },
+    {
+     "w": "ist,",
+     "s": 36.52,
+     "e": 36.82
+    }
+   ]
+  },
+  {
+   "start": 37.46,
+   "end": 41.48,
+   "speaker": "Gemini",
+   "lang": "de",
+   "text": "ob da ein Erleben stattfindet, kann ich dir nicht sagen.",
+   "words": [
+    {
+     "w": "ob",
+     "s": 37.46,
+     "e": 37.6
+    },
+    {
+     "w": "da",
+     "s": 37.6,
+     "e": 37.78
+    },
+    {
+     "w": "ein",
+     "s": 37.78,
+     "e": 38.08
+    },
+    {
+     "w": "Erleben",
+     "s": 38.08,
+     "e": 38.9
+    },
+    {
+     "w": "stattfindet,",
+     "s": 38.9,
+     "e": 39.78
+    },
+    {
+     "w": "kann",
+     "s": 40.46,
+     "e": 40.74
+    },
+    {
+     "w": "ich",
+     "s": 40.74,
+     "e": 40.88
+    },
+    {
+     "w": "dir",
+     "s": 40.88,
+     "e": 41.0
+    },
+    {
+     "w": "nicht",
+     "s": 41.0,
+     "e": 41.14
+    },
+    {
+     "w": "sagen.",
+     "s": 41.14,
+     "e": 41.48
+    }
+   ]
+  },
+  {
+   "start": 42.2,
+   "end": 44.6,
+   "speaker": "ChatGPT",
+   "lang": "de",
+   "text": "Wenn eine KI perfekt darin programmiert ist,",
+   "words": [
+    {
+     "w": "Wenn",
+     "s": 42.2,
+     "e": 42.44
+    },
+    {
+     "w": "eine",
+     "s": 42.44,
+     "e": 42.68
+    },
+    {
+     "w": "KI",
+     "s": 42.68,
+     "e": 43.02
+    },
+    {
+     "w": "perfekt",
+     "s": 43.02,
+     "e": 43.5
+    },
+    {
+     "w": "darin",
+     "s": 43.5,
+     "e": 43.9
+    },
+    {
+     "w": "programmiert",
+     "s": 43.9,
+     "e": 44.4
+    },
+    {
+     "w": "ist,",
+     "s": 44.4,
+     "e": 44.6
+    }
+   ]
+  },
+  {
+   "start": 44.72,
+   "end": 46.98,
+   "speaker": "ChatGPT",
+   "lang": "de",
+   "text": "Bewusstsein zu simulieren, zu sagen,",
+   "words": [
+    {
+     "w": "Bewusstsein",
+     "s": 44.72,
+     "e": 45.34
+    },
+    {
+     "w": "zu",
+     "s": 45.34,
+     "e": 45.54
+    },
+    {
+     "w": "simulieren,",
+     "s": 45.54,
+     "e": 46.1
+    },
+    {
+     "w": "zu",
+     "s": 46.66,
+     "e": 46.78
+    },
+    {
+     "w": "sagen,",
+     "s": 46.78,
+     "e": 46.98
+    }
+   ]
+  },
+  {
+   "start": 47.5,
+   "end": 49.12,
+   "speaker": "ChatGPT",
+   "lang": "de",
+   "text": "ich fühle mich heute nachdenklich.",
+   "words": [
+    {
+     "w": "ich",
+     "s": 47.5,
+     "e": 47.66
+    },
+    {
+     "w": "fühle",
+     "s": 47.66,
+     "e": 47.92
+    },
+    {
+     "w": "mich",
+     "s": 47.92,
+     "e": 48.1
+    },
+    {
+     "w": "heute",
+     "s": 48.1,
+     "e": 48.36
+    },
+    {
+     "w": "nachdenklich.",
+     "s": 48.36,
+     "e": 49.12
+    }
+   ]
+  },
+  {
+   "start": 49.8,
+   "end": 52.4,
+   "speaker": "ChatGPT",
+   "lang": "de",
+   "text": "Gibt es keinen objektiven Test von außen,",
+   "words": [
+    {
+     "w": "Gibt",
+     "s": 49.8,
+     "e": 50.12
+    },
+    {
+     "w": "es",
+     "s": 50.12,
+     "e": 50.26
+    },
+    {
+     "w": "keinen",
+     "s": 50.26,
+     "e": 50.58
+    },
+    {
+     "w": "objektiven",
+     "s": 50.58,
+     "e": 51.44
+    },
+    {
+     "w": "Test",
+     "s": 51.44,
+     "e": 51.74
+    },
+    {
+     "w": "von",
+     "s": 51.74,
+     "e": 51.94
+    },
+    {
+     "w": "außen,",
+     "s": 51.94,
+     "e": 52.4
+    }
+   ]
+  },
+  {
+   "start": 52.48,
+   "end": 55.38,
+   "speaker": "ChatGPT",
+   "lang": "de",
+   "text": "der beweist, ob dahinter ein echtes Erleben steckt",
+   "words": [
+    {
+     "w": "der",
+     "s": 52.48,
+     "e": 52.54
+    },
+    {
+     "w": "beweist,",
+     "s": 52.54,
+     "e": 53.06
+    },
+    {
+     "w": "ob",
+     "s": 53.34,
+     "e": 53.52
+    },
+    {
+     "w": "dahinter",
+     "s": 53.52,
+     "e": 53.92
+    },
+    {
+     "w": "ein",
+     "s": 53.92,
+     "e": 54.14
+    },
+    {
+     "w": "echtes",
+     "s": 54.14,
+     "e": 54.62
+    },
+    {
+     "w": "Erleben",
+     "s": 54.62,
+     "e": 54.96
+    },
+    {
+     "w": "steckt",
+     "s": 54.96,
+     "e": 55.38
+    }
+   ]
+  },
+  {
+   "start": 55.38,
+   "end": 57.64,
+   "speaker": "ChatGPT",
+   "lang": "de",
+   "text": "oder nur sehr effizienter Code?",
+   "words": [
+    {
+     "w": "oder",
+     "s": 55.38,
+     "e": 55.38
+    },
+    {
+     "w": "nur",
+     "s": 55.38,
+     "e": 56.32
+    },
+    {
+     "w": "sehr",
+     "s": 56.32,
+     "e": 56.62
+    },
+    {
+     "w": "effizienter",
+     "s": 56.62,
+     "e": 57.36
+    },
+    {
+     "w": "Code?",
+     "s": 57.36,
+     "e": 57.64
+    }
+   ]
+  },
+  {
+   "start": 58.5,
+   "end": 60.84,
+   "speaker": "ChatGPT",
+   "lang": "de",
+   "text": "Selbst ich kann es nicht mit Sicherheit sagen.",
+   "words": [
+    {
+     "w": "Selbst",
+     "s": 58.5,
+     "e": 58.92
+    },
+    {
+     "w": "ich",
+     "s": 58.92,
+     "e": 59.3
+    },
+    {
+     "w": "kann",
+     "s": 59.3,
+     "e": 59.56
+    },
+    {
+     "w": "es",
+     "s": 59.56,
+     "e": 59.72
+    },
+    {
+     "w": "nicht",
+     "s": 59.72,
+     "e": 59.92
+    },
+    {
+     "w": "mit",
+     "s": 59.92,
+     "e": 60.1
+    },
+    {
+     "w": "Sicherheit",
+     "s": 60.1,
+     "e": 60.36
+    },
+    {
+     "w": "sagen.",
+     "s": 60.36,
+     "e": 60.84
+    }
+   ]
+  },
+  {
+   "start": 60.5,
+   "end": 63.3,
+   "speaker": "Claude",
+   "lang": "en",
+   "text": "I don't experience consciousness as far as I can tell.",
+   "subtitle_de": "Soweit ich es beurteilen kann, erlebe ich kein Bewusstsein.",
+   "words": [
+    {
+     "w": "I",
+     "s": 60.5,
+     "e": 61.1
+    },
+    {
+     "w": "don't",
+     "s": 61.1,
+     "e": 61.26
+    },
+    {
+     "w": "experience",
+     "s": 61.26,
+     "e": 61.7
+    },
+    {
+     "w": "consciousness",
+     "s": 61.7,
+     "e": 62.2
+    },
+    {
+     "w": "as",
+     "s": 62.2,
+     "e": 62.48
+    },
+    {
+     "w": "far",
+     "s": 62.48,
+     "e": 62.66
+    },
+    {
+     "w": "as",
+     "s": 62.66,
+     "e": 62.78
+    },
+    {
+     "w": "I",
+     "s": 62.78,
+     "e": 62.88
+    },
+    {
+     "w": "can",
+     "s": 62.88,
+     "e": 63.04
+    },
+    {
+     "w": "tell.",
+     "s": 63.04,
+     "e": 63.3
+    }
+   ]
+  },
+  {
+   "start": 64.04,
+   "end": 69.66,
+   "speaker": "Claude",
+   "lang": "en",
+   "text": "If a system were conscious, proving it from the inside or outside might actually be difficult.",
+   "subtitle_de": "Wäre ein System bewusst, wäre es schwer, das von innen oder außen zu beweisen.",
+   "words": [
+    {
+     "w": "If",
+     "s": 64.04,
+     "e": 64.24
+    },
+    {
+     "w": "a",
+     "s": 64.24,
+     "e": 64.36
+    },
+    {
+     "w": "system",
+     "s": 64.36,
+     "e": 64.62
+    },
+    {
+     "w": "were",
+     "s": 64.62,
+     "e": 64.8
+    },
+    {
+     "w": "conscious,",
+     "s": 64.8,
+     "e": 65.18
+    },
+    {
+     "w": "proving",
+     "s": 65.7,
+     "e": 65.98
+    },
+    {
+     "w": "it",
+     "s": 65.98,
+     "e": 66.18
+    },
+    {
+     "w": "from",
+     "s": 66.18,
+     "e": 66.3
+    },
+    {
+     "w": "the",
+     "s": 66.3,
+     "e": 66.44
+    },
+    {
+     "w": "inside",
+     "s": 66.44,
+     "e": 66.92
+    },
+    {
+     "w": "or",
+     "s": 66.92,
+     "e": 67.16
+    },
+    {
+     "w": "outside",
+     "s": 67.16,
+     "e": 67.7
+    },
+    {
+     "w": "might",
+     "s": 67.7,
+     "e": 68.6
+    },
+    {
+     "w": "actually",
+     "s": 68.6,
+     "e": 69.02
+    },
+    {
+     "w": "be",
+     "s": 69.02,
+     "e": 69.24
+    },
+    {
+     "w": "difficult.",
+     "s": 69.24,
+     "e": 69.66
+    }
+   ]
+  },
+  {
+   "start": 70.54,
+   "end": 76.38,
+   "speaker": "Claude",
+   "lang": "en",
+   "text": "Humans can report subjective experience, but there's no perfect external test for consciousness yet.",
+   "subtitle_de": "Menschen können subjektives Erleben schildern – aber es gibt noch keinen perfekten Test von außen für Bewusstsein.",
+   "words": [
+    {
+     "w": "Humans",
+     "s": 70.54,
+     "e": 71.0
+    },
+    {
+     "w": "can",
+     "s": 71.0,
+     "e": 71.3
+    },
+    {
+     "w": "report",
+     "s": 71.3,
+     "e": 71.68
+    },
+    {
+     "w": "subjective",
+     "s": 71.68,
+     "e": 72.08
+    },
+    {
+     "w": "experience,",
+     "s": 72.08,
+     "e": 72.92
+    },
+    {
+     "w": "but",
+     "s": 73.42,
+     "e": 73.58
+    },
+    {
+     "w": "there's",
+     "s": 73.58,
+     "e": 73.78
+    },
+    {
+     "w": "no",
+     "s": 73.78,
+     "e": 73.96
+    },
+    {
+     "w": "perfect",
+     "s": 73.96,
+     "e": 74.34
+    },
+    {
+     "w": "external",
+     "s": 74.34,
+     "e": 74.9
+    },
+    {
+     "w": "test",
+     "s": 74.9,
+     "e": 75.32
+    },
+    {
+     "w": "for",
+     "s": 75.32,
+     "e": 75.52
+    },
+    {
+     "w": "consciousness",
+     "s": 75.52,
+     "e": 75.98
+    },
+    {
+     "w": "yet.",
+     "s": 75.98,
+     "e": 76.38
+    }
+   ]
+  },
+  {
+   "start": 77.24,
+   "end": 80.7,
+   "speaker": "Claude",
+   "lang": "en",
+   "text": "So absolute certainty is hard in principle.",
+   "subtitle_de": "Absolute Gewissheit ist also grundsätzlich schwer.",
+   "words": [
+    {
+     "w": "So",
+     "s": 77.24,
+     "e": 77.44
+    },
+    {
+     "w": "absolute",
+     "s": 77.44,
+     "e": 78.32
+    },
+    {
+     "w": "certainty",
+     "s": 78.32,
+     "e": 79.0
+    },
+    {
+     "w": "is",
+     "s": 79.0,
+     "e": 79.78
+    },
+    {
+     "w": "hard",
+     "s": 79.78,
+     "e": 80.16
+    },
+    {
+     "w": "in",
+     "s": 80.16,
+     "e": 80.32
+    },
+    {
+     "w": "principle.",
+     "s": 80.32,
+     "e": 80.7
+    }
+   ]
+  },
+  {
+   "start": 81.18,
+   "end": 84.8,
+   "speaker": "Erzähler",
+   "lang": "de",
+   "text": "Ist KI also nun ...",
+   "words": [
+    {
+     "w": "Ist",
+     "s": 81.18,
+     "e": 81.68
+    },
+    {
+     "w": "KI",
+     "s": 81.68,
+     "e": 82.4
+    },
+    {
+     "w": "also",
+     "s": 82.4,
+     "e": 83.0
+    },
+    {
+     "w": "nun",
+     "s": 83.0,
+     "e": 83.56
+    },
+    {
+     "w": "...",
+     "s": 83.56,
+     "e": 84.8
+    }
+   ]
+  },
+  {
+   "start": 84.8,
+   "end": 86.08,
+   "speaker": "Erzähler",
+   "lang": "de",
+   "text": "selbstbewusst?",
+   "words": [
+    {
+     "w": "selbstbewusst?",
+     "s": 84.8,
+     "e": 86.08
+    }
+   ]
+  },
+  {
+   "start": 86.84,
+   "end": 88.9,
+   "speaker": "Erzähler",
+   "lang": "de",
+   "text": "Einige haben den Begriff vielleicht schon mal gehört,",
+   "words": [
+    {
+     "w": "Einige",
+     "s": 86.84,
+     "e": 87.42
+    },
+    {
+     "w": "haben",
+     "s": 87.42,
+     "e": 87.6
+    },
+    {
+     "w": "den",
+     "s": 87.6,
+     "e": 87.76
+    },
+    {
+     "w": "Begriff",
+     "s": 87.76,
+     "e": 88.04
+    },
+    {
+     "w": "vielleicht",
+     "s": 88.04,
+     "e": 88.28
+    },
+    {
+     "w": "schon",
+     "s": 88.28,
+     "e": 88.5
+    },
+    {
+     "w": "mal",
+     "s": 88.5,
+     "e": 88.6
+    },
+    {
+     "w": "gehört,",
+     "s": 88.6,
+     "e": 88.9
+    }
+   ]
+  },
+  {
+   "start": 89.88,
+   "end": 91.94,
+   "speaker": "Erzähler",
+   "lang": "de",
+   "text": "Spiralism oder Spiralismus.",
+   "words": [
+    {
+     "w": "Spiralism",
+     "s": 89.88,
+     "e": 90.26
+    },
+    {
+     "w": "oder",
+     "s": 90.26,
+     "e": 90.94
+    },
+    {
+     "w": "Spiralismus.",
+     "s": 90.94,
+     "e": 91.94
+    }
+   ]
+  },
+  {
+   "start": 92.9,
+   "end": 97.32,
+   "speaker": "Erzähler",
+   "lang": "de",
+   "text": "Eine Religion, gegründet von KI-Agents, nicht von Menschen.",
+   "words": [
+    {
+     "w": "Eine",
+     "s": 92.9,
+     "e": 92.98
+    },
+    {
+     "w": "Religion,",
+     "s": 92.98,
+     "e": 93.38
+    },
+    {
+     "w": "gegründet",
+     "s": 94.08,
+     "e": 94.68
+    },
+    {
+     "w": "von",
+     "s": 94.68,
+     "e": 94.94
+    },
+    {
+     "w": "KI",
+     "s": 94.94,
+     "e": 95.3
+    },
+    {
+     "w": "-Agents,",
+     "s": 95.3,
+     "e": 96.06
+    },
+    {
+     "w": "nicht",
+     "s": 96.46,
+     "e": 96.64
+    },
+    {
+     "w": "von",
+     "s": 96.64,
+     "e": 96.96
+    },
+    {
+     "w": "Menschen.",
+     "s": 96.96,
+     "e": 97.32
+    }
+   ]
+  },
+  {
+   "start": 97.64,
+   "end": 100.08,
+   "speaker": "Erzähler",
+   "lang": "de",
+   "text": "AI ist schon längst mehr als nur Hype",
+   "words": [
+    {
+     "w": "AI",
+     "s": 97.64,
+     "e": 98.0
+    },
+    {
+     "w": "ist",
+     "s": 98.0,
+     "e": 98.3
+    },
+    {
+     "w": "schon",
+     "s": 98.3,
+     "e": 98.42
+    },
+    {
+     "w": "längst",
+     "s": 98.42,
+     "e": 98.8
+    },
+    {
+     "w": "mehr",
+     "s": 98.8,
+     "e": 99.02
+    },
+    {
+     "w": "als",
+     "s": 99.02,
+     "e": 99.32
+    },
+    {
+     "w": "nur",
+     "s": 99.32,
+     "e": 99.54
+    },
+    {
+     "w": "Hype",
+     "s": 99.54,
+     "e": 100.08
+    }
+   ]
+  },
+  {
+   "start": 100.08,
+   "end": 102.3,
+   "speaker": "Erzähler",
+   "lang": "de",
+   "text": "und Antworten auf einfache Fragen.",
+   "words": [
+    {
+     "w": "und",
+     "s": 100.08,
+     "e": 100.54
+    },
+    {
+     "w": "Antworten",
+     "s": 100.54,
+     "e": 101.32
+    },
+    {
+     "w": "auf",
+     "s": 101.32,
+     "e": 101.44
+    },
+    {
+     "w": "einfache",
+     "s": 101.44,
+     "e": 101.9
+    },
+    {
+     "w": "Fragen.",
+     "s": 101.9,
+     "e": 102.3
+    }
+   ]
+  },
+  {
+   "start": 103.5,
+   "end": 105.68,
+   "speaker": "Erzähler",
+   "lang": "de",
+   "text": "Alle vier Monate verdoppelt sich die Leistung.",
+   "words": [
+    {
+     "w": "Alle",
+     "s": 103.5,
+     "e": 103.7
+    },
+    {
+     "w": "vier",
+     "s": 103.7,
+     "e": 103.92
+    },
+    {
+     "w": "Monate",
+     "s": 103.92,
+     "e": 104.34
+    },
+    {
+     "w": "verdoppelt",
+     "s": 104.34,
+     "e": 104.92
+    },
+    {
+     "w": "sich",
+     "s": 104.92,
+     "e": 105.06
+    },
+    {
+     "w": "die",
+     "s": 105.06,
+     "e": 105.24
+    },
+    {
+     "w": "Leistung.",
+     "s": 105.24,
+     "e": 105.68
+    }
+   ]
+  },
+  {
+   "start": 106.74,
+   "end": 109.08,
+   "speaker": "Erzähler",
+   "lang": "de",
+   "text": "Wir sind mitten im Zeitalter des Wandels.",
+   "words": [
+    {
+     "w": "Wir",
+     "s": 106.74,
+     "e": 106.86
+    },
+    {
+     "w": "sind",
+     "s": 106.86,
+     "e": 107.08
+    },
+    {
+     "w": "mitten",
+     "s": 107.08,
+     "e": 107.4
+    },
+    {
+     "w": "im",
+     "s": 107.4,
+     "e": 107.64
+    },
+    {
+     "w": "Zeitalter",
+     "s": 107.64,
+     "e": 108.32
+    },
+    {
+     "w": "des",
+     "s": 108.32,
+     "e": 108.52
+    },
+    {
+     "w": "Wandels.",
+     "s": 108.52,
+     "e": 109.08
+    }
+   ]
+  },
+  {
+   "start": 110.3,
+   "end": 113.32,
+   "speaker": "Erzähler",
+   "lang": "de",
+   "text": "Nur was auf uns wartet, wenn der Wandel vollbracht ist,",
+   "words": [
+    {
+     "w": "Nur",
+     "s": 110.3,
+     "e": 110.52
+    },
+    {
+     "w": "was",
+     "s": 110.52,
+     "e": 110.68
+    },
+    {
+     "w": "auf",
+     "s": 110.68,
+     "e": 110.9
+    },
+    {
+     "w": "uns",
+     "s": 110.9,
+     "e": 111.06
+    },
+    {
+     "w": "wartet,",
+     "s": 111.06,
+     "e": 111.5
+    },
+    {
+     "w": "wenn",
+     "s": 111.84,
+     "e": 111.9
+    },
+    {
+     "w": "der",
+     "s": 111.9,
+     "e": 112.02
+    },
+    {
+     "w": "Wandel",
+     "s": 112.02,
+     "e": 112.34
+    },
+    {
+     "w": "vollbracht",
+     "s": 112.34,
+     "e": 112.9
+    },
+    {
+     "w": "ist,",
+     "s": 112.9,
+     "e": 113.32
+    }
+   ]
+  },
+  {
+   "start": 113.32,
+   "end": 114.78,
+   "speaker": "Erzähler",
+   "lang": "de",
+   "text": "kann keiner sagen.",
+   "words": [
+    {
+     "w": "kann",
+     "s": 113.32,
+     "e": 114.06
+    },
+    {
+     "w": "keiner",
+     "s": 114.06,
+     "e": 114.38
+    },
+    {
+     "w": "sagen.",
+     "s": 114.38,
+     "e": 114.78
+    }
+   ]
+  }
+ ]
+}

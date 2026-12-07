@@ -1,0 +1,33 @@
+{
+  "name": "der-funke",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Main out/final.mp4 --codec=h264 --crf=16 --pixel-format=yuv420p --audio-codec=aac --audio-bitrate=320k",
+    "draft": "remotion render Main out/draft_half.mp4 --scale=0.5 --codec=h264 --crf=20 --pixel-format=yuv420p --audio-codec=aac",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/google-fonts": "^4.0.549",
+    "@remotion/media": "^4.0.549",
+    "@remotion/media-utils": "^4.0.549",
+    "@remotion/noise": "^4.0.549",
+    "@remotion/paths": "^4.0.549",
+    "@remotion/three": "^4.0.549",
+    "@remotion/transitions": "^4.0.549",
+    "flubber": "^0.4.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/flubber": "^0.4.0",
+    "@types/react": "^19.3.3",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2"
+  }
+}
