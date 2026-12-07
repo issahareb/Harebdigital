@@ -1,6 +1,6 @@
 # Hareb Digital
 
-> Hareb Digital entwickelt individuelle Websites, Webanwendungen, KI-Agenten und Software. Weitere Leistungen sind SEO und Automatisierung. Kontakt: kontakt@hareb.digital.
+> Hareb Digital ist das unabhängige Digitalstudio von Issa Hareb in Essen. Es entwickelt individuelle Websites, Webanwendungen, KI-Agenten und Software für Unternehmen in Essen, dem Ruhrgebiet, Bonn und deutschlandweit. Weitere Leistungen sind SEO, AEO, GEO und Automatisierung. Kontakt: kontakt@hareb.digital.
 
 ## Preise
 
@@ -20,17 +20,22 @@ Weitere Korrekturrunden, Buchungsfunktionen, Verwaltungsbereiche, Schnittstellen
 - [Social Media Marketing](https://hareb.digital/leistungen/social-media-marketing/): Inhalte und Kurzvideos für Unternehmen.
 - [Motion Design und Werbevideos](https://hareb.digital/leistungen/motion-design/): Animationen und Videos für Websites und Social Media.
 
-## Projekte
+## Branchen und Projekte
+
+- [Websites für Taxiunternehmen](https://hareb.digital/branchen/taxiunternehmen/): Websites und digitale Anfragewege für Taxibetriebe.
 
 - [Taxi B&B Essen](https://hareb.digital/projekte/taxi-bb-essen/): Kundenwebsite mit Online-Fahrtanfragen und Verwaltung.
 - [TENSA](https://hareb.digital/projekte/tensa/): Einblick in die laufende Entwicklung einer Launch-Seite und eines Onlineshops.
 
 ## Unternehmen und Kontakt
 
+Arbeitsort: Essen, Nordrhein-Westfalen, Deutschland. Die c/o-Anschrift in Sankt Augustin ist ausschließlich eine Post- und Zustellanschrift, kein Geschäftssitz und kein Kundenstandort. Die Angaben zum Unternehmen und zur Postanschrift stehen auf der Kontakt- und Impressumsseite.
 - [Startseite](https://hareb.digital/): Leistungen, ausgewählte Projekte und Website-Angebote.
 - [Zusammenarbeit](https://hareb.digital/zusammenarbeit/): Ablauf, Leistungsumfang und Betreuung.
 - [Kontakt](https://hareb.digital/kontakt/): Projektanfragen an kontakt@hareb.digital.
 - [E-Mail](mailto:kontakt@hareb.digital): Direkter Kontakt zu Hareb Digital.
+- Telefon: +49 201 85393123 (KI-Telefonassistenz L.U.K.A.S.).
+- [Portfolio von Issa Hareb](https://issahareb.me/): Gründer und Entwickler von Hareb Digital.
 - [Impressum](https://hareb.digital/impressum/): Anbieterkennzeichnung.
 - [Datenschutz](https://hareb.digital/datenschutz/): Informationen zur Datenverarbeitung.
 
