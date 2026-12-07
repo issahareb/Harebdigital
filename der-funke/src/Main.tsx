@@ -1,5 +1,5 @@
 import React, {useMemo} from 'react';
-import {AbsoluteFill, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {AiBar} from './components/AiBar';
 import {Atmosphere} from './components/Atmosphere';
 import {easeIn, prog} from './lib/anim';
@@ -50,6 +50,8 @@ export const Main: React.FC = () => {
   const isNew = f >= Q.clipEnd;
   return (
     <AbsoluteFill style={{background: C.bg}}>
+      {/* full soundtrack from frame 0: clip-1 original audio, voice (master clock), bed, SFX */}
+      <Audio src={staticFile('media/soundtrack.wav')} />
       <Sequence durationInFrames={Q.clipEnd}>
         <OffthreadVideo src={staticFile('media/clip1.mp4')} muted />
       </Sequence>
