@@ -6,8 +6,8 @@ import {DURATION_FRAMES} from '../timing';
 
 type Push = {at: number; dur: number; v: number}; // gaussian speed bump (v may be negative = pull back)
 export const PUSHES: Push[] = [
-  {at: Q.clipEnd + 20, dur: 26, v: 0.9},
-  {at: Q.heute + 30, dur: 30, v: 0.5},
+  {at: Q.clipEnd + 30, dur: 50, v: 0.45},
+  {at: Q.heute + 30, dur: 50, v: 0.3},
   {at: Q.wir + 8, dur: 22, v: 0.8},
   {at: Q.auch, dur: 30, v: -0.5},
   {at: Q.gemStart - 6, dur: 24, v: 0.9},

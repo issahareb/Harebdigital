@@ -8,8 +8,8 @@ import {Q} from '../cues';
 /** Scene palettes (fog base, fog accent, dust) — interpolated smoothly over time, never switched. */
 type Pal = {at: number; a: string; b: string; dust: string; k: number};
 const PAL: Pal[] = [
-  {at: Q.clipEnd, a: '#1a0d05', b: '#5a2a0c', dust: '#FFB070', k: 0.55},
-  {at: Q.zeitalter, a: '#2a1206', b: '#8a3a10', dust: '#FFC890', k: 0.8},
+  {at: Q.clipEnd, a: '#1a0d05', b: '#4a220a', dust: '#FFB070', k: 0.3},
+  {at: Q.zeitalter, a: '#1e0e05', b: '#5a280c', dust: '#FFC890', k: 0.42},
   {at: Q.maschinen, a: '#06101e', b: '#123a66', dust: '#8CC8FF', k: 0.6},
   {at: Q.auchEnd, a: '#05070b', b: '#1a1410', dust: '#FF9A50', k: 0.25},
   {at: Q.gemStart + 10, a: '#0b0a26', b: '#2c2a8a', dust: '#AFA4FF', k: 0.7},

@@ -72,6 +72,13 @@ const morph = (A: Pt[], B: Pt[], t: number, i: number, stagger = 0.35, arc = 60)
 };
 
 const fmtX = ['×2', '×4', '×8', '×16'];
+/** Where the tool's tip meets the stone in clip-1 frame 0 — the spark waits there, so the loop closes on the first strike. */
+const IMPACT: Pt = [212, 1032];
+const sparkPos = (t: number): Pt => {
+  const c: Pt = [400, 760]; // gentle arc
+  const u = 1 - t;
+  return [u * u * L.cx + 2 * u * t * c[0] + t * t * IMPACT[0], u * u * L.cy + 2 * u * t * c[1] + t * t * IMPACT[1]];
+};
 
 export const Finale: React.FC = () => {
   const f = useCurrentFrame();
@@ -86,6 +93,9 @@ export const Finale: React.FC = () => {
   const bubR = mix(80, 250, inflate);
   const dissolve = prog(f, Q.hype - 2, Q.hype + 26, easeOut);
   const zoomK = prog(f, Q.leistungEnd - 8, Q.leistungEnd + 18, easeIn);
+  const zs = 1 + 5 * zoomK; // keep strokes/dots at screen size while the camera flies into the tip
+  const tTravel = prog(f, Q.vollbracht - 4, Q.vollbracht + 8, easeInOut);
+  const spark = sparkPos(tTravel);
     const tTunnel = prog(f, Q.leistungEnd + 2, Q.wir2 + 18, expoInOut);
   const tSpark = prog(f, Q.nur - 4, Q.vollbracht - 6, easeInOut);
   const tBlade = prog(f, Q.vollbracht - 2, Q.vollbracht + 16, easeOut);
@@ -233,7 +243,7 @@ export const Finale: React.FC = () => {
             const size = f >= Q.antworten + 16 && i < DOTS ? 5 : isRefl && f < Q.einige ? 1.8 : 2.3;
             ctx.fillStyle = `rgba(${col[0] | 0},${col[1] | 0},${col[2] | 0},${a})`;
             ctx.beginPath();
-            ctx.arc(x, y, size, 0, Math.PI * 2);
+            ctx.arc(x, y, size / zs, 0, Math.PI * 2);
             ctx.fill();
           }
           // reflection's eye lights up on "selbstbewusst?"
@@ -420,7 +430,7 @@ export const Finale: React.FC = () => {
           const gridA = prog(f, Q.alle - 6, Q.alle + 14) * (1 - tTunnel);
           if (gridA > 0) {
             ctx.save();
-            ctx.lineWidth = 1;
+            ctx.lineWidth = 1 / zs;
             for (let k = 0; k <= 8; k++) {
               const gy = AXIS_Y + 30 - k * 90, gx = AX0 + k * 92;
               ctx.strokeStyle = `rgba(255,255,255,${0.05 * gridA})`;
@@ -430,8 +440,8 @@ export const Finale: React.FC = () => {
             ctx.restore();
           }
           if (axA > 0) {
-            ctx.strokeStyle = `rgba(255,255,255,${0.35 * axA})`;
-            ctx.lineWidth = 2;
+            ctx.strokeStyle = `rgba(255,255,255,${0.35 * axA * (1 - zoomK)})`;
+            ctx.lineWidth = 2 / zs;
             ctx.beginPath();
             ctx.moveTo(AX0, AXIS_Y + 30);
             ctx.lineTo(mix(AX0, AX1 + 20, prog(f, Q.antworten + 10, Q.fragenEnd)), AXIS_Y + 30);
@@ -449,12 +459,12 @@ export const Finale: React.FC = () => {
             const lastU = cDraw * 1.08;
             ctx.shadowColor = C.spark;
             ctx.shadowBlur = 26;
-            ctx.lineWidth = 6;
+            ctx.lineWidth = 6 / zs;
             const grad = ctx.createLinearGradient(AX0, AXIS_Y, AX1, curveY(1));
             grad.addColorStop(0, rgba(C.spark, 0.9));
             grad.addColorStop(1, '#FFF2E0');
             ctx.strokeStyle = grad;
-            ctx.globalAlpha = 1 - tTunnel;
+            ctx.globalAlpha = (1 - tTunnel) * (1 - 0.9 * zoomK);
             ctx.beginPath();
             let tip: Pt = [AX0, AXIS_Y];
             for (let k = 0; k <= n; k++) {
@@ -464,11 +474,15 @@ export const Finale: React.FC = () => {
               k ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y);
             }
             ctx.stroke();
-            const tg = ctx.createRadialGradient(tip[0], tip[1], 0, tip[0], tip[1], 60);
-            tg.addColorStop(0, 'rgba(255,250,240,1)');
+            // the glowing tip: the point we fly into — it becomes the light at the end of the tunnel
+            ctx.globalAlpha = 1;
+            const tr = (60 * (1 + 1.6 * zoomK)) / zs;
+            const tg = ctx.createRadialGradient(tip[0], tip[1], 0, tip[0], tip[1], tr);
+            tg.addColorStop(0, `rgba(255,250,240,${1 - tTunnel})`);
+            tg.addColorStop(0.3, rgba(C.sparkHot, 0.6 * (1 - tTunnel)));
             tg.addColorStop(1, rgba(C.spark, 0));
             ctx.fillStyle = tg;
-            ctx.fillRect(tip[0] - 60, tip[1] - 60, 120, 120);
+            ctx.fillRect(tip[0] - tr, tip[1] - tr, tr * 2, tr * 2);
             ctx.restore();
           }
 
@@ -504,6 +518,16 @@ export const Finale: React.FC = () => {
               ctx.lineTo(x, y);
               ctx.stroke();
             }
+            // light at the vanishing point (continues the curve's tip)
+            const coreA = tunA * (1 - prog(f, Q.wir2, Q.wir2 + 40)) * (1 - tSpark);
+            if (coreA > 0.01) {
+              const cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, 110);
+              cg.addColorStop(0, `rgba(255,246,232,${0.9 * coreA})`);
+              cg.addColorStop(0.3, rgba(C.sparkHot, 0.45 * coreA));
+              cg.addColorStop(1, rgba(C.spark, 0));
+              ctx.fillStyle = cg;
+              ctx.fillRect(cx - 110, cy - 110, 220, 220);
+            }
             // depth rings
             for (let k = 0; k < 5; k++) {
               const z = ((k * 1.2 - travel * 1.0) % 6 + 6) % 6 + 0.15;
@@ -515,25 +539,82 @@ export const Finale: React.FC = () => {
               ctx.stroke();
             }
           }
-          // the single spark
-          const sparkA = prog(f, Q.nur + 20, Q.vollbracht - 10) * (1 - tBlade);
+          // ---------- ending: warm, out-of-focus backlight (like the golden grass of clip 1, frame 0) ----------
+          const lightA = prog(f, Q.vollbracht + 2, Q.kann + 12, easeInOut);
+          if (lightA > 0) {
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+            const r = rng(66);
+            for (let k = 0; k < 7; k++) {
+              const bx = 260 + r() * 760 + 30 * noise2D('lbx', k, f * 0.006), by = 430 + r() * 520 + 20 * noise2D('lby', k, f * 0.006);
+              const br = 260 + r() * 260;
+              const g = ctx.createRadialGradient(bx, by, 0, bx, by, br);
+              g.addColorStop(0, `rgba(232,160,72,${0.16 * lightA})`);
+              g.addColorStop(1, 'rgba(232,160,72,0)');
+              ctx.fillStyle = g;
+              ctx.fillRect(bx - br, by - br, br * 2, br * 2);
+            }
+            // soft vertical streaks: defocused backlit grass
+            for (let k = 0; k < 46; k++) {
+              const gx = 120 + r() * 900 + 8 * noise2D('gx', k, f * 0.01), gy = 560 + r() * 380, gh = 200 + r() * 300, gw = 10 + r() * 22;
+              const g = ctx.createLinearGradient(0, gy - gh / 2, 0, gy + gh / 2);
+              const a = (0.03 + 0.05 * r()) * lightA * (0.7 + 0.3 * Math.sin(f * 0.03 + k));
+              g.addColorStop(0, 'rgba(255,200,120,0)');
+              g.addColorStop(0.5, `rgba(255,200,120,${a})`);
+              g.addColorStop(1, 'rgba(255,200,120,0)');
+              ctx.fillStyle = g;
+              ctx.beginPath();
+              ctx.ellipse(gx, gy, gw, gh / 2, 0.08 * noise2D('gt', k, f * 0.01), 0, Math.PI * 2);
+              ctx.fill();
+            }
+            // bokeh discs
+            for (let k = 0; k < 16; k++) {
+              const bx = 180 + r() * 860, by = 420 + r() * 560, br = 14 + r() * 30;
+              const a = (0.05 + 0.07 * r()) * lightA * (0.6 + 0.4 * Math.sin(f * 0.04 + k * 2));
+              ctx.fillStyle = `rgba(255,214,150,${a})`;
+              ctx.beginPath();
+              ctx.arc(bx + 6 * noise2D('bk', k, f * 0.01), by, br, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+            // the lower part stays dark (where the stone lies in frame 0) — soft, no outline
+            const dk = ctx.createLinearGradient(0, 960, 0, 1200);
+            dk.addColorStop(0, 'rgba(7,8,10,0)');
+            dk.addColorStop(1, `rgba(7,8,10,${0.92 * lightA})`);
+            ctx.fillStyle = dk;
+            ctx.fillRect(0, 960, 1080, 960);
+          }
+          // the single spark: gathers at the centre, then drifts to the point where — in frame 0 — the tool meets the stone
+          const sparkA = prog(f, Q.nur + 20, Q.vollbracht - 10);
           if (sparkA > 0) {
-            const rr = 10 + 4 * Math.sin(f * 0.3);
-            const g = ctx.createRadialGradient(L.cx, L.cy, 0, L.cx, L.cy, rr * 7);
-            g.addColorStop(0, `rgba(255,240,220,${sparkA})`);
-            g.addColorStop(0.2, rgba(C.spark, sparkA * 0.8));
+            const lvlS = voiceLevel(f);
+            const land = Math.exp(-(((f - Q.vollbracht - 8) / 8) ** 2));
+            const rr = (10 + 3 * Math.sin(f * 0.2) + 5 * lvlS + 8 * land) * (1 + 0.25 * prog(f, Q.sagen, Q.sagenEnd));
+            const [sx, sy] = spark;
+            const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, rr * 8);
+            g.addColorStop(0, `rgba(255,244,228,${sparkA})`);
+            g.addColorStop(0.15, rgba(C.sparkHot, sparkA * 0.9));
+            g.addColorStop(0.4, rgba(C.spark, sparkA * 0.35));
             g.addColorStop(1, rgba(C.spark, 0));
             ctx.fillStyle = g;
-            ctx.fillRect(L.cx - rr * 7, L.cy - rr * 7, rr * 14, rr * 14);
+            ctx.fillRect(sx - rr * 8, sy - rr * 8, rr * 16, rr * 16);
+            // on arrival: one soft ring of light (the echo of the first strike)
+            const ringT = prog(f, Q.vollbracht + 7, Q.vollbracht + 40, easeOut);
+            if (ringT > 0 && ringT < 1) {
+              ctx.strokeStyle = rgba(C.sparkHot, 0.45 * (1 - ringT));
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.ellipse(sx, sy, 30 + 300 * ringT, (30 + 300 * ringT) * 0.4, 0, 0, Math.PI * 2);
+              ctx.stroke();
+            }
           }
-          // embers rising from the glowing blade, fading with the last glow
-          const emA = prog(f, Q.vollbracht + 10, Q.vollbracht + 30) * (1 - prog(f, Q.sagenEnd - 10, Q.sagenEnd + 20));
+          // embers drifting up from the spark, fading with the last glow
+          const emA = prog(f, Q.vollbracht + 8, Q.vollbracht + 30) * (1 - prog(f, Q.sagenEnd - 10, Q.sagenEnd + 20));
           if (emA > 0) {
             const r = rng(55);
-            for (let k = 0; k < 60; k++) {
-              const b = BLADE_PTS[Math.floor(r() * N)];
+            for (let k = 0; k < 40; k++) {
               const sp0 = 0.8 + r() * 1.6, ph = r() * 200, life = ((f * sp0 + ph) % 200) / 200;
-              const x = b[0] + 40 * noise2D('emx', k, f * 0.012) + life * 30, y = b[1] - life * 320;
+              const x = spark[0] + 60 * noise2D('emx', k, f * 0.012) * life + life * 50, y = spark[1] - life * 360;
               const a = emA * Math.sin(Math.PI * life) * 0.8;
               ctx.fillStyle = rgba(k % 4 ? C.spark : C.sparkHot, a);
               ctx.beginPath();
@@ -541,53 +622,9 @@ export const Finale: React.FC = () => {
               ctx.fill();
             }
           }
-          // spark bursts into the outline of the first tool
-          if (tBlade > 0) {
-            for (let i = 0; i < N; i++) {
-              const b = BLADE_PTS[i];
-              const d = ((i * 0.618) % 1) * 0.3;
-              const t = clamp((tBlade - d) / 0.7);
-              const x = mix(L.cx, b[0], t), y = mix(L.cy, b[1], t);
-              ctx.fillStyle = rgba(i % 3 ? C.spark : C.sparkHot, 0.9 * (1 - prog(f, Q.vollbracht + 14, Q.kann + 6)));
-              ctx.beginPath();
-              ctx.arc(x, y, 2.2, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          }
         }}
       />
-      <EndBlade />
     </AbsoluteFill>
   );
 };
 
-/** Final image: the first tool, glowing, lying on its stone — matches the composition of clip-1 frame 0 (loop). */
-const EndBlade: React.FC = () => {
-  const f = useCurrentFrame();
-  const a = prog(f, Q.vollbracht + 4, Q.vollbracht + 20, easeOut);
-  if (a <= 0) return null;
-  const glim = 0.75 + 0.25 * noise2D('glim', f * 0.12, 0) + 0.35 * prog(f, Q.kann, Q.sagen) + 0.25 * voiceLevel(f);
-  const stoneA = prog(f, Q.vollbracht + 6, Q.kann, easeInOut);
-  return (
-    <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
-      <defs>
-        <filter id="eglow" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation={12 * glim} result="b" />
-          <feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-        </filter>
-        <linearGradient id="stoneG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#2a2018" />
-          <stop offset="0.25" stopColor="#120e0b" />
-          <stop offset="1" stopColor="#07080A" />
-        </linearGradient>
-        <radialGradient id="emb" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor={C.spark} stopOpacity={0.35 * glim} />
-          <stop offset="1" stopColor={C.spark} stopOpacity={0} />
-        </radialGradient>
-      </defs>
-      <ellipse cx={560} cy={1060} rx={560} ry={260} fill="url(#emb)" opacity={a} />
-      <path d={smoothPath(STONE)} fill="url(#stoneG)" opacity={stoneA} stroke={rgba(C.spark, 0.35 * glim)} strokeWidth={2} />
-      <path d={polyPath(BLADE_END)} fill="#15100c" fillOpacity={a} stroke={C.spark} strokeWidth={3 + 2 * glim} strokeLinejoin="round" filter="url(#eglow)" opacity={a} />
-    </svg>
-  );
-};

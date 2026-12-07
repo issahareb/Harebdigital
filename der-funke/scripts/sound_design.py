@@ -452,7 +452,7 @@ def stone_strike(at, amp):
 
 
 strike = stone_strike(0, 0.45)
-t_strike = q('vollbracht', 6)
+t_strike = q('vollbracht', 8)
 for k, (dt, a, p) in enumerate([(0, 1, 0), (0.38, 0.42, -0.6), (0.76, 0.24, 0.6), (1.14, 0.13, -0.4), (1.52, 0.07, 0.3)]):
     add(sfx, t_strike + dt, pan(lp(strike, 6000 - 1100 * k) * a, p))
 r = np.random.default_rng(13)

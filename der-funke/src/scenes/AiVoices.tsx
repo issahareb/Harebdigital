@@ -95,7 +95,7 @@ export const OrbLayer: React.FC = () => {
   if (f < AI_FROM || f > AI_TO) return null;
   return (
     <CanvasLayer
-      bloom={0.6}
+      bloom={0.6 * (1 - geminiInside(f))}
       draw={(ctx) => {
         const s = orbState(f);
         const appear = sp(f, Q.gemStart - 2, {damping: 16, stiffness: 110});
@@ -104,7 +104,7 @@ export const OrbLayer: React.FC = () => {
           ThreeOrbs(ctx, f);
           return;
         }
-        const orbAlpha = (1 - prog(f, Q.interne - 14, Q.interne - 2)) + prog(f, Q.kann1 - 2, Q.kann1 + 14);
+        const orbAlpha = (1 - prog(f, Q.interne - 26, Q.interne - 8)) + prog(f, Q.kann1 - 2, Q.kann1 + 14);
         // orbit shell: a tilted ring of motes circling the voice (hidden while we are inside an orb)
         const shellA = clamp(orbAlpha) * (1 - end) * (1 - s.ins) * (1 - s.dive) * appear;
         if (shellA > 0.01) {
@@ -126,7 +126,7 @@ export const OrbLayer: React.FC = () => {
             ctx.fill();
           }
         }
-        drawOrb(ctx, {x: s.x, y: s.y, r: s.r * mix(0.98, 1, appear), f, level: s.lvl, bands: voiceBands(f), w: s.w, dim: Math.max(s.dim, 0.55 * s.dive), distort: s.distort,
+        drawOrb(ctx, {x: s.x, y: s.y, r: s.r * mix(0.98, 1, appear), f, level: s.lvl, bands: voiceBands(f), w: s.w, dim: Math.max(s.dim, 0.55 * s.dive, 0.35 * s.ins), distort: s.distort,
           alpha: clamp(orbAlpha) * (1 - end) * (1 - 0.35 * s.dive)});
         drawRipple(ctx, s.x, s.y, s.r, prog(f, Q.gptStart - 10, Q.gptStart + 12), C.chatgpt);
         drawRipple(ctx, s.x, s.y, s.r, prog(f, Q.claStart - 10, Q.claStart + 12), C.claude);
@@ -152,51 +152,101 @@ export const OrbLayer: React.FC = () => {
   );
 };
 
-/** Gemini: inside the orb — flickering activation grid. */
+/** Gemini: inside the orb — a calm 3D constellation of nodes ("internal states") the camera glides through.
+ *  Signals travel along connections; on "Bewusstsein" a wave of activation spreads from the centre;
+ *  on "Erleben" everything drifts out of focus. */
+const NET = (() => {
+  const r = rng(808);
+  const n = 230;
+  const nodes = Array.from({length: n}, (_, i) => {
+    // fibonacci shells with jitter → even but organic volume
+    const shell = 0.35 + 0.65 * Math.cbrt(r());
+    const y = 1 - (i / (n - 1)) * 2, rad = Math.sqrt(1 - y * y), th = i * 2.399963;
+    const j = () => (r() - 0.5) * 0.18;
+    return [Math.cos(th) * rad * shell + j(), y * shell * 1.25 + j(), Math.sin(th) * rad * shell + j()] as [number, number, number];
+  });
+  const edges: [number, number, number][] = [];
+  nodes.forEach((p, i) => {
+    const d = nodes.map((q, k) => [k, (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2] as [number, number]).sort((a, b) => a[1] - b[1]);
+    for (let m = 1; m <= 3; m++) if (d[m][0] > i) edges.push([i, d[m][0], r()]);
+  });
+  return {nodes, edges};
+})();
+
 export const GeminiInside: React.FC = () => {
   const f = useCurrentFrame();
   const ins = geminiInside(f);
   if (ins <= 0.02) return null;
-  const tilt = mix(52, 30, prog(f, Q.philosophisch - 10, Q.philosophisch + 30, easeInOut));
-  const blur = 14 * prog(f, Q.erleben1, Q.erleben1 + 24, easeInOut);
-  const spin = mix(-6, 6, prog(f, Q.esGibt, Q.kann1));
-  const fade = prog(f, Q.interne - 16, Q.interne - 2);
+  const blur = 12 * prog(f, Q.erleben1, Q.erleben1 + 30, easeInOut);
+  const fade = prog(f, Q.interne - 30, Q.interne - 8);
   return (
-    <AbsoluteFill style={{opacity: fade * (1 - prog(f, Q.kann1 + 2, Q.kann1 + 16)), perspective: 1100}}>
-      <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 42%, ${rgba('#2A2F7A', 0.9)} 0%, ${rgba('#0B0C2A', 0.95)} 60%, #050612 100%)`}} />
-      <div style={{position: 'absolute', left: -300, top: 120, width: 1680, height: 1500, transform: `rotateX(${tilt}deg) rotateZ(${spin}deg) scale(${mix(1.6, 1, ins)})`,
-        transformOrigin: '50% 55%', filter: blur > 0.2 ? `blur(${blur}px)` : undefined}}>
+    <AbsoluteFill style={{opacity: fade * (1 - prog(f, Q.kann1 + 2, Q.kann1 + 16))}}>
+      <AbsoluteFill style={{background: `radial-gradient(ellipse 80% 60% at 50% 44%, ${rgba('#25296E', 0.95)} 0%, ${rgba('#0B0C2A', 0.97)} 55%, #04050F 100%)`}} />
+      <div style={{position: 'absolute', inset: 0, filter: blur > 0.2 ? `blur(${blur}px)` : undefined}}>
         <CanvasLayer
-          width={1680}
-          height={1500}
-          style={{width: 1680, height: 1500}}
           draw={(ctx) => {
-            ctx.setTransform(1, 0, 0, 1, 0, 0);
-            const cols = 22, rows = 20, cw = 1680 / cols, rh = 1500 / rows;
             const lvl = voiceLevel(f);
-            const seed = f < Q.system ? 'a' : f < Q.bewusstsein1 ? 'b' : 'c';
-            const wave = prog(f, Q.bewusstsein1, Q.bewusstsein1 + 30);
-            for (let i = 0; i < cols; i++)
-              for (let j = 0; j < rows; j++) {
-                const n = noise3D(seed, i * 0.22, j * 0.22, f * 0.06);
-                const flick = noise3D(`fl${seed}`, i * 1.7, j * 1.3, f * 0.5);
-                const dc = Math.hypot(i - cols / 2, j - rows / 2);
-                const ring = wave > 0 && wave < 1 ? Math.max(0, 1 - Math.abs(dc - wave * 16) / 1.6) : 0;
-                let a = clamp((n + 0.15) * 1.6) * (0.35 + 0.65 * lvl) + (flick > 0.55 ? 0.5 : 0) + ring;
-                a = clamp(a);
-                if (a < 0.06) continue;
-                const hue = n > 0.25 ? '#9FB0FF' : n > 0 ? C.gemini : C.geminiB;
-                ctx.fillStyle = rgba(hue, a * 0.85);
-                ctx.fillRect(i * cw + 4, j * rh + 4, cw - 8, rh - 8);
-                if (a > 0.8) {
-                  ctx.fillStyle = `rgba(255,255,255,${(a - 0.8) * 3})`;
-                  ctx.fillRect(i * cw + 10, j * rh + 10, cw - 20, rh - 20);
-                }
+            const yaw = (f - Q.esGibt) * 0.0042, pitch = 0.18 + 0.08 * Math.sin(f * 0.006);
+            // the camera glides inwards while we are inside, then pulls back
+            const dist = mix(4.2, 1.9, Math.pow(ins, 0.8)) - 0.35 * prog(f, Q.philosophisch, Q.erleben1 + 20, easeInOut);
+            const cy = 820, foc = 760;
+            const wave = prog(f, Q.bewusstsein1 - 2, Q.bewusstsein1 + 40, easeOut);
+            const proj = Array.from({length: NET.nodes.length}, (_, i) => {
+              const [x0, y0, z0] = NET.nodes[i];
+              const x1 = x0 * Math.cos(yaw) - z0 * Math.sin(yaw), z1 = x0 * Math.sin(yaw) + z0 * Math.cos(yaw);
+              const y2 = y0 * Math.cos(pitch) - z1 * Math.sin(pitch), z2 = y0 * Math.sin(pitch) + z1 * Math.cos(pitch);
+              const z = z2 + dist;
+              const s = foc / Math.max(0.2, z);
+              const rr = Math.hypot(x0, y0, z0);
+              const ring = wave > 0 && wave < 1 ? Math.exp(-(((rr - wave * 1.5) / 0.14) ** 2)) : 0;
+              const act = clamp(0.25 + 0.55 * (noise3D('gn', x0 * 1.4, y0 * 1.4, z0 * 1.4 + f * 0.012) * 0.5 + 0.5) * (0.5 + 0.8 * lvl) + ring * 1.2);
+              return {x: L.cx + x1 * s, y: cy + y2 * s, z, s, act, ring};
+            });
+            ctx.globalCompositeOperation = 'lighter';
+            // connections + travelling signals
+            for (const [a, b, ph] of NET.edges) {
+              const A = proj[a], B = proj[b];
+              if (A.z < 0.25 || B.z < 0.25) continue;
+              const depth = clamp(1.6 / ((A.z + B.z) / 2));
+              const al = 0.05 + 0.14 * depth * (A.act + B.act) * 0.5 + 0.3 * Math.max(A.ring, B.ring);
+              ctx.strokeStyle = rgba('#8E9BFF', al);
+              ctx.lineWidth = 0.6 + 1.4 * depth;
+              ctx.beginPath();
+              ctx.moveTo(A.x, A.y);
+              ctx.lineTo(B.x, B.y);
+              ctx.stroke();
+              const t = (f * 0.012 + ph * 7) % 1;
+              if (ph < 0.35) {
+                const px = mix(A.x, B.x, t), py = mix(A.y, B.y, t);
+                const g = ctx.createRadialGradient(px, py, 0, px, py, 7 + 10 * depth);
+                g.addColorStop(0, `rgba(235,238,255,${0.7 * depth * Math.sin(Math.PI * t)})`);
+                g.addColorStop(1, rgba(C.gemini, 0));
+                ctx.fillStyle = g;
+                ctx.fillRect(px - 20, py - 20, 40, 40);
               }
+            }
+            // nodes: near ones become soft bokeh discs
+            const order = proj.map((p, i) => i).sort((i, k) => proj[k].z - proj[i].z);
+            for (const i of order) {
+              const p = proj[i];
+              if (p.z < 0.25) continue;
+              const near = clamp(1.4 / p.z);
+              const rad = (2 + 9 * near * near) * (1 + 0.5 * p.act);
+              const defocus = clamp((near - 0.75) * 2.5);
+              const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad * (1 + defocus * 2.2));
+              const core = p.act > 0.75 ? '#F0F2FF' : p.act > 0.5 ? '#AFB8FF' : C.gemini;
+              g.addColorStop(0, rgba(core, (0.35 + 0.65 * p.act) * (1 - defocus * 0.55)));
+              g.addColorStop(defocus > 0 ? 0.7 : 0.35, rgba(core, (0.15 + 0.3 * p.act) * (defocus > 0 ? 0.6 : 1)));
+              g.addColorStop(1, rgba(C.geminiB, 0));
+              ctx.fillStyle = g;
+              const R = rad * (1 + defocus * 2.2);
+              ctx.fillRect(p.x - R, p.y - R, R * 2, R * 2);
+            }
+            ctx.globalCompositeOperation = 'source-over';
           }}
         />
       </div>
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse 70% 60% at 50% 45%, rgba(0,0,0,0) 40%, rgba(5,6,18,.85) 100%)'}} />
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse 75% 62% at 50% 44%, rgba(0,0,0,0) 45%, rgba(4,5,15,.85) 100%)'}} />
     </AbsoluteFill>
   );
 };

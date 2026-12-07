@@ -1,4 +1,3 @@
-import {interpolate as flubber} from 'flubber';
 import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {noise2D} from '@remotion/noise';
@@ -16,8 +15,8 @@ const PIV: Pt = [540, (WIN_TOP * S_FULL) / (S_FULL - 1)]; // scale origin that m
 const T = {
   grow0: Q.clipEnd, grow1: Q.clipEnd + 20,
   dark0: Q.clipEnd + 10, dark1: Q.clipEnd + 40,
-  rot0: Q.clipEnd + 30, rot1: Q.clipEnd + 54,
-  line0: Q.clipEnd + 52, line1: Q.clipEnd + 70,
+  rot0: Q.clipEnd + 26, rot1: Q.heute - 10,
+  line0: Q.heute - 16, line1: Q.heute + 10,
   dome0: Q.heute + 10, dome1: Q.neues - 4,
   rise1: Q.zeitalter,
   end: Q.wir + 16,
@@ -47,8 +46,19 @@ const DOME = polyPath(
     return [L.cx + Math.cos(th) * DOME_R, L.horizonY + Math.sin(th) * DOME_R] as Pt;
   }).concat([[L.cx + DOME_R, L.horizonY + 1], [L.cx - DOME_R, L.horizonY + 1]]),
 );
-let bladeToLine: ((t: number) => string) | null = null;
-let lineToDome: ((t: number) => string) | null = null;
+// blade (lying on the horizon) flattens smoothly into a glowing line, the line then bulges into a dome — affine, no wobble
+const BLADE_FLAT = bladeAt(1);
+const BLADE_W = Math.max(...BLADE_FLAT.map((p) => p[0])) - Math.min(...BLADE_FLAT.map((p) => p[0]));
+const LINE_KX = 960 / BLADE_W;
+const flatten = (pts: Pt[], e: number): Pt[] =>
+  pts.map(([x, y]) => [L.cx + (x - L.cx) * mix(1, LINE_KX, e), L.horizonY + (y - L.horizonY) * mix(1, 0.025, e)] as Pt);
+const domePath = (e: number) =>
+  polyPath(
+    Array.from({length: 61}, (_, i) => {
+      const th = Math.PI + (i / 60) * Math.PI;
+      return [L.cx + Math.cos(th) * mix(480, DOME_R, e), L.horizonY + Math.sin(th) * Math.max(2, DOME_R * e)] as Pt;
+    }).concat([[L.cx + mix(480, DOME_R, e), L.horizonY + 2], [L.cx - mix(480, DOME_R, e), L.horizonY + 2]]),
+  );
 
 const YEAR_NOW = 2026;
 const fmt = (n: number) => (n < 0 ? '−' : '') + Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -56,14 +66,12 @@ const fmt = (n: number) => (n < 0 ? '−' : '') + Math.abs(Math.round(n)).toStri
 export const Opening: React.FC = () => {
   const f = useCurrentFrame();
   if (f < Q.clipEnd || f > T.end) return null;
-  bladeToLine ??= flubber(polyPath(bladeAt(1)), LINE_RECT, {maxSegmentLength: 6});
-  lineToDome ??= flubber(LINE_RECT, DOME, {maxSegmentLength: 6});
 
   const g = prog(f, T.grow0, T.grow1, expoInOut);
   const s = mix(1, S_FULL, g);
   const radius = 46 * Math.sin(Math.PI * g);
   const dark = prog(f, T.dark0, T.dark1, easeInOut);
-  const rot = prog(f, T.rot0, T.rot1, Easing2);
+  const rot = prog(f, T.rot0, T.rot1, (t) => 0.5 - 0.5 * Math.cos(Math.PI * t));
   const lineP = prog(f, T.line0, T.line1, easeInOut);
   const domeP = prog(f, T.dome0, T.dome1, easeInOut);
   const riseP = prog(f, T.dome1, T.rise1, Easing2);
@@ -74,9 +82,8 @@ export const Opening: React.FC = () => {
   // photo layers only while visible
   const photo = dark < 1;
   const bladePts = rot > 0 ? bladeAt(rot) : phase1(s);
-  let shapeD = polyPath(bladePts);
-  if (lineP > 0 && domeP <= 0) shapeD = bladeToLine(lineP);
-  if (domeP > 0) shapeD = lineToDome(domeP);
+  let shapeD = polyPath(lineP > 0 ? flatten(bladePts, lineP) : bladePts);
+  if (domeP > 0) shapeD = domePath(domeP);
   const showShape = riseP < 1;
   const glowW = mix(3, 5, lineP) + 4 * heute;
   const lineOpacity = 1 - prog(f, T.dome1 + 4, T.rise1 + 10);
@@ -130,16 +137,18 @@ export const Opening: React.FC = () => {
             ctx.fill();
           }
           if (!discOn) return;
+          // soft bloom — never clipped (a clipped glow leaves a visible edge)
+          const bloomK = (0.55 + 0.45 * riseP) * (1 - fadeOutAll);
+          const bloom = ctx.createRadialGradient(L.cx, discY, discR * 0.2, L.cx, discY, discR * (2.6 + 1.2 * zeit));
+          bloom.addColorStop(0, rgba(C.sparkHot, 0.55 * bloomK));
+          bloom.addColorStop(0.35, rgba(C.spark, 0.3 * bloomK));
+          bloom.addColorStop(1, rgba(C.spark, 0));
+          ctx.fillStyle = bloom;
+          ctx.fillRect(0, 0, 1080, 1920);
           ctx.save();
           ctx.beginPath();
           ctx.rect(0, 0, 1080, L.horizonY + mix(0, 400, prog(f, Q.zeitalter, Q.zeitalter + 20)));
           ctx.clip();
-          const bloom = ctx.createRadialGradient(L.cx, discY, discR * 0.2, L.cx, discY, discR * (2.6 + 1.2 * zeit));
-          bloom.addColorStop(0, rgba(C.sparkHot, 0.55 * (1 - fadeOutAll)));
-          bloom.addColorStop(0.35, rgba(C.spark, 0.3 * (1 - fadeOutAll)));
-          bloom.addColorStop(1, rgba(C.spark, 0));
-          ctx.fillStyle = bloom;
-          ctx.fillRect(0, 0, 1080, 1920);
           const core = ctx.createRadialGradient(L.cx, discY - discR * 0.2, 0, L.cx, discY, discR);
           core.addColorStop(0, `rgba(255,248,235,${1 - fadeOutAll * 0.6})`);
           core.addColorStop(0.55, rgba('#FFB061', 1 - fadeOutAll * 0.6));
