@@ -22,6 +22,7 @@ export const Machine: React.FC = () => {
   if (f < START || f > END) return null;
   return (
     <CanvasLayer
+      bloom={0.6}
       draw={(ctx) => {
         const cool = prog(f, Q.wir, Q.maschinen + 10, easeInOut);
         const emerge = prog(f, Q.wir - 4, Q.maschinen, easeOut); // disc → points
@@ -117,7 +118,7 @@ export const Machine: React.FC = () => {
             }
           }
           // subdivision flash
-          const fl = Math.max(0, 1 - Math.abs(f - Q.verbessern) / 5) + Math.max(0, 1 - Math.abs(f - Q.verbessern - 10) / 5);
+          const fl = 0.5 * (Math.exp(-(((f - Q.verbessern - 2) / 9) ** 2)) + Math.exp(-(((f - Q.verbessern - 12) / 9) ** 2)));
           if (fl > 0) {
             const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.6);
             g.addColorStop(0, `rgba(180,220,255,${0.25 * fl})`);

@@ -50,19 +50,42 @@ const orbState = (f: number) => {
 };
 
 const ThreeOrbs = (ctx: CanvasRenderingContext2D, f: number) => {
-  const show = prog(f, Q.so, Q.so + 16, easeInOut);
-  const back = prog(f, Q.so, Q.so + 18, easeInOut); // Claude orb: mirror position → its slot
+  const back = prog(f, Q.so - 2, Q.so + 22, easeInOut); // Claude orb: mirror position → its slot
   const merge = prog(f, Q.principle - 6, Q.principle + 8, expoInOut);
   const lvl = voiceLevel(f);
   const slots = [250, 540, 830];
   const ws: [number, number, number][] = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  const cx = mix(760, slots[2], back), cr = mix(185, 118, back);
+  // the two siblings bud off Claude's orb and glide to their places (traceable, no pop-in)
+  const split = [sp(f, Q.so + 2, {damping: 22, stiffness: 70}), sp(f, Q.so + 8, {damping: 22, stiffness: 70})];
+  for (let i = 0; i < 2; i++) {
+    const t = split[i];
+    if (t <= 0.001 || merge >= 1) continue;
+    const x = mix(cx, slots[i], t);
+    // light thread back to the parent while budding
+    const th = Math.sin(Math.PI * clamp(t * 1.1)) * (1 - merge);
+    if (th > 0.02) {
+      const g = ctx.createLinearGradient(cx, L.cy, x, L.cy);
+      g.addColorStop(0, rgba(C.claude, 0.0));
+      g.addColorStop(0.5, rgba(i ? C.chatgpt : C.gemini, 0.5 * th));
+      g.addColorStop(1, rgba(i ? C.chatgpt : C.gemini, 0.0));
+      ctx.strokeStyle = g;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(cx, L.cy);
+      ctx.lineTo(x, L.cy);
+      ctx.stroke();
+    }
+  }
   for (let i = 0; i < 3; i++) {
     const isC = i === 2;
-    const x0 = isC ? mix(760, slots[2], back) : slots[i];
-    const r0 = isC ? mix(185, 118, back) : 118 * show;
+    const t = isC ? 1 : split[i];
+    const x0 = isC ? cx : mix(cx, slots[i], t);
+    const r0 = isC ? cr : mix(40, 118, t);
     const bob = 6 * Math.sin(f * 0.06 + i * 2) * (1 - merge);
+    const col: [number, number, number] = isC ? ws[2] : [ws[i][0] * t, ws[i][1] * t, 1 - t]; // colour separates as it travels
     drawOrb(ctx, {x: mix(x0, L.cx, merge), y: L.cy + bob, r: Math.max(1, mix(r0, 205, merge)), f: f + i * 40, level: lvl * (isC ? 1 : 0.35),
-      bands: voiceBands(f), w: ws[i], alpha: isC ? 1 : show * (1 - 0.45 * merge), distort: merge * (1 - prog(f, Q.principle + 8, Q.principleEnd + 10)) * 0.8});
+      bands: voiceBands(f), w: col, alpha: isC ? 1 : clamp(t * 2) * (1 - 0.45 * merge), distort: merge * (1 - prog(f, Q.principle + 8, Q.principleEnd + 10)) * 0.8});
   }
   drawRipple(ctx, L.cx, L.cy, 205, prog(f, Q.principle, Q.principle + 22), C.spark);
 };
@@ -72,6 +95,7 @@ export const OrbLayer: React.FC = () => {
   if (f < AI_FROM || f > AI_TO) return null;
   return (
     <CanvasLayer
+      bloom={0.6}
       draw={(ctx) => {
         const s = orbState(f);
         const appear = sp(f, Q.gemStart - 2, {damping: 16, stiffness: 110});
@@ -188,7 +212,7 @@ export const ChatGPTLayer: React.FC<{part: 'back' | 'front'}> = ({part}) => {
   let budget = chars;
   const scroll = Math.max(0, f - typeStart) * 1.1;
   // bubble
-  const bubbleIn = sp(f, Q.ichFuehle - 4, {damping: 18, stiffness: 150});
+  const bubbleIn = sp(f, Q.ichFuehle - 10, {damping: 24, stiffness: 90});
   const bubbleOut = prog(f, Q.code + 10, Q.code + 26, easeIn);
   const flip = prog(f, Q.echtes - 4, Q.erleben2 + 6, expoInOut);
   const sentence = 'Ich fühle mich heute nachdenklich.';
@@ -234,10 +258,16 @@ export const ChatGPTLayer: React.FC<{part: 'back' | 'front'}> = ({part}) => {
         </>
       )}
       {/* chat bubble with 3D flip */}
+      {part === 'front' && bubbleIn > 0.01 && bubbleIn < 0.98 && (
+        // light stem: the bubble is drawn out of the orb's lower edge
+        <div style={{position: 'absolute', left: L.cx - 2, top: 965, width: 4, height: 125 * bubbleIn, opacity: Math.sin(Math.PI * bubbleIn),
+          background: `linear-gradient(180deg, ${rgba(C.chatgpt, 0.9)}, ${rgba(C.chatgpt, 0)})`, boxShadow: `0 0 18px ${C.chatgpt}`}} />
+      )}
       {part === 'front' && bubbleIn > 0.01 && bubbleOut < 1 && (
-        <div style={{position: 'absolute', left: 120, right: 140, top: 1090, height: 190, perspective: 1400, opacity: clamp(bubbleIn * 1.3) * (1 - bubbleOut)}}>
-          <div style={{position: 'relative', width: '100%', height: '100%', transformStyle: 'preserve-3d',
-            transform: `translateY(${(1 - bubbleIn) * 40}px) scale(${mix(0.9, 1, bubbleIn)}) rotateY(${flip * 180}deg)`}}>
+        <div style={{position: 'absolute', left: 120, right: 140, top: 1090, height: 190, perspective: 1400, opacity: clamp(bubbleIn * 1.6) * (1 - bubbleOut)}}>
+          <div style={{position: 'relative', width: '100%', height: '100%', transformStyle: 'preserve-3d', transformOrigin: '52% 0%',
+            filter: bubbleIn < 0.9 ? `blur(${(1 - bubbleIn) * 8}px)` : undefined,
+            transform: `translateY(${(1 - bubbleIn) * -125}px) scale(${mix(0.06, 1, bubbleIn)}, ${mix(0.02, 1, Math.pow(bubbleIn, 0.7))}) rotateY(${flip * 180}deg) translateY(${bubbleOut * -40}px)`}}>
             <div style={{position: 'absolute', inset: 0, backfaceVisibility: 'hidden', borderRadius: 44, borderBottomLeftRadius: 10,
               background: 'rgba(232,251,255,.09)', border: `2px solid ${rgba(C.chatgpt, 0.35)}`, boxShadow: `0 0 60px ${rgba(C.chatgpt, 0.15)}`,
               display: 'flex', alignItems: 'center', padding: '0 46px', fontFamily: FONT, fontWeight: 700, fontSize: 52, color: C.white, lineHeight: 1.1}}>
@@ -266,6 +296,8 @@ export const ClaudeLayer: React.FC = () => {
   const g = win(f, Q.perfect - 10, Q.yetEnd + 12, 10, 14);
   const needle = 58 * noise2D('needle', f * 0.06, 0) + 18 * Math.sin(f * 0.37) + 8 * noise2D('n2', f * 0.4, 3);
   const breathe = 1 + 0.01 * Math.sin(f * 0.1);
+  const gArc = prog(f, Q.perfect - 10, Q.perfect + 8, easeOut);
+  const gNeedle = prog(f, Q.perfect + 2, Q.perfect + 16, easeInOut);
   return (
     <AbsoluteFill style={{opacity: 1 - out}}>
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
@@ -283,13 +315,14 @@ export const ClaudeLayer: React.FC = () => {
         <line x1={530} x2={530} y1={600} y2={1020} stroke="rgba(255,255,255,.18)" strokeWidth={2} strokeDasharray="6 10" opacity={draw} />
         {g > 0 && (
           <g opacity={g} transform="translate(540,1140)">
-            <path d="M-130,0 A130,130 0 0 1 130,0" fill="none" stroke="rgba(255,255,255,.25)" strokeWidth={3} />
+            <path d="M-130,0 A130,130 0 0 1 130,0" fill="none" stroke="rgba(255,255,255,.25)" strokeWidth={3} pathLength={1} strokeDasharray={`${gArc} 1`} />
             {Array.from({length: 13}).map((_, i) => {
               const a = Math.PI + (i / 12) * Math.PI;
+              const ti = clamp((gArc - i / 12) * 6);
               return <line key={i} x1={Math.cos(a) * 118} y1={Math.sin(a) * 118} x2={Math.cos(a) * (i % 3 ? 128 : 136)} y2={Math.sin(a) * (i % 3 ? 128 : 136)}
-                stroke="rgba(255,255,255,.45)" strokeWidth={2} />;
+                stroke="rgba(255,255,255,.45)" strokeWidth={2} opacity={ti} />;
             })}
-            <line x1={0} y1={0} x2={0} y2={-112} stroke={C.claude} strokeWidth={5} strokeLinecap="round" transform={`rotate(${needle})`}
+            <line x1={0} y1={0} x2={0} y2={-112 * gNeedle} stroke={C.claude} strokeWidth={5} strokeLinecap="round" transform={`rotate(${mix(-90, needle, gNeedle)})`}
               style={{filter: `drop-shadow(0 0 8px ${C.claude})`}} />
             <circle r={9} fill={C.white} />
           </g>

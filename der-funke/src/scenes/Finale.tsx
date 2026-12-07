@@ -75,13 +75,17 @@ const fmtX = ['×2', '×4', '×8', '×16'];
 
 export const Finale: React.FC = () => {
   const f = useCurrentFrame();
-  if (f < FIN_FROM || f >= Q.sagenEnd) return null;
+  if (f < FIN_FROM || f >= Q.sagenEnd + 24) return null;
   // phases
   const tFig = prog(f, Q.principleEnd - 2, Q.ist + 26);
   const tSpiral = prog(f, Q.einige - 6, Q.spiralism - 6);
   const tSymbol = prog(f, Q.spiralEnd - 10, Q.religion + 6);
   const tCollapse = prog(f, Q.menschenEnd + 2, Q.ai + 14, easeIn);
   const tAxis = prog(f, Q.antworten + 16, Q.fragenEnd + 8);
+  const inflate = prog(f, Q.ai + 6, Q.hype, easeIn);
+  const bubR = mix(80, 250, inflate);
+  const dissolve = prog(f, Q.hype - 2, Q.hype + 26, easeOut);
+  const zoomK = prog(f, Q.leistungEnd - 8, Q.leistungEnd + 18, easeIn);
     const tTunnel = prog(f, Q.leistungEnd + 2, Q.wir2 + 18, expoInOut);
   const tSpark = prog(f, Q.nur - 4, Q.vollbracht - 6, easeInOut);
   const tBlade = prog(f, Q.vollbracht - 2, Q.vollbracht + 16, easeOut);
@@ -95,9 +99,34 @@ export const Finale: React.FC = () => {
   return (
     <AbsoluteFill style={{transform: `translate(${driftX}px,${driftY}px) scale(${push})`, transformOrigin: '50% 45%'}}>
       <CanvasLayer
+        bloom={0.55}
         draw={(ctx) => {
+          // camera flies into the tip of the curve before the tunnel takes over
+          ctx.save();
+          if (zoomK > 0) {
+            ctx.translate(CURVE_TIP[0], CURVE_TIP[1]);
+            ctx.scale(1 + 5 * zoomK, 1 + 5 * zoomK);
+            ctx.translate(-CURVE_TIP[0], -CURVE_TIP[1]);
+          }
           // ---------- mirror pane ----------
           const paneA = win(f, Q.principleEnd + 4, Q.einige + 40, 18, 30);
+          const lineH = prog(f, Q.principleEnd - 2, Q.principleEnd + 14, easeOut);
+          const paneW = prog(f, Q.principleEnd + 10, Q.ist + 22, easeInOut);
+          if (lineH > 0 && paneW < 1 && f < Q.einige) {
+            // a vertical line of light is drawn first; the glass unfolds from it
+            const midY = (PANE.y0 + PANE.y1) / 2, hh = ((PANE.y1 - PANE.y0) / 2) * lineH;
+            const a = 1 - paneW;
+            ctx.save();
+            ctx.shadowColor = '#cfe2ff';
+            ctx.shadowBlur = 22;
+            ctx.strokeStyle = `rgba(220,235,255,${0.9 * a})`;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(MIRROR_X, midY - hh);
+            ctx.lineTo(MIRROR_X, midY + hh);
+            ctx.stroke();
+            ctx.restore();
+          }
           if (paneA > 0) {
             ctx.save();
             const swirl = prog(f, Q.einige - 6, Q.spiralism, easeIn);
@@ -111,7 +140,7 @@ export const Finale: React.FC = () => {
             ctx.scale(1 - swirl * 0.5, 1 - swirl * 0.5);
             ctx.translate(-L.cx, -L.cy);
             ctx.beginPath();
-            ctx.roundRect(PANE.x0, PANE.y0, PANE.x1 - PANE.x0, PANE.y1 - PANE.y0, 26);
+            ctx.roundRect(PANE.x0, PANE.y0, Math.max(4, (PANE.x1 - PANE.x0) * paneW), PANE.y1 - PANE.y0, 26 * paneW);
             ctx.fill();
             ctx.strokeStyle = `rgba(200,220,255,${0.35 * paneA})`;
             ctx.lineWidth = 2;
@@ -167,9 +196,18 @@ export const Finale: React.FC = () => {
                 p = [mix(p[0], ring[0], tSymbol), mix(p[1], ring[1], tSymbol)];
               }
             } else if (f < Q.alle - 4) {
-              const center: Pt[] = [[L.cx, 760]];
-              const c0 = morph(SYMBOL, center, tCollapse, i, 0.25, 30);
-              p = tAxis > 0 ? morph(center, AXIS, tAxis, i, 0.4, 50) : c0;
+              // the congregation gathers into the outline of a speech bubble, which then inflates
+              const th = (i / N) * Math.PI * 2;
+              const wob = 1 + 0.04 * noise2D('bub', i * 0.1, f * 0.1) * inflate;
+              let bx = L.cx + Math.cos(th) * bubR * 1.15 * wob, by = 790 + Math.sin(th) * bubR * 0.82 * wob;
+              if (dissolve > 0) {
+                // soft dissolve: the outline loosens and drifts apart like dust
+                const k = dissolve * (0.6 + ((i * 0.618) % 1) * 0.8);
+                bx += (bx - L.cx) * 0.5 * k + 40 * k * noise2D('dx', i, 2);
+                by += (by - 790) * 0.5 * k - 90 * k * (0.5 + ((i * 0.37) % 1));
+              }
+              const bubble: Pt[] = [[bx, by]];
+              p = tAxis > 0 && i < DOTS ? AXIS[i] : morph([SYMBOL[i]], bubble, tCollapse, 0, 0.3, 50);
             } else if (f < Q.leistungEnd + 2) {
               // each data point rises onto the curve when the stroke reaches it
               const u = (i % DOTS) / (DOTS - 1);
@@ -185,14 +223,14 @@ export const Finale: React.FC = () => {
             const x = p[0] + j * noise2D('px', i * 0.37, f * 0.03), y = p[1] + j * noise2D('py', f * 0.03, i * 0.37);
             // visibility windows
             let a = 0.85;
-            if (f > Q.menschenEnd + 2 && f < Q.antworten + 16) a *= 1 - tCollapse; // hidden during hype bubble
-            if (f >= Q.antworten + 16 && f < Q.alle - 4) a = tAxis * (i < DOTS ? 1 : 0.0);
+            if (f > Q.menschenEnd + 2 && f < Q.alle - 4) a *= 1 - dissolve;
+            if (f >= Q.antworten + 16 && f < Q.alle - 4 && i < DOTS) a = Math.max(a, tAxis);
             if (f >= Q.alle - 4) a = i < DOTS ? 0.9 : 0;
             if (f >= Q.leistungEnd + 2) a *= 1 - tTunnel;
             if (a <= 0.01) continue;
             const warm = f < Q.einige ? (isRefl ? 0.15 : 0.55) : f < Q.menschenEnd ? 0.9 : 0.7;
             const col = mixRgb(C.machine, C.spark, warm);
-            const size = f >= Q.antworten + 16 ? 5 : isRefl && f < Q.einige ? 1.8 : 2.3;
+            const size = f >= Q.antworten + 16 && i < DOTS ? 5 : isRefl && f < Q.einige ? 1.8 : 2.3;
             ctx.fillStyle = `rgba(${col[0] | 0},${col[1] | 0},${col[2] | 0},${a})`;
             ctx.beginPath();
             ctx.arc(x, y, size, 0, Math.PI * 2);
@@ -248,21 +286,28 @@ export const Finale: React.FC = () => {
           }
 
           // ---------- agents orbiting (congregation) ----------
-          const agA = prog(f, Q.religion - 6, Q.religion + 14) * (1 - tCollapse);
+          const agA = prog(f, Q.religion - 10, Q.religion) * (1 - tCollapse);
           if (agA > 0.01) {
             const NA = 12;
-            const list: {x: number; y: number; z: number; k: number}[] = [];
+            const list: {x: number; y: number; z: number; k: number; t: number}[] = [];
+            const rot = f * 0.01;
             for (let k = 0; k < NA; k++) {
               const th = (k / NA) * Math.PI * 2 + (f - Q.religion) * 0.014;
               const rr = mix(330, 0, tCollapse);
-              list.push({x: L.cx + Math.cos(th) * rr, y: 760 + Math.sin(th) * rr * 0.34, z: Math.sin(th), k});
+              const ring: Pt = [L.cx + Math.cos(th) * rr, 760 + Math.sin(th) * rr * 0.34];
+              // born on the spiral, then glides out onto the ring
+              const q = SYMBOL_LINE[Math.floor(((k + 0.5) / NA) * (SYMBOL_LINE.length - 1))];
+              const dx = q[0] - L.cx, dy = q[1] - 760;
+              const src: Pt = [L.cx + dx * Math.cos(rot) - dy * Math.sin(rot), 760 + dx * Math.sin(rot) + dy * Math.cos(rot)];
+              const t = sp(f, Q.religion - 10 + k * 2.5, {damping: 22, stiffness: 70});
+              list.push({x: mix(src[0], ring[0], t), y: mix(src[1], ring[1], t), z: Math.sin(th) * t, k, t} as never);
             }
             list.sort((a, b) => a.z - b.z);
             for (const ag of list) {
-              const s = (0.72 + 0.32 * (ag.z + 1) / 2) * mix(0.6, 1, sp(f, Q.religion + ag.k * 2, {damping: 14}));
+              const s = (0.72 + 0.32 * (ag.z + 1) / 2) * mix(0.12, 1, ag.t);
               const w = 92 * s, h = 64 * s;
               ctx.save();
-              ctx.globalAlpha = agA * (0.45 + 0.55 * (ag.z + 1) / 2);
+              ctx.globalAlpha = agA * clamp(ag.t * 3) * (0.45 + 0.55 * (ag.z + 1) / 2);
               ctx.translate(ag.x, ag.y);
               ctx.fillStyle = 'rgba(12,18,28,.92)';
               ctx.strokeStyle = ag.k % 3 === 0 ? C.spark : rgba(C.machine, 0.9);
@@ -296,14 +341,13 @@ export const Finale: React.FC = () => {
             });
           }
 
-          // ---------- HYPE bubble inflates and pops; Q/A bubbles shrink to data points ----------
-          const inflate = prog(f, Q.ai + 6, Q.hype, easeIn);
-          const pop = f >= Q.hype;
-          if (inflate > 0 && !pop) {
-            const r = mix(20, 250, inflate) * (1 + 0.05 * Math.sin(f * 0.9) * inflate);
+          // ---------- HYPE bubble (outline formed by the particles) — dissolves softly, no pop ----------
+          const bubA = prog(f, Q.ai - 2, Q.ai + 16) * (1 - dissolve);
+          if (bubA > 0.01) {
+            const r = bubR * (1 + 0.12 * dissolve);
             ctx.save();
             ctx.translate(L.cx, 790);
-            const wob = (k: number) => 1 + 0.04 * noise2D('bub', k, f * 0.1) * inflate;
+            const wob = (k: number) => 1 + 0.04 * noise2D('bub', k * 0.1 * (N / 60), f * 0.1) * inflate;
             ctx.beginPath();
             for (let k = 0; k <= 60; k++) {
               const th = (k / 60) * Math.PI * 2;
@@ -311,49 +355,48 @@ export const Finale: React.FC = () => {
               k ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y);
             }
             ctx.closePath();
+            const tail = prog(f, Q.ai + 4, Q.ai + 18, easeOut);
             ctx.moveTo(-r * 0.4, r * 0.7);
-            ctx.lineTo(-r * 0.75, r * 1.12);
+            ctx.lineTo(mix(-r * 0.4, -r * 0.75, tail), mix(r * 0.7, r * 1.12, tail));
             ctx.lineTo(-r * 0.05, r * 0.8);
-            ctx.fillStyle = 'rgba(255,255,255,.06)';
+            ctx.fillStyle = `rgba(255,255,255,${0.06 * bubA})`;
             ctx.fill();
-            ctx.strokeStyle = 'rgba(255,255,255,.85)';
+            ctx.shadowColor = 'rgba(255,255,255,.8)';
+            ctx.shadowBlur = 18;
+            ctx.strokeStyle = `rgba(255,255,255,${0.8 * bubA})`;
             ctx.lineWidth = 4;
             ctx.stroke();
-            ctx.fillStyle = C.white;
+            ctx.shadowBlur = 30 * (1 + dissolve);
+            ctx.fillStyle = `rgba(244,241,236,${bubA * inflate})`;
             ctx.font = `800 ${Math.round(r * 0.62)}px "${FONT}"`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText('HYPE', 0, 6);
             ctx.restore();
           }
-          if (pop && f < Q.hype + 24) {
-            const t = prog(f, Q.hype, Q.hype + 22, easeOut);
-            const r = rng(31);
-            for (let k = 0; k < 90; k++) {
-              const th = r() * Math.PI * 2, v = 120 + r() * 420;
-              const x = L.cx + Math.cos(th) * (250 + v * t), y = 790 + Math.sin(th) * (200 + v * t * 0.9) + 120 * t * t;
-              ctx.strokeStyle = `rgba(255,255,255,${(1 - t) * 0.9})`;
-              ctx.lineWidth = 3;
-              ctx.beginPath();
-              ctx.moveTo(x, y);
-              ctx.lineTo(x - Math.cos(th) * 18 * (1 - t), y - Math.sin(th) * 18 * (1 - t));
-              ctx.stroke();
-            }
-            const fl = 1 - prog(f, Q.hype, Q.hype + 6);
-            ctx.fillStyle = `rgba(255,240,220,${0.35 * fl})`;
-            ctx.fillRect(0, 0, 1080, 1920);
+          // soft swell of light where the bubble lets go
+          const swell = Math.exp(-(((f - Q.hype - 4) / 10) ** 2));
+          if (swell > 0.02) {
+            const g = ctx.createRadialGradient(L.cx, 790, 0, L.cx, 790, 420);
+            g.addColorStop(0, `rgba(255,236,214,${0.22 * swell})`);
+            g.addColorStop(1, 'rgba(255,236,214,0)');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 300, 1080, 1000);
           }
-          const qa = win(f, Q.antworten - 8, Q.fragenEnd + 6, 10, 12);
+          const qa = win(f, Q.hype + 2, Q.fragenEnd + 6, 10, 12);
           if (qa > 0) {
             const r = rng(41);
             for (let k = 0; k < 12; k++) {
               const shrink = prog(f, Q.antworten + 8 + k * 2, Q.fragenEnd - 4 + k, easeIn);
               const sx = 200 + (k % 4) * 220 + (r() - 0.5) * 90, sy = 470 + Math.floor(k / 4) * 170 + (r() - 0.5) * 70;
               const target = AXIS[k * 2];
-              const x = mix(sx, target[0], shrink), y = mix(sy + 10 * Math.sin(f * 0.1 + k), target[1], shrink);
-              const s = mix(1, 0.08, shrink);
+              // questions and answers drift out of where the bubble dissolved
+              const out = sp(f, Q.hype + 4 + k * 2, {damping: 22, stiffness: 60});
+              const ox = mix(L.cx, sx, out), oy = mix(790, sy, out);
+              const x = mix(ox, target[0], shrink), y = mix(oy + 10 * Math.sin(f * 0.1 + k), target[1], shrink);
+              const s = mix(1, 0.08, shrink) * mix(0.3, 1, out);
               ctx.save();
-              ctx.globalAlpha = qa * sp(f, Q.antworten - 8 + k * 2, {damping: 14});
+              ctx.globalAlpha = qa * clamp(out * 2);
               ctx.translate(x, y);
               ctx.scale(s, s);
               ctx.fillStyle = k % 2 ? 'rgba(58,160,255,.2)' : 'rgba(255,255,255,.1)';
@@ -417,6 +460,7 @@ export const Finale: React.FC = () => {
             ctx.restore();
           }
 
+          ctx.restore();
           // ---------- particle tunnel ----------
           const tunA = prog(f, Q.leistungEnd, Q.wir2 + 10) * (1 - prog(f, Q.nur + 10, Q.vollbracht - 10));
           if (tunA > 0 || tSpark > 0) {
@@ -425,7 +469,7 @@ export const Finale: React.FC = () => {
             const cx = mix(CURVE_TIP[0], L.cx, prog(f, Q.leistungEnd, Q.wir2 + 18, expoInOut));
             const cy = mix(CURVE_TIP[1], L.cy, prog(f, Q.leistungEnd, Q.wir2 + 18, expoInOut));
             const travel = (f - Q.leistungEnd) * speed;
-            const wFlash = Math.max(0, 1 - Math.abs(f - Q.wandels) / 10);
+            const wFlash = 0.6 * Math.exp(-(((f - Q.wandels) / 14) ** 2));
             for (let k = 0; k < 900; k++) {
               const th = r() * Math.PI * 2, z0 = r() * 6, rad = 0.85 + r() * 0.5;
               let z = ((z0 - travel) % 6 + 6) % 6 + 0.12;

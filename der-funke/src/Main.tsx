@@ -1,6 +1,8 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {AiBar} from './components/AiBar';
+import {Atmosphere} from './components/Atmosphere';
+import {easeIn, prog} from './lib/anim';
 import {Hero, HeroProps} from './components/Hero';
 import {HideWin, Subtitles} from './components/Subtitles';
 import {Texture} from './components/Texture';
@@ -51,9 +53,10 @@ export const Main: React.FC = () => {
       <Sequence durationInFrames={Q.clipEnd}>
         <OffthreadVideo src={staticFile('media/clip1.mp4')} muted />
       </Sequence>
-      {isNew && f < Q.sagenEnd && (
-        <>
+      {isNew && f < Q.sagenEnd + 24 && (
+        <AbsoluteFill style={{opacity: 1 - prog(f, Q.sagenEnd - 6, Q.sagenEnd + 22, easeIn)}}>
           <AbsoluteFill style={{background: 'linear-gradient(180deg, #0B0D12 0%, #07080A 50%, #050607 100%)'}} />
+          <Atmosphere from={Q.clipEnd} to={Q.sagenEnd + 24} />
           <Opening />
           <Machine />
           <AiVoices />
@@ -65,8 +68,8 @@ export const Main: React.FC = () => {
             <Hero key={i} {...h} />
           ))}
           <Subtitles hide={hide} until={Q.sagenEnd} />
-          <Texture from={Q.clipEnd} to={Q.sagenEnd} />
-        </>
+          <Texture from={Q.clipEnd} to={Q.sagenEnd + 24} />
+        </AbsoluteFill>
       )}
     </AbsoluteFill>
   );

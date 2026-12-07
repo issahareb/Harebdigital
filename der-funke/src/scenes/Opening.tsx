@@ -112,6 +112,7 @@ export const Opening: React.FC = () => {
       <AbsoluteFill style={{opacity: dark * (1 - fadeOutAll),
         background: `radial-gradient(ellipse 90% ${mix(10, 32, heute)}% at 50% ${(L.horizonY / 1920) * 100}%, ${rgba(C.spark, 0.18 + 0.2 * heute + 0.25 * zeit)} 0%, rgba(0,0,0,0) 70%)`}} />
       <CanvasLayer
+        bloom={0.5}
         draw={(ctx) => {
           // embers rising
           const n = 70;
