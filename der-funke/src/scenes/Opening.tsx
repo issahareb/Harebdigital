@@ -150,6 +150,52 @@ export const Opening: React.FC = () => {
           ctx.beginPath();
           ctx.arc(L.cx, discY, discR, 0, Math.PI * 2);
           ctx.fill();
+          // corona: slow rotating rays
+          ctx.shadowBlur = 0;
+          ctx.globalCompositeOperation = 'lighter';
+          const rays = 28, rotR = f * 0.0025;
+          for (let k = 0; k < rays; k++) {
+            const th = rotR + (k / rays) * Math.PI * 2;
+            const len = discR * (1.5 + 0.9 * (0.5 + 0.5 * noise2D('ray', k, f * 0.02)));
+            const g = ctx.createLinearGradient(L.cx + Math.cos(th) * discR * 0.9, discY + Math.sin(th) * discR * 0.9, L.cx + Math.cos(th) * len, discY + Math.sin(th) * len);
+            g.addColorStop(0, rgba(C.sparkHot, 0.16 * (1 - fadeOutAll) * (0.5 + zeit * 0.5)));
+            g.addColorStop(1, rgba(C.spark, 0));
+            ctx.strokeStyle = g;
+            ctx.lineWidth = 6 + (k % 3) * 4;
+            ctx.beginPath();
+            ctx.moveTo(L.cx + Math.cos(th) * discR * 0.9, discY + Math.sin(th) * discR * 0.9);
+            ctx.lineTo(L.cx + Math.cos(th) * len, discY + Math.sin(th) * len);
+            ctx.stroke();
+          }
+          ctx.restore();
+          // anamorphic flare: a thin horizontal streak through the sun
+          const fl = (1 - fadeOutAll) * (0.35 + 0.65 * zeit) * (0.9 + 0.1 * Math.sin(f * 0.21));
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          const hf = ctx.createLinearGradient(0, 0, 1080, 0);
+          hf.addColorStop(0, 'rgba(255,140,60,0)');
+          hf.addColorStop(0.5, `rgba(255,214,170,${0.55 * fl})`);
+          hf.addColorStop(1, 'rgba(255,140,60,0)');
+          ctx.fillStyle = hf;
+          ctx.fillRect(-100, discY - 3, 1280, 6);
+          ctx.globalAlpha = 0.35;
+          ctx.fillRect(-100, discY - 14, 1280, 28);
+          // horizon reflection: a soft vertical smear of the sun below the line
+          if (discY < L.horizonY) {
+            ctx.globalAlpha = 1;
+            const rh = (L.horizonY - discY + discR) * 1.1;
+            const rg = ctx.createLinearGradient(0, L.horizonY, 0, L.horizonY + rh);
+            rg.addColorStop(0, rgba(C.sparkHot, 0.3 * (1 - fadeOutAll)));
+            rg.addColorStop(1, rgba(C.spark, 0));
+            ctx.fillStyle = rg;
+            for (let k = 0; k < 60; k++) {
+              const u = k / 60;
+              const w = discR * 1.25 * (1 - u * 0.8) * (0.75 + 0.25 * noise2D('rf', k * 0.7, f * 0.05));
+              const dx = 10 * noise2D('rx', k * 0.5, f * 0.04);
+              ctx.globalAlpha = 0.35 + 0.35 * noise2D('ra', k, f * 0.08);
+              ctx.fillRect(L.cx - w / 2 + dx, L.horizonY + 4 + u * rh, w, rh / 70);
+            }
+          }
           ctx.restore();
         }}
       />

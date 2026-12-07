@@ -105,8 +105,29 @@ export const OrbLayer: React.FC = () => {
           return;
         }
         const orbAlpha = (1 - prog(f, Q.interne - 14, Q.interne - 2)) + prog(f, Q.kann1 - 2, Q.kann1 + 14);
-        drawOrb(ctx, {x: s.x, y: s.y, r: s.r * mix(0.98, 1, appear), f, level: s.lvl, bands: voiceBands(f), w: s.w, dim: s.dim, distort: s.distort,
-          alpha: clamp(orbAlpha) * (1 - end)});
+        // orbit shell: a tilted ring of motes circling the voice (hidden while we are inside an orb)
+        const shellA = clamp(orbAlpha) * (1 - end) * (1 - s.ins) * (1 - s.dive) * appear;
+        if (shellA > 0.01) {
+          const wcol = [[159, 176, 255], [168, 255, 241], [255, 184, 150]];
+          const col = [0, 1, 2].map((c) => wcol[0][c] * s.w[0] + wcol[1][c] * s.w[1] + wcol[2][c] * s.w[2]);
+          const back: [number, number, number][] = [];
+          for (let k = 0; k < 90; k++) {
+            const th = (k / 90) * Math.PI * 2 + f * 0.006;
+            const rr = s.r * (1.32 + 0.05 * Math.sin(k * 1.7)) * (1 + 0.08 * s.lvl);
+            const x = s.x + Math.cos(th) * rr, y = s.y + Math.sin(th) * rr * 0.22 - Math.cos(th) * rr * 0.12;
+            const front = Math.sin(th) > 0;
+            const a = shellA * (front ? 0.75 : 0.25) * (0.5 + 0.5 * Math.sin(k * 3.1 + f * 0.05));
+            back.push([x, y, a]);
+          }
+          for (const [x, y, a] of back) {
+            ctx.fillStyle = `rgba(${col[0] | 0},${col[1] | 0},${col[2] | 0},${a})`;
+            ctx.beginPath();
+            ctx.arc(x, y, 1.8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        drawOrb(ctx, {x: s.x, y: s.y, r: s.r * mix(0.98, 1, appear), f, level: s.lvl, bands: voiceBands(f), w: s.w, dim: Math.max(s.dim, 0.55 * s.dive), distort: s.distort,
+          alpha: clamp(orbAlpha) * (1 - end) * (1 - 0.35 * s.dive)});
         drawRipple(ctx, s.x, s.y, s.r, prog(f, Q.gptStart - 10, Q.gptStart + 12), C.chatgpt);
         drawRipple(ctx, s.x, s.y, s.r, prog(f, Q.claStart - 10, Q.claStart + 12), C.claude);
         // Gemini: "niemand weiß es wirklich" — many small lights appear and go out

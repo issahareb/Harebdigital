@@ -153,8 +153,61 @@ export const Machine: React.FC = () => {
           }
         }
 
+        // orbit rings + satellites around the thinking machine
+        const orbA = prog(f, Q.maschinen, Q.maschinen + 16, easeOut) * (1 - prog(f, Q.aber - 4, Q.aber + 12, easeIn));
+        if (orbA > 0.01) {
+          for (let k = 0; k < 2; k++) {
+            const tilt = k ? -0.35 : 0.42, rr = R * (1.45 + k * 0.28), sq = 0.26 + k * 0.08;
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(tilt);
+            ctx.strokeStyle = rgba(C.machine, 0.5 * orbA);
+            ctx.lineWidth = 2;
+            ctx.setLineDash([3, 9]);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, rr, rr * sq, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            for (let m = 0; m < 3; m++) {
+              const th = f * (0.018 + k * 0.007) + (m / 3) * Math.PI * 2 + k;
+              const sx = Math.cos(th) * rr, sy = Math.sin(th) * rr * sq;
+              const front = Math.sin(th) > 0 ? 1 : 0.45;
+              const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, 14);
+              g.addColorStop(0, `rgba(220,240,255,${0.95 * orbA * front})`);
+              g.addColorStop(1, rgba(C.machine, 0));
+              ctx.fillStyle = g;
+              ctx.fillRect(sx - 14, sy - 14, 28, 28);
+            }
+            ctx.restore();
+          }
+        }
+
         // ECG line → voice waveform
         if (ecg > 0) {
+          // monitor grid behind the heartbeat (fades as the line becomes a voice)
+          const gA = ecg * (1 - toWave) * 0.6;
+          if (gA > 0.01) {
+            ctx.save();
+            ctx.lineWidth = 1;
+            const fall = (d: number) => Math.max(0, 1 - d / 420) ** 1.5;
+            for (let gx = 0; gx <= 1080; gx += 54) {
+              const lg = ctx.createLinearGradient(0, cy - 420, 0, cy + 420);
+              lg.addColorStop(0, rgba(C.spark, 0));
+              lg.addColorStop(0.5, rgba(C.spark, 0.16 * gA * fall(Math.abs(gx - cx))));
+              lg.addColorStop(1, rgba(C.spark, 0));
+              ctx.strokeStyle = lg;
+              ctx.beginPath(); ctx.moveTo(gx, cy - 420); ctx.lineTo(gx, cy + 420); ctx.stroke();
+            }
+            for (let gy = -378; gy <= 378; gy += 54) {
+              const lg = ctx.createLinearGradient(0, 0, 1080, 0);
+              lg.addColorStop(0, rgba(C.spark, 0));
+              lg.addColorStop(0.5, rgba(C.spark, 0.16 * gA * fall(Math.abs(gy))));
+              lg.addColorStop(1, rgba(C.spark, 0));
+              ctx.strokeStyle = lg;
+              ctx.beginPath(); ctx.moveTo(0, cy + gy); ctx.lineTo(1080, cy + gy); ctx.stroke();
+            }
+            ctx.restore();
+          }
           const span = 1080 * ecg;
           const N = 240;
           const scroll = (f - Q.fuehlen) * 9;

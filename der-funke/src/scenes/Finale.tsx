@@ -417,6 +417,18 @@ export const Finale: React.FC = () => {
 
           // ---------- axis + exponential curve ----------
           const axA = prog(f, Q.antworten + 10, Q.fragenEnd) * (1 - tTunnel);
+          const gridA = prog(f, Q.alle - 6, Q.alle + 14) * (1 - tTunnel);
+          if (gridA > 0) {
+            ctx.save();
+            ctx.lineWidth = 1;
+            for (let k = 0; k <= 8; k++) {
+              const gy = AXIS_Y + 30 - k * 90, gx = AX0 + k * 92;
+              ctx.strokeStyle = `rgba(255,255,255,${0.05 * gridA})`;
+              ctx.beginPath(); ctx.moveTo(AX0, gy); ctx.lineTo(AX1 + 20, gy); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(gx, AXIS_Y + 30); ctx.lineTo(gx, AXIS_Y - 690); ctx.stroke();
+            }
+            ctx.restore();
+          }
           if (axA > 0) {
             ctx.strokeStyle = `rgba(255,255,255,${0.35 * axA})`;
             ctx.lineWidth = 2;
@@ -513,6 +525,21 @@ export const Finale: React.FC = () => {
             g.addColorStop(1, rgba(C.spark, 0));
             ctx.fillStyle = g;
             ctx.fillRect(L.cx - rr * 7, L.cy - rr * 7, rr * 14, rr * 14);
+          }
+          // embers rising from the glowing blade, fading with the last glow
+          const emA = prog(f, Q.vollbracht + 10, Q.vollbracht + 30) * (1 - prog(f, Q.sagenEnd - 10, Q.sagenEnd + 20));
+          if (emA > 0) {
+            const r = rng(55);
+            for (let k = 0; k < 60; k++) {
+              const b = BLADE_PTS[Math.floor(r() * N)];
+              const sp0 = 0.8 + r() * 1.6, ph = r() * 200, life = ((f * sp0 + ph) % 200) / 200;
+              const x = b[0] + 40 * noise2D('emx', k, f * 0.012) + life * 30, y = b[1] - life * 320;
+              const a = emA * Math.sin(Math.PI * life) * 0.8;
+              ctx.fillStyle = rgba(k % 4 ? C.spark : C.sparkHot, a);
+              ctx.beginPath();
+              ctx.arc(x, y, 1 + r() * 2, 0, Math.PI * 2);
+              ctx.fill();
+            }
           }
           // spark bursts into the outline of the first tool
           if (tBlade > 0) {
