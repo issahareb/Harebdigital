@@ -134,6 +134,36 @@
   background: var(--accent);
   border-color: #bed478;
 }
+.card {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #faf9f4;
+}
+.cardTitle { font-weight: 700; font-size: 13px; letter-spacing: .01em; }
+.card label { display: grid; gap: 3px; color: var(--muted); font-size: 12px; }
+.card input, .card textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffefb;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  resize: vertical;
+}
+.cardActions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cardActions button[type='submit'] {
+  display: inline-flex; gap: 6px; align-items: center;
+  min-height: 40px; padding: 0 14px; border-radius: 12px;
+  background: #22241e; color: var(--accent); font-weight: 700;
+}
+.cardActions button[type='submit']:disabled { background: #e6e5dc; color: #66695b; }
+.cardDismiss { text-decoration: underline; text-underline-offset: 3px; color: var(--muted); font-size: 13px; }
 .status { color: var(--muted); font-size: 12px; }
 .status:not(:empty), .error { margin-top: 10px; }
 .error a { display: inline-flex; gap: 5px; align-items: center; text-decoration: underline; }

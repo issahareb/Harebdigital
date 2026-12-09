@@ -14,7 +14,8 @@
     "typecheck": "tsc --noEmit",
     "check:seo": "node scripts/check-seo.mjs",
     "check:browser": "node scripts/check-browser.mjs && node scripts/check-interactions.mjs",
-    "check:motion": "node scripts/check-motion.mjs"
+    "check:motion": "node scripts/check-motion.mjs",
+    "check:widget": "node scripts/check-widget-morph.mjs && node scripts/check-widget-kontaktkarte.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.0",

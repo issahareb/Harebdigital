@@ -8,7 +8,8 @@ import { marke } from '@/lib/marke'
 import { widgetCopy } from './copy'
 import { LukasAvatar } from './lukas-avatar'
 import { animateWidgetMorph } from './widget-morph'
-import { ChatRateLimitError, streamReply, type ChatMessage } from './public-chat'
+import { ChatRateLimitError, streamReply, warmUpChat, type ChatMessage, type ContactCard as Card } from './public-chat'
+import { ContactCard } from './contact-card'
 import styles from './lukas-widget.module.css'
 
 export function LukasWidget({ lang }: { lang: HdLang }) {
@@ -25,6 +26,7 @@ export function LukasWidget({ lang }: { lang: HdLang }) {
   const [pending, setPending] = useState('')
   const [reply, setReply] = useState('')
   const [error, setError] = useState<'limited' | 'error' | null>(null)
+  const [card, setCard] = useState<Card | null>(null)
 
   useEffect(() => () => request.current?.abort(), [])
 
@@ -111,9 +113,10 @@ export function LukasWidget({ lang }: { lang: HdLang }) {
     follow.current = true
     setPending(content)
     setError(null)
+    setCard(null)
     setDraft(current => current.trim() === content ? '' : current)
     try {
-      const answer = await streamReply(next, controller.signal, setReply)
+      const answer = await streamReply(next, controller.signal, setReply, setCard)
       setMessages([...next, { role: 'assistant' as const, content: answer }].slice(-20))
     } catch (failure) {
       setError(failure instanceof ChatRateLimitError ? 'limited' : 'error')
@@ -129,7 +132,8 @@ export function LukasWidget({ lang }: { lang: HdLang }) {
   return (
     <div data-track-ignore>
       <button type="button" ref={launcher} className={styles.launcher} aria-label={copy.open}
-        aria-haspopup="dialog" aria-controls="lukas-chat" aria-expanded={open} onClick={() => setOpen(true)}>
+        aria-haspopup="dialog" aria-controls="lukas-chat" aria-expanded={open}
+        onPointerEnter={warmUpChat} onFocus={warmUpChat} onClick={() => { warmUpChat(); setOpen(true) }}>
         <LukasAvatar expression="happy" />
         <span data-chat-launcher-label>L.U.K.A.S.</span>
         <ArrowUpRight size={15} aria-hidden="true" />
@@ -180,6 +184,9 @@ export function LukasWidget({ lang }: { lang: HdLang }) {
               <p data-role="user">{pending}</p>
               {reply && <p data-role="assistant" aria-hidden="true">{reply}</p>}
             </div>}
+            {card && !pending && <ContactCard card={card} copy={copy}
+              onDismiss={() => setCard(null)}
+              onDone={sent => { if (sent) setMessages(current => [...current, { role: 'assistant' as const, content: copy.cardSent }].slice(-20)); setCard(null) }} />}
             <p className={styles.status} role="status">{pending ? reply ? copy.answering : copy.waiting : ''}</p>
             {error && <div className={styles.error}>
               <p role="alert">{copy[error]}</p>
