@@ -84,14 +84,14 @@ export function Anfrageformular({
 
   if (status === 'sent') return (
     <div className="hd-surface mt-12 max-w-xl p-6" role="status" aria-live="polite">
-      <h2 className="font-display text-xl font-bold">{f.erfolgTitel}</h2>
+      <h2 data-motion="rise" className="font-display text-xl font-bold">{f.erfolgTitel}</h2>
       <p className="mt-3">{f.erfolgText}</p>
     </div>
   )
 
   return (
     <form data-track-id="project-enquiry" onSubmit={absenden} className="mt-12 max-w-xl space-y-6" aria-busy={status === 'sending'}>
-      <h2 className="font-display text-xl font-bold tracking-tight">{f.titel}</h2>
+      <h2 data-motion="rise" className="font-display text-xl font-bold tracking-tight">{f.titel}</h2>
 
       <div hidden aria-hidden="true">
         <label htmlFor="website">Website</label>
