@@ -6,6 +6,7 @@ import { usePathname, useSearchParams } from 'next/navigation'
 import { ArrowRight } from 'lucide-react'
 import type { HdTexte } from '@/lib/hd-texte'
 import { readProjectBrief } from '@/lib/project-brief'
+import { GlassSelect } from './glass/glass-select'
 
 /** Sends through our own API. A success message requires provider acceptance. */
 export function Anfrageformular({
@@ -100,20 +101,14 @@ export function Anfrageformular({
         <label htmlFor="leistung" className="hd-feld-label">
           {f.leistung}
         </label>
-        <select
+        <GlassSelect
           id="leistung"
           name="leistung"
           value={leistung}
-          onChange={(e) => setLeistung(e.target.value)}
+          onChange={setLeistung}
+          options={[{ value: '', label: f.leistungLeer }, ...services.map((l) => ({ value: l.slug, label: l.titel }))]}
           className="hd-feld"
-        >
-          <option value="">{f.leistungLeer}</option>
-          {services.map((l) => (
-            <option key={l.slug} value={l.slug}>
-              {l.titel}
-            </option>
-          ))}
-        </select>
+        />
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">

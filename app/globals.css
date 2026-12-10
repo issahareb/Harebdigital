@@ -8,6 +8,7 @@
 @import './transitions.css';
 @import './home.css';
 @import './motion.css';
+@import './glass.css';
 
 @theme inline {
   --font-display: var(--font-heading-face), Arial, sans-serif;

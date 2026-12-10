@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'motion/
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, CalendarDays, Layers3, MousePointer2, Headset, PenTool, ShoppingBag, Menu } from 'lucide-react'
 import styles from './intro-offer.module.css'
+import { GlassLens, warmGlass } from './glass'
 import { ONE_PAGER_PRICE, WEBSITE_PRICE, SHOP_PRICE, SHOP_FEATURES, HOSTING_MONTHLY_PRICE, WEBSITE_PACKAGE } from '@/lib/pricing'
 
 const fromPrice = (price: number) => `ab ${price.toLocaleString('de-DE')} €`
@@ -103,6 +104,14 @@ export function IntroOffer({ headingLevel = 'h2', bare = false }: { headingLevel
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
   const reduce = mounted && Boolean(prefersReduced)
+  const [wide, setWide] = useState(false)
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 761px)')
+    const update = () => setWide(query.matches)
+    update()
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
   const [[active, dir], setState] = useState<[number, number]>([0, 1])
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
   const touch = useRef<{ x: number; y: number } | null>(null)
@@ -149,9 +158,12 @@ export function IntroOffer({ headingLevel = 'h2', bare = false }: { headingLevel
       <p className={styles.intro}>Eine Idee ist der Anfang.<br />{' '}Wähle, was dich weiterbringt.</p>
     </div>}
     <div className={styles.gallery}>
-      <div className={styles.tabs} role="tablist" aria-label="Angebot auswählen">
+      <div className={styles.tabs} role="tablist" aria-label="Angebot auswählen" data-glass-host="" onPointerEnter={warmGlass} onFocusCapture={warmGlass}>
+        {/* Liquid-glass lens between the cards. Off on the phone rail, which scrolls
+            sideways under a lens that would not scroll with it. */}
+        <GlassLens value={String(active)} disabled={!wide} />
         {packages.map((offer, index) => <button ref={node => { tabs.current[index] = node }} type="button" role="tab" id={`offer-tab-${index}`} aria-controls="offer-panel" aria-selected={active === index} tabIndex={active === index ? 0 : -1} key={offer.name} onClick={() => select(index)} onKeyDown={event => keyboard(event, index)} className={styles.tab} data-track-id={`offer-select-${index}`}>
-          {active === index && <motion.span layoutId="offer-active" className={styles.tabHighlight} transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 32 }} aria-hidden />}
+          {active === index && <motion.span data-glass-highlight="" layoutId="offer-active" className={styles.tabHighlight} transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 32 }} aria-hidden />}
           <offer.icon size={19} strokeWidth={1.5} /><span className={styles.tabText}>{offer.name}<small>{offer.short}</small></span><span className={styles.tabNumber}>0{index + 1}</span>
         </button>)}
       </div>
