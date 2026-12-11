@@ -21,9 +21,9 @@
     "gsap": "^3.15.0",
     "lucide-react": "^1.16.0",
     "motion": "^12.42.2",
-    "next": "16.2.11",
-    "react": "^19",
-    "react-dom": "^19"
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
@@ -32,7 +32,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "playwright": "^1.63.0",
-    "postcss": "^8.5",
+    "postcss": "^8.5.34",
     "tailwindcss": "^4.2.0",
     "typescript": "5.7.3"
   }
