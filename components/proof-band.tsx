@@ -34,6 +34,22 @@ const COPY: Record<HdLang, { title: string[]; stats: { value: string; unit?: str
   },
 }
 
+// Each measure has its own labelled scale. These are totals, not time series.
+function MetricChart({ index, lang }: { index: number; lang: HdLang }) {
+  if (index === 1) return (
+    <span className="page-tally" aria-hidden>
+      {Array.from({ length: 11 }, (_, i) => <i key={i} style={{ transitionDelay: `${i * 65}ms` }} />)}
+    </span>
+  )
+  const [amount, ceiling] = index === 0 ? [100, 100] : index === 2 ? [129200, 200000] : [1300000, 1500000]
+  return (
+    <span className="metric-chart" aria-hidden>
+      <span><i style={{ width: `${amount / ceiling * 100}%` }} /></span>
+      <span>0</span><span>{ceiling.toLocaleString(lang)}</span>
+    </span>
+  )
+}
+
 /* Dunkler Block mit belegten Zahlen. Die Zahlen zählen beim Erscheinen hoch,
    ein Lichtkegel folgt dem Zeiger. */
 export function ProofBand({ lang }: { lang: HdLang }) {
@@ -44,7 +60,7 @@ export function ProofBand({ lang }: { lang: HdLang }) {
       <dl className="proof-grid">
         {t.stats.map((stat, i) => <div key={stat.text} className="proof-stat" data-motion="rule fade" data-tilt="6" data-recount data-cursor={lang === 'de' ? 'Nochmal' : lang === 'en' ? 'Again' : 'Otra vez'} style={{ '--d': `${i * 110}ms` } as React.CSSProperties}>
           <dt>{stat.text}</dt>
-          <dd><span className="proof-value"><span data-count>{stat.value}</span>{stat.unit && <small>{stat.unit}</small>}</span><span className="proof-source">{stat.source}</span></dd>
+          <dd><MetricChart index={i} lang={lang} /><span className="proof-value"><span data-count>{stat.value}</span>{stat.unit && <small>{stat.unit}</small>}</span><span className="proof-source">{stat.source}</span></dd>
         </div>)}
       </dl>
       {t.link && <Link className="proof-link" href={t.link.href} transitionTypes={['nav-forward']} data-magnetic data-fill><RollText>{t.link.label}</RollText><span className="cta-arrow"><ArrowUpRight size={17} aria-hidden /></span></Link>}

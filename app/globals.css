@@ -1776,3 +1776,51 @@ body:has(.website-landing-page) > [data-track-ignore] > button { position: stati
 
 .subpage .motion-feature .wrap,.subpage .ttc.wrap { width:100%; }
 .subpage .motion-feature { --mf-pad:clamp(20px,4vw,56px); margin-top:70px; padding-inline:var(--mf-pad); border-radius:16px; }
+
+/* Only the surface floats. The header's original dimensions and hero transform stay intact. */
+.site-header[data-floating] {
+  background: transparent;
+  padding-inline: clamp(24px, 3.4vw, 64px);
+}
+.site-header[data-floating]::before {
+  content: '';
+  position: absolute;
+  inset: 9px clamp(10px, 1.4vw, 30px);
+  border-radius: 40px;
+  z-index: -1;
+  border: 1px solid #fff9;
+  box-shadow: inset 0 -1px 0 #20211e15, 0 6px 26px #11150b1c;
+  background: #f3f1ebf5;
+  pointer-events: none;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header[data-floating]::before {
+    background: #f3f1ebef;
+    -webkit-backdrop-filter: blur(22px) saturate(135%);
+    backdrop-filter: blur(22px) saturate(135%);
+  }
+}
+.site-header[data-floating]::after { left: 5%; right: 5%; bottom: 9px; height: 1px; }
+@media (max-width: 800px) {
+  .site-header[data-floating]::before { inset: 6px 8px; }
+  .site-header[data-floating]::after { display: none; }
+}
+@media (max-width: 380px) {
+  .site-header[data-floating] { padding-inline: 18px; }
+}
+.site-footer:not(.site-footer--compact) { background: #e6ebd9; }
+.footer-invite h2 { font-weight: 675; }
+.footer-wordmark .footer-brand-frame { width: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready .footer-brand-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(108deg, transparent 41%, #fbffeb99 49%, #d4ed8a80 51%, transparent 58%);
+    transform: translateX(calc(var(--parallax, -1) * 155%));
+    mix-blend-mode: screen;
+    mask-image: linear-gradient(transparent, black 23% 77%, transparent);
+    pointer-events: none;
+  }
+}

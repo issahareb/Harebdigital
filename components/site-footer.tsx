@@ -44,8 +44,8 @@ export function SiteFooter({ lang, compact = false }: { lang: HdLang; compact?: 
       )}
       {!compact && (
         <div className="footer-wordmark" data-motion="rise" style={{ '--d': '120ms' } as React.CSSProperties}>
-          <span className="footer-brand-frame" data-tilt="7">
-            <Image src="/brand/hareb-digital-dark-v3.png" alt="Hareb Digital" fill sizes="(max-width: 1200px) 92vw, 1200px" className="brand-image" />
+          <span className="footer-brand-frame" data-parallax data-tilt="3">
+            <Image src="/brand/hareb-digital-dark-v3.png" alt="Hareb Digital" fill sizes="94vw" className="brand-image" />
           </span>
         </div>
       )}

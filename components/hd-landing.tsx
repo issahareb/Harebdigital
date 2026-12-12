@@ -22,9 +22,8 @@ import { Marquee } from './marquee'
 import { ProofBand } from './proof-band'
 import { AutoplayVideo } from './autoplay-video'
 import { TENSA_GATE_URL } from './tensa-case'
-
-/* Motiv, das beim Überfahren einer Kategorie mitschwebt. */
-const PREVIEW: Record<string, string> = { websites: 'design', ablaeufe: 'automation', content: 'social' }
+import { VoiceStage } from './voice-stage'
+import { ServiceObject } from './service-object'
 
 function Lines({ text }: { text: string }) {
   return <>{text.split('\n').map((line, i) => <span className="heading-line" key={i}>{line}</span>)}</>
@@ -56,6 +55,78 @@ export function HdLanding({ lang }: { lang: HdLang }) {
             }}
           />
 
+          <Glide>
+            <section id="arbeiten" className="home-work" aria-labelledby="work-title">
+              <header id={lang === 'de' ? 'website-erleben' : undefined} className="home-heading wrap">
+                <h2 id="work-title" data-motion="lines"><Lines text={t.workTitle} /></h2>
+              </header>
+              <article className="work-feature work-taxi" data-spotlight>
+                <a href="https://www.taxibbessen.de/" className="work-feature-visual" aria-label={h.work.taxiSite} data-motion="media" data-parallax data-tilt="5" data-cursor={lang === 'de' ? 'Ansehen' : lang === 'en' ? 'View' : 'Ver'}>
+                  <ViewTransition name="project-taxi" share="morph" default="none">
+                    <Image
+                      src="/studio/evidence/taxi-desktop-20261016-v9.webp"
+                      alt={VISUAL_COPY[lang].taxiDesktopAlt}
+                      width={1440}
+                      height={940}
+                      sizes="(max-width: 800px) 92vw, 61vw"
+                      className="work-feature-desktop"
+                    />
+                  </ViewTransition>
+                  <Image
+                    src="/studio/evidence/taxi-mobile-20261016-v9.webp"
+                    alt={VISUAL_COPY[lang].taxiMobileAlt}
+                    width={390}
+                    height={844}
+                    sizes="(max-width: 800px) 24vw, 16vw"
+                    className="work-feature-mobile"
+                  />
+                </a>
+                <div className="work-feature-copy" data-motion="fade" style={{ '--d': '220ms' } as React.CSSProperties}>
+                  <span className="project-index" aria-hidden>01 / 03</span>
+                  <h3>Taxi B&amp;B Essen</h3>
+                  <p>{h.work.taxiText}</p>
+                  <ul className="tag-list">{t.caseTags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+                  <div className="work-links">
+                    {lang === 'de' && <Link className="text-link" href="/projekte/taxi-bb-essen/" transitionTypes={['nav-forward']}>{h.work.taxiCase}<ArrowUpRight size={16} aria-hidden /></Link>}
+                    <a className="text-link" href="https://www.taxibbessen.de/" data-track-id="hd-landing-a-2">{h.work.taxiSite}<ArrowUpRight size={16} aria-hidden /></a>
+                  </div>
+                </div>
+              </article>
+              <article className="work-feature work-tensa" data-spotlight>
+                <Link href={h.work.tensa.href} transitionTypes={['nav-forward']} className="work-feature-visual" aria-label={h.work.tensa.case} data-motion="media" data-parallax data-tilt="5" data-cursor={lang === 'de' ? 'Ansehen' : lang === 'en' ? 'View' : 'Ver'}>
+                  <ViewTransition name="project-tensa" share="morph" default="none">
+                    <div className="work-feature-screen">
+                      <AutoplayVideo poster="/projekte/tensa/launch-poster.webp" width={884} height={438} aria-label={h.work.tensa.video}>
+                        <source src="/projekte/tensa/launch-einblick.mp4" type="video/mp4" />
+                      </AutoplayVideo>
+                    </div>
+                  </ViewTransition>
+                </Link>
+                <div className="work-feature-copy" data-motion="fade" style={{ '--d': '220ms' } as React.CSSProperties}>
+                  <span className="project-index" aria-hidden>02 / 03</span>
+                  <h3>TENSA</h3>
+                  <p>{h.work.tensa.text}</p>
+                  <ul className="tag-list">{h.work.tensa.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+                  <div className="work-links">
+                    <Link className="text-link" href={h.work.tensa.href} transitionTypes={['nav-forward']}>{h.work.tensa.case}<ArrowUpRight size={16} aria-hidden /></Link>
+                    <a className="text-link" href={TENSA_GATE_URL} data-track-id="hd-landing-tensa-site">{h.work.tensa.site}<ArrowUpRight size={16} aria-hidden /></a>
+                  </div>
+                </div>
+              </article>
+              <article className="work-feature work-guardian" data-spotlight>
+                <div className="work-feature-visual" data-motion="media" data-parallax data-tilt="5">
+                  <Image src="/projekte/guardiangrid-login.jpg" alt="" width={1280} height={800} sizes="(max-width: 800px) 92vw, 61vw" className="work-feature-desktop" />
+                </div>
+                <div className="work-feature-copy" data-motion="fade">
+                  <span className="project-index" aria-hidden>03 / 03</span>
+                  <h3>GuardianGrid</h3>
+                  <span className="project-status">{h.work.guardian.meta}</span>
+                  <p>{original.arbeiten.projekte[0].text}</p>
+                </div>
+              </article>
+            </section>
+          </Glide>
+
           <section id="anspruch" className="home-approach wrap" aria-labelledby="approach-title">
             <h2 id="approach-title">
               {t.approach[0]}
@@ -82,9 +153,8 @@ export function HdLanding({ lang }: { lang: HdLang }) {
                   id={category.id}
                   className="category"
                   motion="rule fade"
-                  previewSrc={`/studio/impulse/${PREVIEW[category.id] ?? 'studio'}-640.webp`}
                   cursor={lang === 'de' ? ['Öffnen', 'Schließen'] : lang === 'en' ? ['Open', 'Close'] : ['Abrir', 'Cerrar']}
-                  title={category.title}
+                  title={<><ServiceObject id={category.id} /><span>{category.title}</span></>}
                   summary={category.summary}
                   moreLabel={h.more}
                   lessLabel={h.less}
@@ -133,75 +203,7 @@ export function HdLanding({ lang }: { lang: HdLang }) {
           </section>
 
           <ProofBand lang={lang} />
-
-          <Glide>
-            <section id="arbeiten" className="home-work wrap" aria-labelledby="work-title">
-              <header className="home-heading">
-                <h2 id="work-title" data-motion="lines"><Lines text={t.workTitle} /></h2>
-              </header>
-              <article className="work-feature">
-                <a href="https://www.taxibbessen.de/" className="work-feature-visual" aria-label={h.work.taxiSite} data-motion="media" data-parallax data-tilt="4" data-cursor={lang === 'de' ? 'Ansehen' : lang === 'en' ? 'View' : 'Ver'}>
-                  <ViewTransition name="project-taxi" share="morph" default="none">
-                    <Image
-                      src="/studio/evidence/taxi-desktop-20261016-v9.webp"
-                      alt={VISUAL_COPY[lang].taxiDesktopAlt}
-                      width={1440}
-                      height={940}
-                      sizes="(max-width: 800px) 92vw, 62vw"
-                      className="work-feature-desktop"
-                    />
-                  </ViewTransition>
-                  <Image
-                    src="/studio/evidence/taxi-mobile-20261016-v9.webp"
-                    alt={VISUAL_COPY[lang].taxiMobileAlt}
-                    width={390}
-                    height={844}
-                    sizes="(max-width: 800px) 26vw, 14vw"
-                    className="work-feature-mobile"
-                  />
-                </a>
-                <div className="work-feature-copy" data-motion="fade" style={{ '--d': '220ms' } as React.CSSProperties}>
-                  <h3>Taxi B&amp;B Essen</h3>
-                  <p>{h.work.taxiText}</p>
-                  <ul className="tag-list">{t.caseTags.map(tag => <li key={tag}>{tag}</li>)}</ul>
-                  <div className="work-links">
-                    {lang === 'de' && <Link className="text-link" href="/projekte/taxi-bb-essen/" transitionTypes={['nav-forward']}>{h.work.taxiCase}<ArrowUpRight size={16} aria-hidden /></Link>}
-                    <a className="text-link" href="https://www.taxibbessen.de/" data-track-id="hd-landing-a-2">{h.work.taxiSite}<ArrowUpRight size={16} aria-hidden /></a>
-                  </div>
-                </div>
-              </article>
-              <article className="work-feature work-feature-reverse">
-                <Link href={h.work.tensa.href} transitionTypes={['nav-forward']} className="work-feature-visual" aria-label={h.work.tensa.case} data-motion="media" data-parallax data-tilt="4" data-cursor={lang === 'de' ? 'Ansehen' : lang === 'en' ? 'View' : 'Ver'}>
-                  <ViewTransition name="project-tensa" share="morph" default="none">
-                    <div className="work-feature-screen">
-                      <AutoplayVideo poster="/projekte/tensa/launch-poster.webp" width={884} height={438} aria-label={h.work.tensa.video}>
-                        <source src="/projekte/tensa/launch-einblick.mp4" type="video/mp4" />
-                      </AutoplayVideo>
-                    </div>
-                  </ViewTransition>
-                </Link>
-                <div className="work-feature-copy" data-motion="fade" style={{ '--d': '220ms' } as React.CSSProperties}>
-                  <h3>TENSA</h3>
-                  <p>{h.work.tensa.text}</p>
-                  <ul className="tag-list">{h.work.tensa.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
-                  <div className="work-links">
-                    <Link className="text-link" href={h.work.tensa.href} transitionTypes={['nav-forward']}>{h.work.tensa.case}<ArrowUpRight size={16} aria-hidden /></Link>
-                    <a className="text-link" href={TENSA_GATE_URL} data-track-id="hd-landing-tensa-site">{h.work.tensa.site}<ArrowUpRight size={16} aria-hidden /></a>
-                  </div>
-                </div>
-              </article>
-              <ul className="work-list">
-                <li>
-                  <div className="work-row" data-motion="rule fade">
-                    <Image src="/projekte/guardiangrid-login.jpg" alt="" width={1280} height={800} sizes="(max-width: 700px) 40vw, 220px" />
-                    <span className="work-row-title">GuardianGrid</span>
-                    <span className="work-row-meta">{h.work.guardian.meta}</span>
-                    <span className="work-row-text">{original.arbeiten.projekte[0].text}</span>
-                  </div>
-                </li>
-              </ul>
-            </section>
-          </Glide>
+          <VoiceStage lang={lang} />
 
           <Glide>
             <section id="zusammenarbeit" className="home-together wrap" aria-labelledby="together-title">

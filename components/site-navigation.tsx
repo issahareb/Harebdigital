@@ -48,6 +48,25 @@ export function SiteNavigation({ lang, copy: t }: {
   const isLegal = /^\/(impressum|datenschutz)/.test(path)
   const germanOnly = /^\/(leistungen\/(social-media-marketing|webanwendungen|motion-design|ki-telefonie)|projekte\/(taxi-bb-essen|tensa)|branchen\/taxiunternehmen)\/?$/.test(path)
   const home = localizedPath(lang)
+  // The hero owns its header until it has completely left the viewport.
+  const header = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const node = header.current
+    if (!node) return
+    const stage = document.querySelector('.cinematic-stage')
+    if (stage) {
+      const observer = new IntersectionObserver(([entry]) => {
+        node.toggleAttribute('data-floating', entry.boundingClientRect.bottom <= 0)
+      })
+      observer.observe(stage)
+      return () => observer.disconnect()
+    }
+    const sync = () => node.toggleAttribute('data-floating', window.scrollY > 40)
+    sync()
+    window.addEventListener('scroll', sync, { passive: true })
+    return () => window.removeEventListener('scroll', sync)
+  }, [pathname])
+
   const links = [
     { href: `${home}#arbeiten`, label: t.nav[0] },
     { href: `${home}#leistungen`, label: t.nav[1] },
@@ -129,7 +148,7 @@ export function SiteNavigation({ lang, copy: t }: {
   )
 
   return (
-    <header data-track-section="site-navigation-header-2" className="site-header">
+    <header ref={header} data-track-section="site-navigation-header-2" className="site-header">
       <Link data-track-id="site-navigation-link-3" href={home} className="brand-link" aria-label={`hareb digital. · ${t.home}`}><Wordmark /><span className="sr-only">{t.home}</span></Link>
       <nav className="desktop-nav" aria-label={lang === 'de' ? 'Hauptnavigation' : lang === 'es' ? 'Navegación principal' : 'Main navigation'}>
         {links.slice(0, 3).map((link, i) => lang === 'de' && i === 1 ? <details className="service-menu" key={link.href} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node)) event.currentTarget.open = false }} onKeyDown={event => { if (event.key === 'Escape') { event.currentTarget.open = false; event.currentTarget.querySelector('summary')?.focus() } }}>

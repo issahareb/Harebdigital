@@ -56,7 +56,7 @@ function SitePreview({ goal, design = 0, device = 'desktop', accent = true, name
 export function GoalExperience({ embedded = false }: { embedded?: boolean }) {
   const [goal, setGoal] = useState<Goal>('anfragen')
   const Title = embedded ? 'h4' : 'h2'
-  return <section id="website-erleben" className={`${s.section} wrap section-space`} aria-labelledby="experience-title" data-track-section="website-erleben" data-thread-stop>
+  return <section id={embedded ? 'website-demo' : 'website-erleben'} className={`${s.section} wrap section-space`} aria-labelledby="experience-title" data-track-section="website-erleben" data-thread-stop>
     <div className={s.sectionTop}>{!embedded && <span className="eyebrow">Deine Website kann mehr.</span>}<span className={s.liveLabel}><i />Antippen & ausprobieren</span></div>
     <div className={s.experienceGrid}>
       <div className={s.experienceCopy}><Title id="experience-title" className={embedded ? 'demo-title' : undefined}>Was soll deine Website<br />{' '}für dich erledigen<span>?</span></Title><p>Du wählst das Ziel. Dein Auftritt nimmt Form an.</p>

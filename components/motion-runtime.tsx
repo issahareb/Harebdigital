@@ -34,11 +34,11 @@ const parseCount = (el: HTMLElement): Counter | null => {
   const match = raw.match(/^(\D*?)([\d.,]+)(.*)$/s)
   if (!match) return null
   const [, prefix, number, suffix] = match
-  // Deutsche Schreibweise: Punkt trennt Tausender, Komma Dezimalstellen.
-  const normalized = number.includes(',') ? number.replace(/\./g, '').replace(',', '.') : number.replace(/\.(?=\d{3}\b)/g, '')
+  const english = document.documentElement.lang.startsWith('en')
+  const normalized = english ? number.replace(/,/g, '') : number.includes(',') ? number.replace(/\./g, '').replace(',', '.') : number.replace(/\.(?=\d{3}\b)/g, '')
   const target = Number(normalized)
   if (!Number.isFinite(target)) return null
-  const decimals = number.includes(',') ? number.split(',')[1].length : 0
+  const decimals = normalized.split('.')[1]?.length ?? 0
   return { el, target, decimals, prefix, suffix }
 }
 
@@ -59,7 +59,7 @@ export function MotionRuntime() {
     const counters = new Map<Element, Counter>()
     const runCounter = (c: Counter) => {
       const start = performance.now(), duration = 1400
-      const format = (n: number) => `${c.prefix}${n.toLocaleString('de-DE', { minimumFractionDigits: c.decimals, maximumFractionDigits: c.decimals })}${c.suffix}`
+      const format = (n: number) => `${c.prefix}${n.toLocaleString(document.documentElement.lang, { minimumFractionDigits: c.decimals, maximumFractionDigits: c.decimals })}${c.suffix}`
       const tick = (now: number) => {
         const t = Math.min(1, (now - start) / duration)
         const eased = 1 - Math.pow(1 - t, 4)
@@ -103,7 +103,7 @@ export function MotionRuntime() {
           const counter = parseCount(el)
           if (counter) {
             counters.set(el, counter)
-            if (below[i]) el.textContent = counter.prefix + (0).toLocaleString('de-DE', { minimumFractionDigits: counter.decimals }) + counter.suffix
+            if (below[i]) el.textContent = counter.prefix + (0).toLocaleString(document.documentElement.lang, { minimumFractionDigits: counter.decimals }) + counter.suffix
           }
         }
         if (!below[i]) return

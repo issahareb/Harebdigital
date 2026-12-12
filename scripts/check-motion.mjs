@@ -21,8 +21,8 @@ for (const [name, viewport, lastFrame] of [
   })
   await page.goto(base, { waitUntil: 'networkidle' })
   assert(frameRequests.length <= 13, 'Opening must only load nearby frames, not the entire film')
-  await page.waitForFunction(() => document.querySelector('canvas')?.dataset.ready === 'true')
-  const first = await page.locator('canvas').evaluate((el) => el.toDataURL())
+  await page.waitForFunction(() => document.querySelector('canvas.hero-sequence')?.dataset.ready === 'true')
+  const first = await page.locator('canvas.hero-sequence').evaluate((el) => el.toDataURL())
   await page.screenshot({ path: `${output}/${name}-opening.png` })
   const geometry = () =>
     page.evaluate(() => {
@@ -94,10 +94,10 @@ for (const [name, viewport, lastFrame] of [
     .evaluate((el) => el.offsetHeight - el.querySelector('.cinematic-frame').offsetHeight)
   await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), travel)
   await page.waitForFunction(
-    (n) => +document.querySelector('canvas').dataset.frame === n,
+    (n) => +document.querySelector('canvas.hero-sequence').dataset.frame === n,
     lastFrame,
   )
-  const end = await page.locator('canvas').evaluate((el) => el.toDataURL())
+  const end = await page.locator('canvas.hero-sequence').evaluate((el) => el.toDataURL())
   assert.notEqual(first, end, 'Camera must change the actual rendered frame')
   await page.waitForTimeout(650)
   await page.screenshot({ path: `${output}/${name}-arrival.png` })
@@ -117,9 +117,9 @@ for (const [name, viewport, lastFrame] of [
     'Navigation returns after leaving the hero, including large scroll jumps',
   )
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
-  await page.waitForFunction(() => document.querySelector('canvas').dataset.frame === '0')
+  await page.waitForFunction(() => document.querySelector('canvas.hero-sequence').dataset.frame === '0')
   assert.equal(
-    await page.locator('canvas').evaluate((el) => el.toDataURL()),
+    await page.locator('canvas.hero-sequence').evaluate((el) => el.toDataURL()),
     first,
     'Reverse scroll returns to the first camera position',
   )
@@ -148,7 +148,7 @@ for (const [name, viewport, lastFrame] of [
   )
   await page.getByRole('button', { name: 'Animation ausschalten' }).click()
   assert.equal(await page.locator('.cinematic-stage').getAttribute('data-motion'), 'false')
-  assert.equal(await page.locator('canvas').getAttribute('data-ready'), null)
+  assert.equal(await page.locator('canvas.hero-sequence').getAttribute('data-ready'), null)
   assert.equal(errors.length, 0, errors.join('\n'))
   results.push({
     name,

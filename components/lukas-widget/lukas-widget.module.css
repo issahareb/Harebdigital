@@ -225,3 +225,16 @@
   .launcher { transition: none; }
   .launcher:hover { transform: none; }
 }
+
+/* Keep the full label at the opening. Leave more space for reading below it. */
+@media (max-width: 600px) {
+  :global(body:has(.site-header[data-floating])) .launcher {
+    width: 52px;
+    min-height: 52px;
+    padding: 7px;
+    justify-content: center;
+  }
+  :global(body:has(.site-header[data-floating])) .launcher > :is([data-chat-launcher-label], svg) {
+    display: none;
+  }
+}
