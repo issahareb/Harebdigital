@@ -12,23 +12,9 @@ try {
     })
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
-    // Simulate device speech so this works on CI machines without installed voices.
-    await page.addInitScript(() => {
-      Object.defineProperty(window, 'SpeechSynthesisUtterance', {
-        configurable: true, value: class { constructor(text) { this.text = text } },
-      })
-      Object.defineProperty(window, 'speechSynthesis', {
-        configurable: true,
-        value: {
-          getVoices: () => [{ lang: 'de-DE', localService: true }],
-          speak(sample) {
-            window.sample = sample
-            sample.onstart()
-            sample.onboundary({ name: 'word', charIndex: 0 })
-          },
-          cancel() { window.sample = null },
-        },
-      })
+    const requested = []
+    page.on('request', request => {
+      if (request.url().includes('/audio/lukas/')) requested.push(request.url())
     })
     await page.goto(base, { waitUntil: 'networkidle' })
     await page.getByRole('button', { name: 'Alle ablehnen' }).click()
@@ -51,23 +37,28 @@ try {
     await page.locator('.voice-topics').getByRole('button', { name: 'Termin', exact: true }).click()
     await page.locator('.voice-topics button[aria-pressed=true]').filter({ hasText: 'Termin' }).waitFor()
     const play = page.locator('.voice-play')
+    assert.equal(requested.length, 0, 'No audio before the visitor presses play')
     await play.click()
     await page.locator('.voice-console[data-speaking=true]').waitFor({ timeout: 5000 })
-    assert.match(await page.evaluate(() => window.sample.text), /Termin/)
-    assert.equal(await page.locator('.voice-console').getAttribute('data-speaking'), 'true')
+    assert.match(requested[0], /\/audio\/lukas\/de-appointment-v1\.mp3$/)
     if (width === 320) assert.equal(await page.locator('.voice-wave i').first().evaluate(el => el.getAnimations().length), 0)
     await play.click()
-    assert.equal(await page.evaluate(() => window.sample), null)
-    await page.evaluate(() => { delete window.speechSynthesis })
+    await page.locator('.voice-console[data-speaking=false]').waitFor()
+    await page.locator('.voice-topics button').last().click()
+    await page.route('**/audio/lukas/de-quote-v1.mp3', route => route.abort())
     await play.click()
-    await page.locator('.voice-console [role=status]').waitFor()
+    await page.locator('.voice-console [role=status]').waitFor({ timeout: 5000 })
     assert.match(await page.locator('.voice-copy a').getAttribute('href'), /^tel:/)
-    await page.locator('.footer-brand-frame img').evaluate(async image => {
-      image.scrollIntoView({ behavior: 'instant' })
-      await image.decode()
-    })
+    await page.unroute('**/audio/lukas/de-quote-v1.mp3')
+    const footer = page.locator('.footer-brand-frame img')
+    await footer.scrollIntoViewIfNeeded()
+    await page.waitForFunction(() => {
+      const image = document.querySelector('.footer-brand-frame img')
+      return image.complete && image.naturalWidth > 0
+    }, null, { timeout: 10000 })
+    await footer.evaluate(image => image.decode())
     assert.deepEqual(errors, [])
-    console.log(`PASS ${width}px: project order, floating navigation, service, speech events and fallback, footer`)
+    console.log(`PASS ${width}px: project order, floating navigation, service, MP3 playback and error handling, footer`)
     await page.close()
   }
 } finally {
