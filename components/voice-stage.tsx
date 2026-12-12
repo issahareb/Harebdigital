@@ -3,12 +3,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { Phone, Play, Square } from 'lucide-react'
 import type { HdLang } from '@/lib/hd-texte'
+import { phoneSamples } from '@/lib/phone-samples'
 import { marke } from '@/lib/marke'
 import { LukasAvatar } from './lukas-widget/lukas-avatar'
 
 const copy = {
   de: {
-    title: 'KI am Telefon', intro: 'Wie würde dein Assistent am Telefon antworten? Wähle ein Anliegen und hör dir eine Beispielantwort an.',
+    title: 'KI am Telefon', intro: 'Wähle ein Anliegen und hör dir an, wie L.U.K.A.S. am Telefon antwortet.',
     topics: ['Rückruf', 'Termin', 'Angebot'],
     examples: [
       'Gerne richte ich einen Rückruf aus. Unter welcher Nummer und zu welcher Uhrzeit erreichen wir dich am besten?',
@@ -16,11 +17,11 @@ const copy = {
       'Erzähl mir kurz von deinem Unternehmen. Was sollen deine Kunden auf deiner neuen Website machen können?',
     ],
     play: 'Beispiel anhören', stop: 'Stoppen', call: 'L.U.K.A.S. anrufen',
-    hint: 'Beispiel mit Gerätestimme. Die echte KI hörst du am Telefon. Es gelten die Telefonkosten deines Tarifs.',
-    silent: 'Keine passende Gerätestimme verfügbar. Du kannst die Antwort hier lesen.',
+    hint: 'KI-Hörbeispiele mit der Telefonstimme von L.U.K.A.S. Für Anrufe gilt dein Telefontarif.',
+    silent: 'Das Hörbeispiel konnte nicht abgespielt werden. Versuch es erneut oder ruf L.U.K.A.S. an.',
   },
   en: {
-    title: 'AI phone assistant', intro: 'How would your assistant answer the phone? Choose a topic to hear a sample reply.',
+    title: 'AI phone assistant', intro: 'Choose a topic to hear how L.U.K.A.S. answers the phone.',
     topics: ['Callback', 'Appointment', 'Quote'],
     examples: [
       'I can request a callback for you. What number should we call and when would be a good time?',
@@ -28,11 +29,11 @@ const copy = {
       'Tell me a little about your business. What should customers be able to do on your new website?',
     ],
     play: 'Listen to sample', stop: 'Stop', call: 'Call L.U.K.A.S.',
-    hint: 'Sample read by your device. Call to hear the actual AI assistant. Your usual call charges apply.',
-    silent: 'No matching device voice available. You can read the reply here.',
+    hint: 'AI samples use the L.U.K.A.S. phone voice. Your usual call charges apply to calls.',
+    silent: 'Audio unavailable. Try again or call L.U.K.A.S.',
   },
   es: {
-    title: 'Asistente telefónico con IA', intro: '¿Cómo atendería las llamadas tu asistente? Elige un tema para escuchar una respuesta de ejemplo.',
+    title: 'Asistente telefónico con IA', intro: 'Elige un tema y escucha cómo responde L.U.K.A.S. al teléfono.',
     topics: ['Devolver llamada', 'Cita', 'Presupuesto'],
     examples: [
       'Puedo pedir que te llamen. ¿Qué número y qué hora te vienen mejor?',
@@ -40,8 +41,8 @@ const copy = {
       'Cuéntame un poco sobre tu empresa. ¿Qué te gustaría que pudieran hacer tus clientes en tu nueva web?',
     ],
     play: 'Escuchar ejemplo', stop: 'Parar', call: 'Llamar a L.U.K.A.S.',
-    hint: 'Ejemplo con la voz del dispositivo. Llama para oír al asistente de IA real. Se aplican las tarifas de tu operador.',
-    silent: 'No hay una voz compatible. Puedes leer aquí la respuesta.',
+    hint: 'Ejemplos de IA con la voz telefónica de L.U.K.A.S. Las llamadas se cobran según tu tarifa.',
+    silent: 'Audio no disponible. Inténtalo de nuevo o llama a L.U.K.A.S.',
   },
 }
 
@@ -49,16 +50,36 @@ export function VoiceStage({ lang }: { lang: HdLang }) {
   const t = copy[lang]
   const [topic, setTopic] = useState(0)
   const [state, setState] = useState<'idle' | 'starting' | 'playing' | 'silent'>('idle')
-  const wave = useRef<HTMLDivElement>(null)
-  const current = useRef<SpeechSynthesisUtterance | null>(null)
+  const current = useRef<HTMLAudioElement | null>(null)
   const watchdog = useRef<number | undefined>(undefined)
   const busy = state === 'starting' || state === 'playing'
+  const clip = phoneSamples[lang][topic]
+  const wave = useRef<HTMLDivElement>(null)
+
+  // Follow the recorded volume without routing iOS playback through Web Audio.
+  useEffect(() => {
+    const audio = current.current
+    const bars = wave.current
+    if (!audio || !bars || state !== 'playing' || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const update = () => {
+      const level = parseInt(clip.levels[Math.floor(audio.currentTime * 25)] ?? '0', 16)
+      bars.style.setProperty('--pulse', String(.18 + level / 15))
+    }
+    const timer = window.setInterval(update, 40)
+    return () => {
+      window.clearInterval(timer)
+      bars.style.removeProperty('--pulse')
+    }
+  }, [clip, state])
 
   function stop() {
     window.clearTimeout(watchdog.current)
-    if (current.current) {
-      current.current = null
-      window.speechSynthesis.cancel()
+    const audio = current.current
+    current.current = null
+    if (audio) {
+      audio.pause()
+      audio.removeAttribute('src')
+      audio.load()
     }
     setState('idle')
   }
@@ -70,45 +91,36 @@ export function VoiceStage({ lang }: { lang: HdLang }) {
       document.removeEventListener('visibilitychange', onHide)
       stop()
     }
-  }, [])
+  }, [lang])
 
   function play() {
-    if (busy) return stop()
-    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return setState('silent')
-    const synth = window.speechSynthesis
-    const voices = synth.getVoices()
-    const voice = voices.find(v => v.localService && v.lang.toLowerCase().startsWith(lang))
-    if (voices.length && !voice) return setState('silent')
-    const sample = new SpeechSynthesisUtterance(t.examples[topic])
-    sample.lang = voice?.lang ?? { de: 'de-DE', en: 'en-GB', es: 'es-ES' }[lang]
-    if (voice) sample.voice = voice
-    current.current = sample
-    setState('starting')
+    if (current.current) return stop()
+
+    // Start synchronously from the tap for iOS. Never fall back to a device voice.
+    const audio = new Audio()
+    current.current = audio
     const failed = () => {
-      if (current.current !== sample) return
+      if (current.current !== audio) return
       stop()
       setState('silent')
     }
-    watchdog.current = window.setTimeout(failed, 5000)
-    sample.onstart = () => {
-      if (current.current !== sample) return
+    const waiting = () => {
+      if (current.current !== audio) return
+      window.clearTimeout(watchdog.current)
+      watchdog.current = window.setTimeout(failed, 12000)
+      setState('starting')
+    }
+    audio.onwaiting = waiting
+    audio.onplaying = () => {
+      if (current.current !== audio) return
       window.clearTimeout(watchdog.current)
       setState('playing')
     }
-    // Word boundaries modulate the pulse where supported, never access a microphone.
-    sample.onboundary = event => {
-      if (current.current !== sample || event.name !== 'word') return
-      const length = sample.text.slice(event.charIndex).split(/\s/, 1)[0].length
-      wave.current?.style.setProperty('--pulse', String(Math.min(1, .52 + length / 15)))
-    }
-    sample.onend = () => {
-      if (current.current !== sample) return
-      window.clearTimeout(watchdog.current)
-      current.current = null
-      setState('idle')
-    }
-    sample.onerror = failed
-    try { synth.speak(sample) } catch { failed() }
+    audio.onpause = audio.onended = () => { if (current.current === audio) stop() }
+    audio.onerror = failed
+    waiting()
+    audio.src = clip.src
+    void audio.play().catch(failed)
   }
 
   return (

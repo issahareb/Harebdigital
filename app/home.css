@@ -514,8 +514,9 @@
 .voice-wave i { flex: 1; background: var(--accent); border-radius: 6px; transform: scaleY(.5); }
 .voice-console > p { font-size: clamp(18px, 1.8vw, 28px); letter-spacing: -.026em; line-height: 1.44; min-height: 5.76em; }
 @media (prefers-reduced-motion: no-preference) {
+  .voice-console[data-speaking=true] .voice-wave { transform: scaleY(var(--pulse, 1)); transition: transform 70ms linear; }
   .voice-console[data-speaking=true] .voice-wave i { animation-name: voice-pulse; animation-duration: .42s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; }
-  @keyframes voice-pulse { from { transform: scaleY(.15); } to { transform: scaleY(var(--pulse,1)); } }
+  @keyframes voice-pulse { from { transform: scaleY(.15); } to { transform: scaleY(1); } }
 }
 @media (max-width: 800px) {
   .voice-stage { grid-template-columns: minmax(0, 1fr); }
