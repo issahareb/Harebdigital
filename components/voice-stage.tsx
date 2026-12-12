@@ -10,11 +10,12 @@ import { LukasAvatar } from './lukas-widget/lukas-avatar'
 const copy = {
   de: {
     title: 'KI am Telefon', intro: 'Wähle ein Anliegen und hör dir an, wie L.U.K.A.S. am Telefon antwortet.',
-    topics: ['Rückruf', 'Termin', 'Angebot'],
+    topics: ['Rückruf', 'Termin', 'Angebot', 'Humor'],
     examples: [
       'Gerne richte ich einen Rückruf aus. Unter welcher Nummer und zu welcher Uhrzeit erreichen wir dich am besten?',
       'Für welchen Tag möchtest du einen Termin anfragen? Ich nehme deinen Wunsch auf und gebe ihn direkt weiter.',
       'Erzähl mir kurz von deinem Unternehmen. Was sollen deine Kunden auf deiner neuen Website machen können?',
+      'Acht Uhr ist noch mitten in der Nacht? (lacht) Okay, versteh ich. Hm, einen Moment … (summt) Ah, hier! Donnerstag um halb elf. Passt dir das?',
     ],
     play: 'Beispiel anhören', stop: 'Stoppen', call: 'L.U.K.A.S. anrufen',
     hint: 'KI-Hörbeispiele mit der Telefonstimme von L.U.K.A.S. Für Anrufe gilt dein Telefontarif.',
@@ -22,11 +23,12 @@ const copy = {
   },
   en: {
     title: 'AI phone assistant', intro: 'Choose a topic to hear how L.U.K.A.S. answers the phone.',
-    topics: ['Callback', 'Appointment', 'Quote'],
+    topics: ['Callback', 'Appointment', 'Quote', 'Humor'],
     examples: [
       'I can request a callback for you. What number should we call and when would be a good time?',
       'Which day would you like to come in? I can pass on your preferred date to the team.',
       'Tell me a little about your business. What should customers be able to do on your new website?',
+      '(laughs) Eight is still the middle of the night? Fair enough. Hmm, one moment … (hums) Ah, here we go. How about Thursday at ten thirty?',
     ],
     play: 'Listen to sample', stop: 'Stop', call: 'Call L.U.K.A.S.',
     hint: 'AI samples use the L.U.K.A.S. phone voice. Your usual call charges apply to calls.',
@@ -34,11 +36,12 @@ const copy = {
   },
   es: {
     title: 'Asistente telefónico con IA', intro: 'Elige un tema y escucha cómo responde L.U.K.A.S. al teléfono.',
-    topics: ['Devolver llamada', 'Cita', 'Presupuesto'],
+    topics: ['Devolver llamada', 'Cita', 'Presupuesto', 'Humor'],
     examples: [
       'Puedo pedir que te llamen. ¿Qué número y qué hora te vienen mejor?',
       '¿Para qué día quieres solicitar la cita? Tomo nota de tu preferencia y se la paso al equipo.',
       'Cuéntame un poco sobre tu empresa. ¿Qué te gustaría que pudieran hacer tus clientes en tu nueva web?',
+      '(se ríe) ¿A las ocho todavía es de noche? Vale, te entiendo. Mmm, un momento … (tararea) ¡Ah, aquí! ¿Qué tal el jueves a las diez y media?',
     ],
     play: 'Escuchar ejemplo', stop: 'Parar', call: 'Llamar a L.U.K.A.S.',
     hint: 'Ejemplos de IA con la voz telefónica de L.U.K.A.S. Las llamadas se cobran según tu tarifa.',
