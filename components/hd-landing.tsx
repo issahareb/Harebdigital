@@ -23,6 +23,7 @@ import { ProofBand } from './proof-band'
 import { AutoplayVideo } from './autoplay-video'
 import { TENSA_GATE_URL } from './tensa-case'
 import { VoiceStage } from './voice-stage'
+import { ProductFeature } from './lukas/product'
 import { ServiceObject } from './service-object'
 
 function Lines({ text }: { text: string }) {
@@ -46,7 +47,7 @@ export function HdLanding({ lang }: { lang: HdLang }) {
               headline: t.headline,
               kicker: t.kicker,
               intro: t.intro,
-              project: lang === 'de' ? 'Deine Idee besprechen' : lang === 'en' ? 'Discuss your idea' : 'Hablemos de tu idea',
+              project: t.project,
               scroll: t.scroll,
               motionOff: t.motionOff,
               motionOn: t.motionOn,
@@ -113,17 +114,7 @@ export function HdLanding({ lang }: { lang: HdLang }) {
                   </div>
                 </div>
               </article>
-              <article className="work-feature work-guardian" data-spotlight>
-                <div className="work-feature-visual" data-motion="media" data-parallax data-tilt="5">
-                  <Image src="/projekte/guardiangrid-login.jpg" alt="" width={1280} height={800} sizes="(max-width: 800px) 92vw, 61vw" className="work-feature-desktop" />
-                </div>
-                <div className="work-feature-copy" data-motion="fade">
-                  <span className="project-index" aria-hidden>03 / 03</span>
-                  <h3>GuardianGrid</h3>
-                  <span className="project-status">{h.work.guardian.meta}</span>
-                  <p>{original.arbeiten.projekte[0].text}</p>
-                </div>
-              </article>
+              <ProductFeature lang={lang} />
             </section>
           </Glide>
 
@@ -133,7 +124,7 @@ export function HdLanding({ lang }: { lang: HdLang }) {
               <br />
               <ScrollAccent text={t.approach[1]} />
             </h2>
-            <p data-motion="fade">{lang === 'de' ? 'Zeig, was dich ausmacht. Schaffe Vertrauen. Mach den nächsten Schritt einfach. Genau dafür entwickle ich deine Website.' : t.approachText}</p>
+            <p data-motion="fade">{t.approachText}</p>
           </section>
 
           <Marquee lang={lang} />

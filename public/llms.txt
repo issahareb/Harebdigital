@@ -1,6 +1,6 @@
 # Hareb Digital
 
-> Hareb Digital entwickelt individuelle Websites, Webanwendungen, KI-Agenten und Software. Weitere Leistungen sind SEO und Automatisierung. Kontakt: kontakt@hareb.digital.
+> Hareb Digital ist die inhabergeführte Webagentur von Issa Hareb in Essen. Das Angebot umfasst Websites, Onlineshops, Webanwendungen, SEO und Automatisierung.
 
 ## Preise
 
@@ -20,10 +20,18 @@ Weitere Korrekturrunden, Buchungsfunktionen, Verwaltungsbereiche, Schnittstellen
 - [Social Media Marketing](https://hareb.digital/leistungen/social-media-marketing/): Inhalte und Kurzvideos für Unternehmen.
 - [Motion Design und Werbevideos](https://hareb.digital/leistungen/motion-design/): Animationen und Videos für Websites und Social Media.
 
+## L.U.K.A.S.
+
+- [L.U.K.A.S.](https://hareb.digital/lukas/) ist ein KI-Assistent von Issa Hareb für betriebliche Abläufe mit geregelten Freigaben.
+- [Pilotprojekt besprechen](https://hareb.digital/kontakt/?leistung=lukas-pilot)
+- [Technische Zusammenarbeit](https://hareb.digital/kontakt/?leistung=technologie)
+- [L.U.K.A.S. in English](https://hareb.digital/en/lukas/)
+- [L.U.K.A.S. en español](https://hareb.digital/es/lukas/)
+
 ## Projekte
 
 - [Taxi B&B Essen](https://hareb.digital/projekte/taxi-bb-essen/): Kundenwebsite mit Online-Fahrtanfragen und Verwaltung.
-- [TENSA](https://hareb.digital/projekte/tensa/): Einblick in die laufende Entwicklung einer Launch-Seite und eines Onlineshops.
+- [TENSA](https://hareb.digital/projekte/tensa/): Die Launch-Seite ist veröffentlicht. Der Onlineshop ist im Aufbau.
 
 ## Unternehmen und Kontakt
 

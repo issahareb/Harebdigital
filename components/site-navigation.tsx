@@ -69,10 +69,11 @@ export function SiteNavigation({ lang, copy: t }: {
 
   const links = [
     { href: `${home}#arbeiten`, label: t.nav[0] },
-    { href: `${home}#leistungen`, label: t.nav[1] },
+    { href: `${home}#leistungen`, label: t.nav[1], services: true },
+    { href: localizedPath(lang, '/lukas/'), label: 'L.U.K.A.S.' },
     { href: `${home}#zusammenarbeit`, label: lang === 'de' ? 'Zusammenarbeit' : lang === 'en' ? 'How we work' : 'Colaboración' },
-    { href: localizedPath(lang, '/kontakt/'), label: t.project },
   ]
+  const contact = { href: localizedPath(lang, '/kontakt/'), label: t.project }
   const unlock = () => {
     if (scrollLocked.current) {
       document.documentElement.style.overflow = previousOverflow.current
@@ -151,13 +152,13 @@ export function SiteNavigation({ lang, copy: t }: {
     <header ref={header} data-track-section="site-navigation-header-2" className="site-header">
       <Link data-track-id="site-navigation-link-3" href={home} className="brand-link" aria-label={`hareb digital. · ${t.home}`}><Wordmark /><span className="sr-only">{t.home}</span></Link>
       <nav className="desktop-nav" aria-label={lang === 'de' ? 'Hauptnavigation' : lang === 'es' ? 'Navegación principal' : 'Main navigation'}>
-        {links.slice(0, 3).map((link, i) => lang === 'de' && i === 1 ? <details className="service-menu" key={link.href} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node)) event.currentTarget.open = false }} onKeyDown={event => { if (event.key === 'Escape') { event.currentTarget.open = false; event.currentTarget.querySelector('summary')?.focus() } }}>
+        {links.map(link => lang === 'de' && link.services ? <details className="service-menu" key={link.href} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node)) event.currentTarget.open = false }} onKeyDown={event => { if (event.key === 'Escape') { event.currentTarget.open = false; event.currentTarget.querySelector('summary')?.focus() } }}>
           <summary onPointerEnter={warmGlass} onFocus={warmGlass}>{link.label}<ChevronDown size={12} aria-hidden /></summary><div className="service-menu-groups" data-glass-host=""><GlassSlot kind="popup" />{SERVICE_GROUPS.map(group => <div key={group.href} className="service-menu-group"><Link className="service-menu-group-title" href={group.href} onClick={event => { const menu = event.currentTarget.closest('details'); if (menu) menu.open = false }}>{group.label}</Link>{group.links.map(service => <Link key={service.href} href={service.href} transitionTypes={['nav-forward']} onClick={event => { const menu = event.currentTarget.closest('details'); if (menu) menu.open = false }}>{service.label}</Link>)}</div>)}</div>
-        </details> : <Link data-track-id="site-navigation-link-4" key={link.href} href={link.href}>{link.label}</Link>)}
+        </details> : <Link data-track-id="site-navigation-link-4" key={link.href} href={link.href} aria-current={pathname === link.href ? 'page' : undefined}>{link.label}</Link>)}
       </nav>
       <div className="header-actions">
         {languages()}
-        <Link data-track-id="site-navigation-link-5" data-magnetic data-fill prefetch={false} href={localizedPath(lang, '/kontakt/')} className="header-cta"><RollText>{t.project}</RollText><span className="cta-arrow"><ArrowUpRight size={15} aria-hidden /></span></Link>
+        <Link data-track-id="site-navigation-link-5" data-magnetic data-fill prefetch={false} href={contact.href} className="header-cta"><RollText>{t.project}</RollText><span className="cta-arrow"><ArrowUpRight size={15} aria-hidden /></span></Link>
         <button data-track-id="site-navigation-button-6" ref={toggle} type="button" className="menu-toggle lg-press" data-glass-host="" aria-label={t.menu}
           aria-controls="navigation-dialog" aria-haspopup="dialog" aria-expanded={open} onClick={openMenu} onPointerEnter={warmGlass}><GlassSlot kind="button" live /><MenuGlyph /></button>
       </div>
@@ -172,8 +173,8 @@ export function SiteNavigation({ lang, copy: t }: {
         <div className="menu-content">
           <div className="menu-main">
             <nav id="mobile-navigation" className="mobile-nav" aria-label={t.menu}>
-              {links.map((link, i) => (
-                <Link data-track-id="site-navigation-link-9" key={link.href} href={link.href} prefetch={false} onClick={() => closeMenu(true)} style={{ '--item': i } as React.CSSProperties}>
+              {[...links, contact].map((link, i) => (
+                <Link data-track-id="site-navigation-link-9" key={link.href} href={link.href} aria-current={pathname === link.href ? 'page' : undefined} prefetch={false} onClick={() => closeMenu(true)} style={{ '--item': i } as React.CSSProperties}>
                   <span className="menu-link-label">{link.label}</span><ArrowUpRight aria-hidden />
                 </Link>
               ))}

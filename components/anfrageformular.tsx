@@ -16,7 +16,7 @@ export function Anfrageformular({
   privacyPath,
 }: {
   f: HdTexte['kontakt']['formular']
-  services: { slug: string; titel: string }[]
+  services: { slug: string; titel: string; hinweis?: string }[]
   epost: string
   privacyPath: string
 }) {
@@ -44,7 +44,8 @@ export function Anfrageformular({
   const inFlight = useRef(false)
   const submission = useRef<{ body: string; id: string } | null>(null)
   const gewaehlt = services.find((l) => l.slug === leistung)
-  const fallback = `mailto:${epost}?subject=${encodeURIComponent(f.titel)}&body=${encodeURIComponent(
+  const subject = gewaehlt ? `${f.titel} · ${gewaehlt.titel}` : f.titel
+  const fallback = `mailto:${epost}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
     `${f.name}: ${name}\n${f.epost}: ${absender}\n${f.leistung} ${gewaehlt?.titel ?? ''}\n\n${nachricht}`,
   )}`
 
@@ -90,7 +91,7 @@ export function Anfrageformular({
   )
 
   return (
-    <form data-track-id="project-enquiry" onSubmit={absenden} className="mt-12 max-w-xl space-y-6" aria-busy={status === 'sending'}>
+    <form method="post" data-track-id="project-enquiry" onSubmit={absenden} className="mt-12 max-w-xl space-y-6" aria-busy={status === 'sending'}>
       <h2 data-motion="rise" className="font-display text-xl font-bold tracking-tight">{f.titel}</h2>
 
       <div hidden aria-hidden="true">
@@ -162,7 +163,7 @@ export function Anfrageformular({
           required
           minLength={10}
           maxLength={5000}
-          placeholder={f.nachrichtHinweis}
+          placeholder={gewaehlt?.hinweis ?? f.nachrichtHinweis}
           value={nachricht}
           onChange={(e) => setNachricht(e.target.value)}
           className="hd-feld"

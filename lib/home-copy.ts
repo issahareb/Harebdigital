@@ -1,7 +1,7 @@
 import type { HdLang } from './hd-texte'
 import { HOSTING_MONTHLY_PRICE, ONE_PAGER_PRICE, SHOP_PRICE, WEBSITE_PRICE } from './pricing'
 
-/* Texte der Startseite. Drei Leistungsbereiche, Arbeiten, Zusammenarbeit.
+/* Texte der Startseite. Drei Kernleistungen plus Content, Arbeiten, Zusammenarbeit.
    Formulierungen stammen weitgehend aus den bisherigen Texten. */
 
 export type HomeItem = { label: string; text: string; href?: string }
@@ -25,12 +25,12 @@ export function homeCopy(lang: HdLang) {
   if (lang === 'de') return {
     more: 'Mehr erfahren',
     less: 'Weniger anzeigen',
-    servicesIntro: 'für Unternehmen in Essen, Bonn und darüber hinaus. Dazu kommen Webanwendungen, Automatisierung und Inhalte für Social Media.',
+    servicesIntro: 'für Unternehmen in Essen, Bonn und darüber hinaus. Ich entwickle auch Software für deinen Betrieb und automatisiere Abläufe mit und ohne KI.',
     servicesLink: 'Webdesign und Webentwicklung',
     categories: [
       {
         id: 'websites',
-        title: 'Websites',
+        title: 'Websites & Shops',
         summary: 'Gestaltet, entwickelt und so aufgebaut, dass Google und KI-Suchen dein Angebot verstehen.',
         items: [
           { label: 'Webdesign & Entwicklung', text: 'Von der ersten Idee bis zur Veröffentlichung', href: '/leistungen/neue-website/' },
@@ -48,15 +48,24 @@ export function homeCopy(lang: HdLang) {
         demos: ['goal'],
       },
       {
+        id: 'anwendungen',
+        title: 'Webanwendungen',
+        summary: 'Deine eigene Software für Anfragen, Termine und interne Aufgaben.',
+        items: [
+          { label: 'Webanwendungen', text: 'Buchung, Verwaltung und Schnittstellen', href: '/leistungen/webanwendungen/' },
+        ],
+        lead: 'Wer darf welche Anfrage sehen und bearbeiten? Daran richte ich Formulare, Benutzerrollen und die Anbindung an deine bestehende Software aus.',
+        demos: [],
+      },
+      {
         id: 'ablaeufe',
-        title: 'Abläufe & Anwendungen',
-        summary: 'Anfragen, Termine und Anrufe kommen geordnet bei dir an.',
+        title: 'Automatisierung & KI',
+        summary: 'Wiederkehrende Aufgaben und Anrufe nach deinen Regeln bearbeiten.',
         items: [
           { label: 'Automatisierung', text: 'Weniger Routine. Mehr Freiraum.', href: '/leistungen/automatisierung/' },
-          { label: 'Webanwendungen', text: 'Buchung, Verwaltung und Schnittstellen', href: '/leistungen/webanwendungen/' },
           { label: 'KI-Telefonie', text: 'Deine KI nimmt ab, während du arbeitest', href: '/leistungen/ki-telefonie/' },
         ],
-        lead: 'Wenn eine Website mehr können soll als informieren: Ich plane Oberfläche, Programmierung und die Abläufe dahinter gemeinsam. Probier unten aus, wie ein Ablauf von selbst läuft und wie aus einer Auswahl ein geplanter Termin wird.',
+        lead: 'Wie aus einer Anfrage ein Termin wird, kannst du hier ausprobieren. Auch die Telefonstimme hörst du direkt auf der Seite.',
         demos: ['automation', 'booking', 'voice'],
       },
       {
@@ -78,11 +87,10 @@ export function homeCopy(lang: HdLang) {
       },
     ] as HomeCategory[],
     work: {
-      taxiText: 'Vom Fahrtwunsch zur geordneten Anfrage: Website, Buchung und Verwaltung greifen ineinander.',
+      taxiText: 'Fahrgäste fragen ihre Fahrt online an. Taxi B&B erhält eine E-Mail und bearbeitet die Anfrage im geschützten Bereich.',
       taxiCase: 'Umsetzung und Messwerte',
       taxiSite: 'taxibbessen.de besuchen',
-      tensa: { text: 'Issa Hareb (Hareb Digital) hat die Gate-Seite für die Modemarke TENSA gestaltet und entwickelt. Sie ist live. Der Onlineshop mit Kundenkonten, Produktvarianten und Checkout ist im Aufbau.', href: '/projekte/tensa/', tags: ['Onlineshop', 'Launch-Inszenierung', 'Kundenkonten'], case: 'TENSA-Projektbericht lesen', site: 'TENSA-Gate-Seite besuchen', video: 'Vorschauvideo der TENSA-Gate-Seite mit bewegtem Licht' },
-      guardian: { meta: 'Eigenes Produkt, in Entwicklung' },
+      tensa: { text: 'Für die Modemarke TENSA habe ich die Startseite zum ersten Drop gestaltet und entwickelt. Sie ist live. Der Onlineshop mit Kundenkonten, Produktvarianten und Checkout ist im Aufbau.', href: '/projekte/tensa/', tags: ['Onlineshop', 'Launch-Inszenierung', 'Kundenkonten'], case: 'TENSA-Projektbericht lesen', site: 'TENSA-Gate-Seite besuchen', video: 'Vorschauvideo der TENSA-Gate-Seite mit bewegtem Licht' },
     },
     together: {
       title: 'Klar im Ablauf.\nPersönlich im Kontakt.',
@@ -103,7 +111,7 @@ export function homeCopy(lang: HdLang) {
     categories: [
       {
         id: 'websites',
-        title: 'Websites',
+        title: 'Websites & Shops',
         summary: 'Designed, built and structured so Google and AI search understand what you offer.',
         items: [
           { label: 'Web design & development', text: 'From the first idea to launch', href: '/en/leistungen/neue-website/' },
@@ -121,15 +129,24 @@ export function homeCopy(lang: HdLang) {
         demos: [],
       },
       {
+        id: 'anwendungen',
+        title: 'Custom web apps',
+        summary: 'Software for your enquiries, appointments and day-to-day operations.',
+        items: [
+          { label: 'Web applications', text: 'Booking, administration and integrations · In German', href: '/leistungen/webanwendungen/' },
+        ],
+        lead: 'I design forms, access rights and integrations around the people who actually handle each request.',
+        demos: [],
+      },
+      {
         id: 'ablaeufe',
-        title: 'Workflows & applications',
-        summary: 'Enquiries, bookings and calls arrive in order.',
+        title: 'Automation & AI',
+        summary: 'Handle recurring tasks and calls according to your rules.',
         items: [
           { label: 'Automation', text: 'Less routine. More room to grow.', href: '/en/leistungen/automatisierung/' },
-          { label: 'Web applications', text: 'Booking, administration and integrations' },
-          { label: 'AI phone assistant', text: 'Your AI answers while you work', href: '/en/zusammenarbeit/#ki-telefonie' },
+          { label: 'AI phone assistant', text: 'Your AI answers while you work', href: '/en/lukas/#lukas' },
         ],
-        lead: 'When a website needs to do more than inform: I plan the interface, the code and the workflow behind it together.',
+        lead: 'Decide when a call can be handled automatically and when a person takes over. Listen to the phone assistant below.',
         demos: ['voice'],
       },
       {
@@ -150,11 +167,10 @@ export function homeCopy(lang: HdLang) {
       },
     ] as HomeCategory[],
     work: {
-      taxiText: 'From ride request to an organised booking: website, booking and administration work together.',
+      taxiText: 'Passengers request a ride online. Taxi B&B receives an email and handles the request in a private dashboard.',
       taxiCase: '',
       taxiSite: 'Visit taxibbessen.de',
-      tensa: { text: 'Issa Hareb (Hareb Digital) designed and built the live launch page for fashion label TENSA. The online shop, with customer accounts, product variants and checkout, is in development.', href: '/projekte/tensa/', tags: ['Online shop', 'Launch experience', 'Customer accounts'], case: 'Read the TENSA case study (German)', site: 'Visit the TENSA launch page', video: 'Preview video of the TENSA launch page with moving light' },
-      guardian: { meta: 'Own product, in development' },
+      tensa: { text: 'I designed and built the live launch page for fashion label TENSA. The online shop, with customer accounts, product variants and checkout, is in development.', href: '/projekte/tensa/', tags: ['Online shop', 'Launch experience', 'Customer accounts'], case: 'Read the TENSA case study (German)', site: 'Visit the TENSA launch page', video: 'Preview video of the TENSA launch page with moving light' },
     },
     together: {
       title: 'A clear process.\nPersonal contact.',
@@ -175,7 +191,7 @@ export function homeCopy(lang: HdLang) {
     categories: [
       {
         id: 'websites',
-        title: 'Webs',
+        title: 'Webs y tiendas',
         summary: 'Diseñadas, desarrolladas y estructuradas para que Google y la búsqueda con IA entiendan tu oferta.',
         items: [
           { label: 'Diseño y desarrollo web', text: 'De la primera idea al lanzamiento', href: '/es/leistungen/neue-website/' },
@@ -193,15 +209,24 @@ export function homeCopy(lang: HdLang) {
         demos: [],
       },
       {
+        id: 'anwendungen',
+        title: 'Aplicaciones web',
+        summary: 'Software a medida para consultas, citas y tareas internas.',
+        items: [
+          { label: 'Aplicaciones web', text: 'Reservas, gestión e integraciones · En alemán', href: '/leistungen/webanwendungen/' },
+        ],
+        lead: 'Diseño los formularios, permisos e integraciones en función de quién puede consultar y tramitar cada solicitud.',
+        demos: [],
+      },
+      {
         id: 'ablaeufe',
-        title: 'Procesos y aplicaciones',
-        summary: 'Consultas, citas y llamadas llegan ordenadas.',
+        title: 'Automatización e IA',
+        summary: 'Gestiona tareas recurrentes y llamadas según tus reglas.',
         items: [
           { label: 'Automatización', text: 'Menos rutina. Más libertad.', href: '/es/leistungen/automatisierung/' },
-          { label: 'Aplicaciones web', text: 'Reservas, gestión e integraciones' },
-          { label: 'Teléfono con IA', text: 'Tu IA atiende mientras trabajas', href: '/es/zusammenarbeit/#ki-telefonie' },
+          { label: 'Teléfono con IA', text: 'Tu IA atiende mientras trabajas', href: '/es/lukas/#lukas' },
         ],
-        lead: 'Cuando una web debe hacer algo más que informar: planifico la interfaz, el código y el proceso que hay detrás.',
+        lead: 'Tú decides qué llamadas se pueden atender automáticamente y cuándo debe intervenir una persona. Escucha al asistente a continuación.',
         demos: ['voice'],
       },
       {
@@ -222,11 +247,10 @@ export function homeCopy(lang: HdLang) {
       },
     ] as HomeCategory[],
     work: {
-      taxiText: 'De la solicitud de viaje a una reserva ordenada: web, reservas y gestión funcionan juntas.',
+      taxiText: 'Los pasajeros solicitan un viaje por internet. Taxi B&B recibe un correo y gestiona la solicitud en un panel privado.',
       taxiCase: '',
       taxiSite: 'Visitar taxibbessen.de',
-      tensa: { text: 'Issa Hareb (Hareb Digital) diseñó y desarrolló la página de prelanzamiento de la marca de moda TENSA, que ya está en línea. La tienda, con cuentas, variantes de producto y proceso de compra, está en desarrollo.', href: '/projekte/tensa/', tags: ['Tienda online', 'Prelanzamiento', 'Cuentas de cliente'], case: 'Leer el caso de TENSA (en alemán)', site: 'Visitar el prelanzamiento de TENSA', video: 'Vídeo de la página de prelanzamiento de TENSA con luz en movimiento' },
-      guardian: { meta: 'Producto propio, en desarrollo' },
+      tensa: { text: 'Diseñé y desarrollé la página de prelanzamiento de la marca de moda TENSA, que ya está en línea. La tienda, con cuentas, variantes de producto y proceso de compra, está en desarrollo.', href: '/projekte/tensa/', tags: ['Tienda online', 'Prelanzamiento', 'Cuentas de cliente'], case: 'Leer el caso de TENSA (en alemán)', site: 'Visitar el prelanzamiento de TENSA', video: 'Vídeo de la página de prelanzamiento de TENSA con luz en movimiento' },
     },
     together: {
       title: 'Un proceso claro.\nContacto directo.',

@@ -10,6 +10,22 @@ import { DOMAIN, marke } from '@/lib/marke'
 import { JsonLd, ORGANIZATION_ID } from './studio-schema'
 import { pageMetadata } from '@/lib/seo'
 
+// Contact topics only. These aren't service pages and must stay out of the sitemap.
+const contactTopics = {
+  de: [
+    { slug: 'lukas-pilot', titel: 'L.U.K.A.S.-Pilot', hinweis: 'Welchen Ablauf möchtest du mit L.U.K.A.S. testen? Woran würdest du erkennen, dass der Pilot erfolgreich war?' },
+    { slug: 'technologie', titel: 'Technische Zusammenarbeit', hinweis: 'Welche Plattform möchtest du mit L.U.K.A.S. verbinden? Was soll die Integration für unsere gemeinsamen Kunden ermöglichen?' },
+  ],
+  en: [
+    { slug: 'lukas-pilot', titel: 'L.U.K.A.S. pilot', hinweis: 'Which workflow would you like to test with L.U.K.A.S.? What would a successful pilot look like for you?' },
+    { slug: 'technologie', titel: 'Technology partnership', hinweis: 'Which platform would you like to connect to L.U.K.A.S.? What would our customers be able to do with the integration?' },
+  ],
+  es: [
+    { slug: 'lukas-pilot', titel: 'Piloto de L.U.K.A.S.', hinweis: '¿Qué proceso te gustaría probar con L.U.K.A.S.? ¿Qué resultado esperas obtener en la prueba piloto?' },
+    { slug: 'technologie', titel: 'Colaboración tecnológica', hinweis: '¿Qué plataforma te gustaría conectar con L.U.K.A.S.? ¿Qué podrían hacer nuestros clientes en común con esta integración?' },
+  ],
+}
+
 export function contactMetadata(lang: HdLang) {
   return pageMetadata(
     lang,
@@ -43,10 +59,11 @@ export function ContactPage({ lang }: { lang: HdLang }) {
           >
             <Anfrageformular
               f={t.formular}
-              services={[...HD_TEXTE[lang].leistungen.punkte.map(({ slug, titel }) => ({
-                slug,
-                titel,
-              })), ...(lang === 'de' ? ADDITIONAL_SERVICES.map(s => ({slug:s.slug,titel:s.title})) : [])]}
+              services={[
+                ...HD_TEXTE[lang].leistungen.punkte.map(({ slug, titel }) => ({ slug, titel })),
+                ...(lang === 'de' ? ADDITIONAL_SERVICES.map(s => ({ slug: s.slug, titel: s.title })) : []),
+                ...contactTopics[lang],
+              ]}
               epost={marke.kontaktEmail}
               privacyPath="/datenschutz/"
             />
