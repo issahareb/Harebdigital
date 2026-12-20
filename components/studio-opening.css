@@ -51,12 +51,12 @@
   height: 44px;
 }
 .home .cinematic-stage .scroll-cue svg { color: var(--accent); }
-body:has(main.home) button[aria-controls="lukas-chat"] {
-  inset-inline-end: max(42px, env(safe-area-inset-right));
-  bottom: max(39px, env(safe-area-inset-bottom));
+body:has(main.home) [data-chat-flight] {
+  --rest-x: max(42px, env(safe-area-inset-right));
+  --rest-y: max(39px, env(safe-area-inset-bottom));
 }
 @media (max-height: 740px), (max-width: 800px) {
-  body:has(main.home) button[aria-controls="lukas-chat"] { bottom: max(31px, env(safe-area-inset-bottom)); }
+  body:has(main.home) [data-chat-flight] { --rest-y: max(31px, env(safe-area-inset-bottom)); }
 }
 @media (min-height: 621px) {
   .home .cinematic-stage .cinematic-frame .hero-copy {
@@ -94,9 +94,11 @@ body:has(main.home) button[aria-controls="lukas-chat"] {
   .home .cinematic-stage .hero-actions .hero-example { gap: 3px; }
 }
 @media (max-width: 450px) {
+  body:has(main.home) [data-chat-flight] {
+    --rest-x: max(20px, env(safe-area-inset-right));
+    --rest-y: max(35px, env(safe-area-inset-bottom));
+  }
   body:has(main.home) button[aria-controls="lukas-chat"] {
-    inset-inline-end: max(20px, env(safe-area-inset-right));
-    bottom: max(35px, env(safe-area-inset-bottom));
     min-height: 46px;
     padding: 4px 10px 4px 5px;
     gap: 6px;

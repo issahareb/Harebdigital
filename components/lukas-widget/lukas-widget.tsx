@@ -131,13 +131,15 @@ export function LukasWidget({ lang }: { lang: HdLang }) {
 
   return (
     <div data-track-ignore>
-      <button type="button" ref={launcher} className={styles.launcher} aria-label={copy.open}
-        aria-haspopup="dialog" aria-controls="lukas-chat" aria-expanded={open}
-        onPointerEnter={warmUpChat} onFocus={warmUpChat} onClick={() => { warmUpChat(); setOpen(true) }}>
-        <LukasAvatar expression="happy" />
-        <span data-chat-launcher-label>L.U.K.A.S.</span>
-        <ArrowUpRight size={15} aria-hidden="true" />
-      </button>
+      <div className={styles.flight} data-chat-flight="">
+        <button type="button" ref={launcher} className={styles.launcher} aria-label={copy.open}
+          aria-haspopup="dialog" aria-controls="lukas-chat" aria-expanded={open}
+          onPointerEnter={warmUpChat} onFocus={warmUpChat} onClick={() => { warmUpChat(); setOpen(true) }}>
+          <LukasAvatar expression="happy" />
+          <span data-chat-launcher-label>L.U.K.A.S.</span>
+          <ArrowUpRight size={15} aria-hidden="true" />
+        </button>
+      </div>
 
       <dialog ref={dialog} id="lukas-chat" className={styles.dialog} aria-labelledby="lukas-chat-title"
         onCancel={event => { event.preventDefault(); closeWidget() }}

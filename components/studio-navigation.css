@@ -47,18 +47,31 @@ body:has(main) {
 body:has(main):has([aria-controls="lukas-chat"]) .site-header[data-floating] {
   padding-right: calc(var(--studio-edge) + var(--studio-dock) + 10px);
 }
+body:has(.site-header[data-floating]) [data-chat-flight] {
+  transform: translate3d(calc(var(--rest-x) - var(--studio-edge)), calc(-100% + (var(--studio-bar) + var(--studio-dock)) / 2), 0);
+}
 body:has(main):has(.site-header[data-floating]) button[aria-controls="lukas-chat"] {
-  top: calc((var(--studio-bar) - var(--studio-dock))/2);
-  bottom: auto;
-  inset-inline-end: var(--studio-edge);
-  width: var(--studio-dock);
+  --launcher-fold: .38s cubic-bezier(.36, 0, .35, 1);
+  --launcher-fade: .14s ease-out;
   min-height: var(--studio-dock);
-  height: var(--studio-dock);
-  padding: 0;
-  justify-content: center;
+  gap: 0;
+  padding: calc((var(--studio-dock) - 38px) / 2);
   box-shadow: 0 1px 5px #151a1128;
 }
-body:has(main):has(.site-header[data-floating]) button[aria-controls="lukas-chat"] > :is([data-chat-launcher-label], svg) { display:none; }
+body:has(main):has(.site-header[data-floating]) button[aria-controls="lukas-chat"] > :is([data-chat-launcher-label], svg) {
+  max-width: 0;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Make room before the avatar arrives. On return let it clear the menu first. */
+  body:has([aria-controls="lukas-chat"]) .site-header {
+    transition: padding-right .35s ease .19s;
+  }
+  body:has([aria-controls="lukas-chat"]) .site-header[data-floating] {
+    transition-delay: 0s;
+  }
+}
 
 @media (min-width: 1051px) and (max-width: 1280px) {
   header.site-header { gap: 12px; }

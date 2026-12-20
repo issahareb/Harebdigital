@@ -29,6 +29,8 @@ export function animateWidgetMorph(panel: HTMLDialogElement, launcher: HTMLButto
   const dx = x - from.left
   const dy = y - from.top
   const label = oldLabel.getBoundingClientRect()
+  // The compact launcher has no text to carry into the dialog.
+  const labelOpacity = label.width ? Number(getComputedStyle(oldLabel).opacity) : 0
   ghost.style.left = `${label.left + dx - to.left - panel.clientLeft}px`
   ghost.style.top = `${label.top + dy - to.top - panel.clientTop}px`
   ghost.style.height = `${label.height}px`
@@ -53,7 +55,7 @@ export function animateWidgetMorph(panel: HTMLDialogElement, launcher: HTMLButto
       { transform: 'translate(0px, 0px) scale(1)' },
     ], timing),
     ghost.animate([
-      { opacity: 1, transform: 'translateX(0px)', offset: 0 },
+      { opacity: labelOpacity, transform: 'translateX(0px)', offset: 0 },
       { opacity: 0, transform: 'translateX(-7px)', offset: .47 },
       { opacity: 0, transform: 'translateX(-7px)', offset: 1 },
     ], timing),
