@@ -42,9 +42,10 @@
 .site-header .navigation-dialog[data-open=true] { clip-path:inset(0 round 12px); transform:none; }
 .site-header .navigation-dialog::backdrop { background:#20211e70; backdrop-filter:blur(8px); }
 .navigation-dialog .menu-topbar { height:85px; padding:18px 6%; border-bottom:1px solid var(--line); }
-.navigation-dialog .menu-content { padding:clamp(22px,5vw,70px) 6%; position:relative; }
+/* Reserve space for the language switcher below the five links. */
+.navigation-dialog .menu-content { padding:clamp(22px,min(5vw,4svh),70px) 6%; position:relative; }
 .navigation-dialog .menu-main { position:relative; z-index:1; max-width:760px; }
-.navigation-dialog .mobile-nav a { font-size:clamp(32px,6vw,78px); padding:18px 0; border-bottom:1px solid var(--line); opacity:0; transform:translateY(22px); transition:transform .5s,opacity .4s,color .2s; }
+.navigation-dialog .mobile-nav a { font-size:clamp(32px,min(6vw,7svh),78px); padding:clamp(9px,1.3svh,18px) 0; border-bottom:1px solid var(--line); opacity:0; transform:translateY(22px); transition:transform .5s,opacity .4s,color .2s; }
 .navigation-dialog[data-open=true] .mobile-nav a { opacity:1; transform:none; transition-delay:calc(var(--item) * 65ms); }
 .navigation-dialog .mobile-nav a::before { content:'0' counter(menu-link); counter-increment:menu-link; font-size:11px; letter-spacing:0; color:var(--muted); margin-right:15px; }
 .navigation-dialog .mobile-nav { counter-reset:menu-link; }
@@ -56,7 +57,7 @@
 .menu-glyph i:nth-child(1) { width:20px; }.menu-glyph i:nth-child(2) { width:12px; }.menu-glyph i:nth-child(3) { width:17px; }
 .menu-toggle[aria-expanded=true] .menu-glyph i { width:20px; }
 @media(min-width:801px) { .header-actions > .menu-toggle { display:flex; } }
-@media(max-width:600px) { .site-header .navigation-dialog { inset:10px; width:calc(100vw - 20px); height:calc(100svh - 20px); } .navigation-dialog .menu-topbar { height:68px; } .navigation-dialog .mobile-nav a { font-size:36px; padding:20px 0; } .navigation-dialog .menu-content::after { width:28%; opacity:.25; } .navigation-dialog .mobile-service-menu nav { grid-template-columns:1fr; } }
+@media(max-width:600px) { .site-header .navigation-dialog { inset:10px; width:calc(100vw - 20px); height:calc(100svh - 20px); } .navigation-dialog .menu-topbar { height:68px; } .navigation-dialog .mobile-nav a { font-size:clamp(27px,8.5vw,36px); padding:clamp(11px,2.2svh,20px) 0; } .navigation-dialog .menu-content::after { width:28%; opacity:.25; } .navigation-dialog .mobile-service-menu nav { grid-template-columns:1fr; } }
 @media(prefers-reduced-motion:reduce) { .site-header .navigation-dialog,.navigation-dialog .mobile-nav a { transition:none; transform:none; clip-path:none; opacity:1; } }
 
 @media(min-width:801px) { .site-header .header-actions > .menu-toggle { display:flex; } }
@@ -91,3 +92,16 @@
 
 /* Keine Nummern vor den Menüpunkten: die Reihenfolge trägt keine Information. */
 .navigation-dialog .mobile-nav a::before { content: none; }
+
+/* Keep the product link in view between the compact menu and wide desktop. */
+@media (min-width: 1051px) and (max-width: 1220px) {
+  header.site-header { gap: 16px; }
+  .site-header .desktop-nav { gap: 16px; }
+  .site-header .header-actions { gap: 13px; }
+}
+.site-header .desktop-nav > a[aria-current='page'],
+.navigation-dialog .mobile-nav a[aria-current='page'] {
+  text-decoration: underline;
+  text-underline-offset: .4em;
+  text-decoration-color: var(--hd-accent);
+}

@@ -110,6 +110,11 @@ export function ServicePage({ lang, slug }: { lang: HdLang; slug: string }) {
       {lang === 'de' && (i === 1 || i === 2) && <ServiceDecisionDetails service={i === 1 ? 'relaunch' : 'automation'} />}
       {i === 3 && <SeoProof lang={lang} />}
       {i === 3 && <AiDiscovery lang={lang} />}
+      {slug === 'automatisierung' && (
+        <Link className="text-link" href={localizedPath(lang, '/lukas/')} data-track-id="automation-lukas">
+          {{de: 'Rückruf mit L.U.K.A.S. ausprobieren', en: 'Try a callback with L.U.K.A.S.', es: 'Probar una llamada con L.U.K.A.S.'}[lang]}
+        </Link>
+      )}
       {lang === 'de' && <LocalServices currentPath={`/leistungen/${slug}/`} />}
       <div className="mt-12 flex flex-wrap items-center gap-6">
         <Link

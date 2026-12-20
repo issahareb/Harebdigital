@@ -25,6 +25,7 @@ type HeroCopy = Pick<
 >
 
 const HERO_AVIF_SRCSET = '/studio/impulse/hero-768.avif 768w, /studio/impulse/hero-1280.avif 1280w, /studio/impulse/hero-1920.avif 1920w'
+const EXAMPLE_LABEL = { de: 'Beispiel ansehen', en: 'See an example', es: 'Ver ejemplo' }
 
 /** The page stays native-scrollable; an actual camera journey drives the frames. */
 /* Jedes Wort steigt beim Laden aus seiner eigenen Maske. Der Text steht
@@ -90,6 +91,10 @@ export function CinematicHero({ lang, copy: t }: { lang: HdLang; copy: HeroCopy 
               <RollText>{t.project}</RollText>
               <span className="cta-arrow"><ArrowUpRight size={18} aria-hidden /></span>
             </Link>
+            <a className="hero-example" href="#arbeiten" data-track-id="cinematic-hero-example">
+              <RollText>{EXAMPLE_LABEL[lang]}</RollText>
+              <ArrowDown size={16} aria-hidden />
+            </a>
           </div>
         </div>
         <div className="hero-artwork">

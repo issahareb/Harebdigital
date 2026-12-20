@@ -5,6 +5,7 @@ const origin = 'https://hareb.digital'
 const paths = [
   '/',
   '/kontakt/',
+  '/lukas/',
   '/zusammenarbeit/',
   '/leistungen/neue-website/',
   '/leistungen/website-ueberarbeiten/',
@@ -93,6 +94,31 @@ for (const lang of languages) {
       const href = decode(attr(tag, 'href'))
       if (href?.startsWith('/') && !href.startsWith('//'))
         internal.add(href.split('#')[0].split('?')[0] || '/')
+    }
+    if (path === '/' || path === '/lukas/') {
+      const product = at(lang, '/lukas/')
+      const anchors = (fragment) => [...fragment.matchAll(/<a\b[^>]*>/g)].map(([tag]) => decode(attr(tag, 'href')))
+      const navs = [...html.matchAll(/<nav\b[^>]*>(.*?)<\/nav>/gs)]
+      for (const name of ['desktop-nav', 'mobile-nav', 'footer-services']) {
+        const nav = navs.find(([markup]) => attr(markup, 'class')?.split(' ').includes(name))
+        assert(nav && anchors(nav[1]).includes(product), `${route}: ${name} links to ${product}`)
+      }
+      if (path === '/lukas/') {
+        const graph = schemas.flatMap((s) => s['@graph'] || [s])
+        assert(graph.some((s) => [s['@type']].flat().includes('SoftwareApplication')), `${route}: product schema`)
+        const switchers = navs.filter(([markup]) => attr(markup, 'class')?.includes('language-nav'))
+        assert.equal(switchers.length, 2, `${route}: desktop and mobile language links`)
+        for (const [, nav] of switchers) {
+          for (const code of languages) {
+            assert(anchors(nav).includes(at(code, path)), `${route}: translation link for ${code}`)
+          }
+        }
+        const destinations = anchors(html).filter(Boolean).map(href => new URL(href, origin))
+        for (const service of ['lukas-pilot', 'technologie']) {
+          assert(destinations.some(url => url.origin === origin && url.pathname === at(lang, '/kontakt/') &&
+            url.searchParams.get('leistung') === service), `${route}: localised contact for ${service}`)
+        }
+      }
     }
     if (path === '/') {
       const graph = schemas.flatMap((s) => s['@graph'] || [s])

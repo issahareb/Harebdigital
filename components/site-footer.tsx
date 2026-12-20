@@ -12,6 +12,10 @@ import { PrivacySettingsLink } from './privacy-settings-link'
 
 export function SiteFooter({ lang, compact = false }: { lang: HdLang; compact?: boolean }) {
   const t = STUDIO_COPY[lang]
+  const services = lang === 'de' ? SERVICE_LINKS : HD_TEXTE[lang].leistungen.punkte.map(({ slug, titel }) => ({
+    href: localizedPath(lang, `/leistungen/${slug}/`),
+    label: titel,
+  }))
   return (
     <footer data-track-section="site-footer-footer-1" className={`site-footer${compact ? ' site-footer--compact' : ''}`} data-spotlight>
       {!compact && (
@@ -49,10 +53,13 @@ export function SiteFooter({ lang, compact = false }: { lang: HdLang; compact?: 
           </span>
         </div>
       )}
-      {lang === 'de' && <nav className="footer-services wrap" aria-label="Unsere Leistungen">
-        <span className="eyebrow">Leistungen</span>
-        <div>{SERVICE_LINKS.map(service => <Link key={service.href} href={service.href}>{service.label}<ArrowUpRight size={14} aria-hidden /></Link>)}</div>
-      </nav>}
+      <nav className="footer-services wrap" aria-label={t.nav[1]}>
+        <span className="eyebrow">{t.nav[1]}</span>
+        <div>
+          {services.map(service => <Link key={service.href} href={service.href}>{service.label}<ArrowUpRight size={14} aria-hidden /></Link>)}
+          <Link href={localizedPath(lang, '/lukas/')} data-track-id="site-footer-lukas">L.U.K.A.S.<ArrowUpRight size={14} aria-hidden /></Link>
+        </div>
+      </nav>
       <div className="footer-bottom wrap">
         <p>
           © {new Date().getFullYear()} Hareb Digital ·{' '}

@@ -1,9 +1,9 @@
 import Image from 'next/image'
-import { Play } from 'lucide-react'
+import { PanelsTopLeft, Play } from 'lucide-react'
 
 // The disclosure button drives the object with pointer, focus and open state.
 export function ServiceObject({ id }: { id: string }) {
-  const motif = id === 'websites' ? 'design' : id === 'ablaeufe' ? 'automation' : 'social'
+  const motif = id === 'websites' ? 'design' : id === 'ablaeufe' ? 'automation' : id === 'anwendungen' ? 'relaunch' : 'social'
   return (
     <span className="object-stage" aria-hidden data-pointer-depth data-parallax>
       <span className={`service-object object-${motif}`}>
@@ -14,6 +14,7 @@ export function ServiceObject({ id }: { id: string }) {
         <span className="object-front">
           {motif === 'design' && <><i /><i /><i /></>}
           {motif === 'automation' && <i />}
+          {motif === 'relaunch' && <PanelsTopLeft size={24} />}
           {motif === 'social' && <Play size={18} fill="currentColor" />}
         </span>
       </span>

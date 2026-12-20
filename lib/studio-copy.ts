@@ -58,33 +58,33 @@ export type StudioCopy = {
 
 export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
   de: {
-    title: 'Webdesign Essen | Issa Hareb · Hareb Digital',
+    title: 'Webdesign Essen, Webapps & Automatisierung | Hareb Digital',
     description:
-      'Webdesign in Essen von Issa Hareb. Onepager ab 490 €, mehrseitige Websites ab 990 €. Mit Buchung, Shop oder Automatisierung nach Bedarf.',
+      'Webdesign in Essen von Issa Hareb. Onepager ab 490 €, Websites ab 990 €. Ich entwickle auch Shops, Webanwendungen und KI-Telefonassistenten.',
     skip: 'Zum Inhalt springen',
     menu: 'Menü öffnen',
     close: 'Menü schließen',
-    nav: ['Arbeiten', 'Leistungen', 'Studio'],
+    nav: ['Arbeiten', 'Leistungen', 'Webagentur'],
     project: 'Projekt anfragen',
     language: 'Sprache wählen',
-    kicker: 'Dein Webdesigner aus Essen',
-    headline: ['Dein Angebot überzeugt.', 'Deine Website auch?'],
+    kicker: 'Inhabergeführte Webagentur aus Essen',
+    headline: ['Websites, Shops und Software', 'für deinen Betriebsalltag.'],
     intro:
-      'Ich bin Issa Hareb aus Essen. Ich entwickle Websites, auf denen deine Kunden Fahrten anfragen, Termine buchen oder direkt einkaufen können.',
+      'Ich bin Issa Hareb. Ich baue deine Website und verbinde sie auf Wunsch mit deiner Terminplanung, deiner Kundenverwaltung oder einem KI-Telefonassistenten.',
     scroll: 'Scrollen & entdecken',
     motionOff: 'Animation ausschalten',
     motionOn: 'Animation einschalten',
     heroAlt:
       'Ein Lichtfaden führt durch eine räumliche Landschaft aus Glas und gebürstetem Metall.',
     heroChapters: [
-      { label: '01 / Aus Interesse wird eine Entscheidung', title: 'Was bringt Besucher\ndazu, anzufragen?', description: 'Sie sehen dein Angebot. Doch was gibt ihnen den entscheidenden Grund, dich zu wählen?' },
-      { label: '02 / Die Anfrage ist erst der Anfang', title: 'Und was passiert,\nwenn jemand anfragt?', description: 'Wie viel davon muss noch an dir hängen? Genau hier geht die Geschichte weiter.' },
+      { label: '01 / Auf der Website', title: 'Eine Fahrt anfragen.\nAuch nach Feierabend.', description: 'Ein Fahrgast gibt Start, Ziel und Uhrzeit ein. So liegen die wichtigsten Angaben schon bei der ersten Anfrage vor.' },
+      { label: '02 / Im Betrieb', title: 'Was passiert\nnach dem Klick?', description: 'Der Betrieb erhält eine E-Mail und prüft die Anfrage in der Verwaltung. So funktioniert es bei Taxi B&B Essen.' },
     ],
     strip: ['Strategie & Design', 'Entwicklung & Automatisierung', 'SEO, AEO & GEO'],
-    approachLabel: 'Der Anspruch',
-    approach: ['Verstehen. Vertrauen.', 'Den nächsten Schritt machen.'],
+    approachLabel: 'Wie ich plane',
+    approach: ['Ein Kunde fragt an.', 'Wer macht was danach?'],
     approachText:
-      'Ein Besucher muss erkennen, was du für ihn lösen kannst. Echte Arbeiten schaffen Vertrauen. Klare Leistungen und Preise erleichtern die Entscheidung. Ein einfacher Kontaktweg macht daraus den nächsten Schritt. Genau so plane ich deine Website.',
+      'Ich schaue mir mit dir an, wie aus einer Nachricht ein Auftrag wird. Wo du Daten doppelt einträgst, verbinde ich die Systeme. Welche Entscheidungen bei dir bleiben, legen wir gemeinsam fest.',
     servicesTitle: 'Websites entwickeln.\nAbläufe vereinfachen.',
     servicesIntro:
       'Webdesign und Webentwicklung für Unternehmen in Essen, Bonn und darüber hinaus. Dazu kommen Webanwendungen, Automatisierung und Social-Media-Inhalte, passend zu deinem Projekt.',
@@ -101,8 +101,8 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
     caseType: 'Kundenprojekt · Mobilität',
     caseTitle: 'Taxi anfragen.\nEinfach online.',
     caseText:
-      'So geht es nach der Anfrage weiter: Bei Taxi B&B Essen kommen Fahrtwünsche strukturiert im Verwaltungsbereich an. Automatische E-Mails informieren das Unternehmen, das die Anfrage prüft und bearbeitet. Die Website verbindet damit den ersten Kontakt mit dem tatsächlichen Arbeitsablauf.',
-    caseTags: ['Webdesign', 'Buchungssystem', 'Lokale Suche'],
+      'Bei Taxi B&B Essen fragen Fahrgäste ihre Fahrt online an. Der Betrieb erhält eine E-Mail und prüft die Anfrage im geschützten Verwaltungsbereich.',
+    caseTags: ['Webdesign', 'Fahrtanfragen', 'Lokale Suche'],
     caseLink: 'Taxi B&B Essen besuchen',
     moreWork: 'Experiment & eigenes Produkt',
     socialTitle: 'Aufmerksamkeit\nbeginnt vor dem Klick.',
@@ -112,9 +112,9 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
       'Archivierte Instagram-Statistik von dailyraphood: Ein Beitrag erreichte rund 1,3 Millionen Konten ohne Werbebudget.',
     reach: 'erreichte Konten mit einem Beitrag',
     budget: 'Werbebudget',
-    studioTitle: 'Dein Webentwickler.\nDirekt für dich.',
+    studioTitle: 'Dein Ansprechpartner.\nVon Anfang an.',
     studioText:
-      'Ich bin Issa Hareb und entwickle digitale Projekte persönlich von der Idee bis zur Umsetzung. Ich bin in Essen ansässig und betreue Projekte in Essen, Bonn und bundesweit direkt.',
+      'Ich bin Issa Hareb, Gründer von Hareb Digital in Essen. Vom ersten Gespräch über den Entwurf bis zur fertigen Anwendung arbeitest du direkt mit mir.',
     studioLink: 'Mehr über Issa',
     processTitle: 'Klar im Ablauf.\nPersönlich im Kontakt.',
     faqTitle: 'Gute Fragen.\nKlare Antworten.',
@@ -123,7 +123,7 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
       {
         question: 'Was macht Hareb Digital?',
         answer:
-          'Hareb Digital ist mein unabhängiges Digitalstudio. Ich verbinde Webdesign und Webentwicklung mit individuellen Webanwendungen, Automatisierung und Social Media Marketing. Dazu gehören die Konzeption von Social-Media-Inhalten sowie Video- und Werbemittelproduktion. Mit Suchmaschinenoptimierung (SEO) und klar aufbereiteten Inhalten für KI-Antwortsysteme (AEO) verbessere ich die Grundlagen deiner Online-Sichtbarkeit.',
+          'Hareb Digital ist meine Webagentur in Essen. Ich entwickle Websites, Shops und individuelle Software für kleine und mittlere Unternehmen. Zum Beispiel verbinde ich Online-Anfragen mit deiner Kundenverwaltung oder richte einen KI-Telefonassistenten ein. Für die Kundengewinnung biete ich auch SEO, Social Media und Werbevideos an.',
       },
       {
         question: 'Wie viel kostet eine Website?',
@@ -153,42 +153,42 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
     ],
     contactTitle: ['Was hast du vor?', 'Lass uns sprechen.'],
     contactText:
-      'Erzähl mir kurz von deinem Unternehmen und davon, was du erreichen oder verbessern möchtest. Wenn du bereits eine Website hast, schick gern den Link mit.',
+      'Was sollen deine Kunden online erledigen können? Oder welcher Arbeitsschritt kostet dich gerade viel Zeit? Ein paar Sätze genügen.',
     footerLine: 'Gestaltung mit Haltung. Technik mit Verstand.',
     home: 'Startseite',
     breadcrumb: 'Brotkrumennavigation',
     details: 'Leistung entdecken',
     contactDescription:
-      'Plane dein Webdesign-, SEO- oder Automatisierungsprojekt direkt mit Issa Hareb. Kontakt per E-Mail und Projektanfrage für Unternehmen in Essen, Bonn und darüber hinaus.',
+      'Plane deine Website, deinen Shop oder einen automatisierten Ablauf mit Issa Hareb. Hier erreichst du die Webagentur Hareb Digital in Essen.',
   },
   en: {
-    title: 'Web Design, SEO & Automation | Issa Hareb · Hareb Digital',
+    title: 'Web Design in Essen, Web Apps & Automation | Hareb Digital',
     description:
-      'Web design, SEO, AEO and automation for businesses in Essen, Bonn and beyond. Work directly with Issa Hareb on clear, effective digital solutions.',
+      'Work directly with Issa Hareb in Essen on your website, online store or custom software. Connect enquiries to your calendar, CRM or AI phone assistant.',
     skip: 'Skip to content',
     menu: 'Open menu',
     close: 'Close menu',
-    nav: ['Work', 'Services', 'Studio'],
+    nav: ['Work', 'Services', 'Web agency'],
     project: 'Start a project',
     language: 'Choose language',
-    kicker: 'Independent digital studio',
-    headline: ['Digital.', 'With substance.'],
+    kicker: 'Owner-operated web agency in Essen',
+    headline: ['Websites, shops and software', 'for your day-to-day work.'],
     intro:
-      'I’m Issa Hareb, founder of Hareb Digital in Essen. I build websites that let your customers request a ride, book an appointment or place an order online.',
+      'I’m Issa Hareb. I build websites and can connect yours to your calendar, customer database or AI phone assistant.',
     scroll: 'Scroll to explore',
     motionOff: 'Turn animation off',
     motionOn: 'Turn animation on',
-    heroAlt: 'A camera journey through fixed architectural frames, cream surfaces and lime light strips.',
+    heroAlt: 'A thread of light winds through a landscape of glass and brushed metal.',
     heroChapters: [
-      { label: 'SEO & AEO', title: 'More visible on Google.\nAnd in AI answers.', description: 'Help customers discover you through ChatGPT, Gemini and Claude, too.' },
-      { label: 'Automation', title: 'Order received.\nConfirmation sent.', description: 'Connect payments, invoices and shipping in one automated workflow.' },
+      { label: '01 / On the website', title: 'Request a ride.\nEven after hours.', description: 'A passenger enters the pick-up address, destination and time. The operator gets the details in one request.' },
+      { label: '02 / At the office', title: 'What happens\nafter the click?', description: 'The operator receives an email and reviews the request in a private dashboard. See how it works at Taxi B&B Essen.' },
     ],
     strip: ['Strategy & design', 'Development & automation', 'SEO, AEO & GEO'],
-    approachLabel: 'The approach',
-    approach: ['Good design draws you in.', 'Good engineering takes you further.'],
+    approachLabel: 'How I plan your project',
+    approach: ['An enquiry arrives.', 'What happens next?'],
     approachText:
-      'Digital design with substance starts with your customers: what are they looking for, and what do they need to know before getting in touch? Those questions shape your website. Clear content, design and development make it easy to use on mobile and desktop.',
-    servicesTitle: 'The right solution.\nFor your business.',
+      'Together we trace how an enquiry becomes an order. I connect the tools that make you enter the same data twice. You decide which steps need your approval.',
+    servicesTitle: 'Build your website.\nSimplify daily tasks.',
     servicesIntro:
       'A new website, a focused redesign or an automated workflow: together, we work out what will help your business.',
     serviceNames: ['Web design & development', 'Website redesign', 'Automation', 'SEO, AEO & GEO'],
@@ -203,8 +203,8 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
     caseType: 'Client project · Mobility',
     caseTitle: 'Request a taxi.\nSimply online.',
     caseText:
-      'Passengers can request a ride online. Taxi B&B Essen manages bookings through a dedicated dashboard and sends automated emails. The website structure supports local search.',
-    caseTags: ['Web design', 'Booking system', 'Local SEO'],
+      'Passengers request a ride online. Taxi B&B Essen gets an email and reviews the request in a private dashboard.',
+    caseTags: ['Web design', 'Ride requests', 'Local SEO'],
     caseLink: 'Visit Taxi B&B Essen',
     moreWork: 'Experiment & independent product',
     socialTitle: 'Attention starts\nbefore the click.',
@@ -214,9 +214,9 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
       'Archived Instagram statistics from dailyraphood: one post reached around 1.3 million accounts with no advertising spend.',
     reach: 'accounts reached with one post',
     budget: 'advertising spend',
-    studioTitle: 'Your project.\nBuilt with Issa.',
+    studioTitle: 'One point of contact.\nFrom day one.',
     studioText:
-      'I’m Issa Hareb and build digital projects personally, from planning to launch. I am based in Essen and work directly with businesses in Essen, Bonn and across Germany.',
+      'I’m Issa Hareb, founder of Hareb Digital in Essen. You work directly with me from the first conversation through design, development and launch.',
     studioLink: 'More about Issa',
     processTitle: 'Clear process.\nPersonal contact.',
     faqTitle: 'Good questions.\nStraight answers.',
@@ -225,7 +225,7 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
       {
         question: 'What does Hareb Digital do?',
         answer:
-          'Hareb Digital is my independent digital studio. I build websites, improve existing sites and automate recurring tasks. Search engine optimisation (SEO) and content prepared for AI answer systems (AEO) help strengthen the foundations of your online visibility.',
+          'Hareb Digital is my web agency in Essen. I build websites, online stores and custom software for small and medium-sized businesses. I can connect online enquiries to your CRM or set up an AI phone assistant. I also offer SEO, social media content and video production.',
       },
       {
         question: 'How much does a website cost?',
@@ -255,42 +255,42 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
     ],
     contactTitle: ['What do you have in mind?', 'Let’s talk.'],
     contactText:
-      'Tell me a little about your business and what you want to achieve or improve. If you already have a website, include the link.',
+      'What should customers be able to do on your site? Which tasks take up most of your time? A few lines are enough to get started.',
     footerLine: 'Considered design. Thoughtful engineering.',
     home: 'Home',
     breadcrumb: 'Breadcrumb',
     details: 'Explore service',
     contactDescription:
-      'Plan your web design, SEO or automation project with Issa Hareb. Contact Hareb Digital by email or project enquiry, from Bonn, Essen or anywhere else.',
+      'Plan your website, online store or workflow automation directly with Issa Hareb. Get in touch with Hareb Digital, a web agency in Essen.',
   },
   es: {
-    title: 'Diseño web, SEO y automatización | Issa Hareb · Hareb Digital',
+    title: 'Diseño web en Essen, apps y automatización | Hareb Digital',
     description:
-      'Diseño web, SEO, AEO y automatización para empresas de Essen, Bonn y otros lugares. Trabaja directamente con Issa Hareb en tu proyecto digital.',
+      'Diseño web en Essen con Issa Hareb. Creo webs, tiendas en línea y software a medida. Conecto tu web con tu agenda, tu CRM o un asistente de IA.',
     skip: 'Saltar al contenido',
     menu: 'Abrir menú',
     close: 'Cerrar menú',
-    nav: ['Proyectos', 'Servicios', 'Estudio'],
+    nav: ['Proyectos', 'Servicios', 'Agencia web'],
     project: 'Iniciar un proyecto',
     language: 'Elegir idioma',
-    kicker: 'Estudio digital independiente',
-    headline: ['Digital.', 'Con sustancia.'],
+    kicker: 'Agencia web independiente en Essen',
+    headline: ['Webs, tiendas y software', 'para tu día a día.'],
     intro:
-      'Soy Issa Hareb, fundador de Hareb Digital en Essen. Desarrollo webs para que tus clientes puedan solicitar un taxi, reservar una cita o comprar en línea.',
+      'Soy Issa Hareb. Creo tu web y, si lo necesitas, la conecto con tu agenda, tu base de datos de clientes o un asistente telefónico con IA.',
     scroll: 'Desliza para descubrir',
     motionOff: 'Desactivar animación',
     motionOn: 'Activar animación',
-    heroAlt: 'Un recorrido de cámara entre marcos arquitectónicos fijos, superficies crema y luces lima.',
+    heroAlt: 'Un hilo de luz recorre un paisaje de vidrio y metal cepillado.',
     heroChapters: [
-      { label: 'SEO y AEO', title: 'Más visible en Google.\nY en respuestas de IA.', description: 'Para que tus clientes también te descubran en ChatGPT, Gemini y Claude.' },
-      { label: 'Automatización', title: 'Pedido recibido.\nConfirmación enviada.', description: 'Conecta pagos, facturas y envíos en un proceso automatizado.' },
+      { label: '01 / En la web', title: 'Solicita un viaje.\nA cualquier hora.', description: 'El pasajero indica el punto de recogida, el destino y la hora. La empresa recibe todos los datos en una sola solicitud.' },
+      { label: '02 / En la empresa', title: '¿Qué ocurre\ndespués del clic?', description: 'La empresa recibe un correo y revisa la solicitud en un panel privado. Así funciona en Taxi B&B Essen.' },
     ],
     strip: ['Estrategia y diseño', 'Desarrollo y automatización', 'SEO, AEO y GEO'],
-    approachLabel: 'El enfoque',
-    approach: ['El buen diseño atrae.', 'La buena tecnología te lleva más lejos.'],
+    approachLabel: 'Cómo planifico tu proyecto',
+    approach: ['Llega una solicitud.', '¿Qué pasa después?'],
     approachText:
-      'El diseño digital con sustancia empieza por tus clientes: ¿qué buscan y qué necesitan saber antes de contactarte? Estas preguntas definen la estructura de tu web. El contenido claro, el diseño y el desarrollo facilitan su uso en el móvil y en la computadora.',
-    servicesTitle: 'La solución adecuada.\nPara tu negocio.',
+      'Juntos vemos cómo una consulta se convierte en un pedido. Conecto las herramientas para que solo tengas que introducir los datos una vez. Tú decides qué pasos requieren tu aprobación.',
+    servicesTitle: 'Creo tu web.\nSimplifico tus tareas.',
     servicesIntro:
       'Una web nueva, una renovación puntual o un proceso automatizado: juntos definimos qué necesita tu negocio.',
     serviceNames: ['Diseño y desarrollo web', 'Rediseño web', 'Automatización', 'SEO, AEO y GEO'],
@@ -306,8 +306,8 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
     caseType: 'Proyecto de cliente · Movilidad',
     caseTitle: 'Solicita tu taxi.\nFácil y en línea.',
     caseText:
-      'Los pasajeros pueden solicitar un viaje en línea. Taxi B&B Essen gestiona las reservas desde un panel propio y envía correos automáticos. La estructura de la web está orientada a las búsquedas locales.',
-    caseTags: ['Diseño web', 'Sistema de reservas', 'SEO local'],
+      'Los pasajeros solicitan un viaje en línea. Taxi B&B Essen recibe un correo y revisa la solicitud en su panel privado.',
+    caseTags: ['Diseño web', 'Solicitudes de viaje', 'SEO local'],
     caseLink: 'Visitar Taxi B&B Essen',
     moreWork: 'Experimento y producto propio',
     socialTitle: 'La atención empieza\nantes del clic.',
@@ -317,9 +317,9 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
       'Estadísticas archivadas de Instagram de dailyraphood: una publicación alcanzó alrededor de 1,3 millones de cuentas sin inversión publicitaria.',
     reach: 'cuentas alcanzadas con una publicación',
     budget: 'inversión publicitaria',
-    studioTitle: 'Tu proyecto.\nDirectamente con Issa.',
+    studioTitle: 'Un solo contacto.\nDesde el primer día.',
     studioText:
-      'Soy Issa Hareb y desarrollo proyectos digitales personalmente, desde la idea hasta el lanzamiento. Tengo mi base en Essen y atiendo directamente proyectos en Essen, Bonn y toda Alemania.',
+      'Soy Issa Hareb, fundador de Hareb Digital en Essen. Desde la primera conversación hasta el diseño, el desarrollo y la publicación, trabajas directamente conmigo.',
     studioLink: 'Más sobre Issa',
     processTitle: 'Un proceso claro.\nUn trato personal.',
     faqTitle: 'Buenas preguntas.\nRespuestas claras.',
@@ -328,7 +328,7 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
       {
         question: '¿Qué hace Hareb Digital?',
         answer:
-          'Hareb Digital es mi estudio digital independiente. Desarrollo webs, mejoro sitios existentes y automatizo tareas repetitivas. La optimización para buscadores (SEO) y los contenidos preparados para sistemas de respuesta con IA (AEO) refuerzan las bases de tu visibilidad en línea.',
+          'Hareb Digital es mi agencia web en Essen. Desarrollo webs, tiendas en línea y software a medida para pequeñas y medianas empresas. Puedo conectar las consultas de la web con tu CRM o configurar un asistente telefónico con IA. También ofrezco SEO, contenido para redes sociales y producción de vídeos.',
       },
       {
         question: '¿Cuánto cuesta una web?',
@@ -358,12 +358,12 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
     ],
     contactTitle: ['¿Qué tienes en mente?', 'Hablemos.'],
     contactText:
-      'Cuéntame brevemente sobre tu empresa y qué te gustaría lograr o mejorar. Si ya tienes una web, puedes incluir el enlace.',
+      '¿Qué te gustaría que tus clientes pudieran hacer en tu web? ¿Qué tarea te lleva demasiado tiempo? Con unas líneas basta para empezar.',
     footerLine: 'Diseño con criterio. Tecnología con sentido.',
     home: 'Inicio',
     breadcrumb: 'Ruta de navegación',
     details: 'Explorar servicio',
     contactDescription:
-      'Planifica tu proyecto de diseño web, SEO o automatización con Issa Hareb. Contacta con Hareb Digital por correo desde Essen, Bonn o cualquier otro lugar.',
+      'Planifica tu web, tu tienda en línea o la automatización de tus procesos con Issa Hareb. Contacta con Hareb Digital, mi agencia web en Essen.',
   },
 }
