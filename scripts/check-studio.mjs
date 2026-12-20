@@ -50,7 +50,12 @@ try {
     }
     await jump('.work-taxi')
     await page.locator('.site-header[data-floating]').waitFor()
-    if (mobile) assert.ok((await page.locator('[aria-controls="lukas-chat"]').boundingBox()).width <= 56)
+    const launcher = page.locator('[aria-controls="lukas-chat"]')
+    await page.waitForFunction(() => {
+      const box = document.querySelector('[aria-controls="lukas-chat"]').getBoundingClientRect()
+      return box.width <= 56 && box.top >= 0 && box.bottom <= document.querySelector('.site-header').getBoundingClientRect().bottom
+    })
+    assert.ok((await launcher.boundingBox()).width <= 56)
     await jump('#websites')
     const toggle = page.locator('#websites .disclosure-heading button')
     await toggle.press('Enter')
