@@ -25,7 +25,7 @@ type HeroCopy = Pick<
 >
 
 const HERO_AVIF_SRCSET = '/studio/impulse/hero-768.avif 768w, /studio/impulse/hero-1280.avif 1280w, /studio/impulse/hero-1920.avif 1920w'
-const EXAMPLE_LABEL = { de: 'Beispiel ansehen', en: 'See an example', es: 'Ver ejemplo' }
+const DEMO_LABEL = { de: 'Demo starten', en: 'Try the demo', es: 'Probar la demo' }
 
 /** The page stays native-scrollable; an actual camera journey drives the frames. */
 /* Jedes Wort steigt beim Laden aus seiner eigenen Maske. Der Text steht
@@ -83,18 +83,19 @@ export function CinematicHero({ lang, copy: t }: { lang: HdLang; copy: HeroCopy 
           <div className="hero-actions">
             <Link
               prefetch={false}
-              href={localizedPath(lang, '/kontakt/')}
+              href={localizedPath(lang, '/lukas/#demo')}
               className="button button-accent"
+              data-track-id="hero-lukas-demo"
               data-magnetic
               data-fill
             >
-              <RollText>{t.project}</RollText>
+              <RollText>{DEMO_LABEL[lang]}</RollText>
               <span className="cta-arrow"><ArrowUpRight size={18} aria-hidden /></span>
             </Link>
-            <a className="hero-example" href="#arbeiten" data-track-id="cinematic-hero-example">
-              <RollText>{EXAMPLE_LABEL[lang]}</RollText>
-              <ArrowDown size={16} aria-hidden />
-            </a>
+            <Link className="hero-example" href={localizedPath(lang, '/kontakt/')} prefetch={false} data-track-id="hero-project">
+              <RollText>{t.project}</RollText>
+              <ArrowUpRight size={16} aria-hidden />
+            </Link>
           </div>
         </div>
         <div className="hero-artwork">
@@ -130,7 +131,7 @@ export function CinematicHero({ lang, copy: t }: { lang: HdLang; copy: HeroCopy 
           ))}
         </div>
         <div className="hero-bottomline">
-          <a data-track-id="cinematic-hero-a-1" href={lang === 'de' ? '#website-erleben' : '#anspruch'} className="scroll-cue">
+          <a data-track-id="cinematic-hero-a-1" href="#arbeiten" className="scroll-cue">
             <ArrowDown size={15} aria-hidden />
             <span>{t.scroll}</span>
           </a>

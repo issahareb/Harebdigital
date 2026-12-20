@@ -26,6 +26,28 @@ try {
     assert.equal(await work.first().locator('[data-track-id="home-lukas-demo"]').getAttribute('href'), '/lukas/#demo')
     const jump = sel => page.locator(sel).evaluate(el =>
       window.scrollBy({ top: el.getBoundingClientRect().top - 100, behavior: 'instant' }))
+    if (width === 390) {
+      // The canvas doubles as the pause control. Starting a swipe must not shrink or pause it.
+      const field = work.first().locator('[data-lukas-field]')
+      await field.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+      await field.locator('canvas').waitFor()
+      await work.first().locator('[data-lukas-field][data-ready="true"]').waitFor()
+      const box = await field.boundingBox()
+      const y = await page.evaluate(() => window.scrollY)
+      const session = await page.context().newCDPSession(page)
+      const touch = (type, dy = 0) => session.send('Input.dispatchTouchEvent', {
+        type, touchPoints: type === 'touchEnd' ? [] : [{ x: box.x + box.width / 2, y: box.y + box.height / 2 - dy }],
+      })
+      await touch('touchStart')
+      await page.waitForTimeout(280)
+      assert.equal((await field.boundingBox()).width, box.width)
+      for (const dy of [12, 32, 54, 80]) await touch('touchMove', dy)
+      await touch('touchEnd')
+      await page.waitForFunction(top => window.scrollY > top + 10, y)
+      assert.equal((await field.boundingBox()).width, box.width)
+      assert.equal(await field.getAttribute('aria-label'), 'Animation pausieren')
+      await session.detach()
+    }
     await jump('.work-taxi')
     await page.locator('.site-header[data-floating]').waitFor()
     if (mobile) assert.ok((await page.locator('[aria-controls="lukas-chat"]').boundingBox()).width <= 56)

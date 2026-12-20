@@ -1668,7 +1668,8 @@ body :is(button, .button, .header-cta, .hd-cta, .round-link, .motion-feature-cta
   transition: transform .25s, opacity .25s, scale .22s cubic-bezier(.22,1,.36,1), background-color .25s, border-color .25s, color .25s, box-shadow .25s;
   -webkit-tap-highlight-color: transparent;
 }
-:where(button, .button, .header-cta, .hd-cta, .round-link, .motion-feature-cta):not(:disabled):active { scale: .94; }
+/* The full-size canvas toggles playback but also receives vertical swipes. */
+:where(button, .button, .header-cta, .hd-cta, .round-link, .motion-feature-cta):not(:disabled, [data-lukas-field]):active { scale: .94; }
 :where(button, .button, .header-cta, .hd-cta, .round-link):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .control-playback { position: relative; display: inline-block; flex: 0 0 auto; vertical-align: middle; }
 .control-playback i { position: absolute; inset: 0; display: block; background: currentColor; transition: clip-path .38s cubic-bezier(.22,1,.36,1); }

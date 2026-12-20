@@ -30,14 +30,14 @@ export function SiteFooter({ lang, compact = false }: { lang: HdLang; compact?: 
           </div>
           <div className="footer-invite-right">
             <p>{t.contactText}</p>
-            <Link data-track-id="site-footer-link-2" data-magnetic data-fill className="button button-dark" href={localizedPath(lang, '/kontakt/')}>
-              <RollText>{lang === 'de' ? 'Kontakt aufnehmen' : lang === 'en' ? 'Get in touch' : 'Contactar'}</RollText>
-              <span className="cta-arrow"><ArrowUpRight size={18} aria-hidden /></span>
-            </Link>
-            <div className="footer-portfolio-action" style={{ marginTop: 12 }}>
-              <a data-track-id="site-footer-portfolio" data-magnetic data-fill className="button button-accent" href={PORTFOLIO} rel="me">
-                <RollText>{lang === 'de' ? 'Zum Portfolio' : lang === 'en' ? 'View portfolio' : 'Ver portfolio'}</RollText>
+            <div className="footer-actions">
+              <Link data-track-id="site-footer-link-2" data-magnetic data-fill className="button button-dark" href={localizedPath(lang, '/kontakt/')}>
+                <RollText>{lang === 'de' ? 'Kontakt aufnehmen' : lang === 'en' ? 'Get in touch' : 'Contactar'}</RollText>
                 <span className="cta-arrow"><ArrowUpRight size={18} aria-hidden /></span>
+              </Link>
+              <a data-track-id="site-footer-portfolio" data-magnetic className="text-link" href={PORTFOLIO + localizedPath(lang)} rel="me">
+                <RollText>{lang === 'de' ? 'Zum Portfolio' : lang === 'en' ? 'View portfolio' : 'Ver portfolio'}</RollText>
+                <ArrowUpRight size={16} aria-hidden />
               </a>
             </div>
             <a data-track-id="site-footer-a-3" className="footer-email" href={`mailto:${marke.kontaktEmail}`}>

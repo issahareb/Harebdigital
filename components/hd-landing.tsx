@@ -25,6 +25,7 @@ import { TENSA_GATE_URL } from './tensa-case'
 import { Capabilities } from './lukas/capabilities'
 import { ProductFeature } from './lukas/product'
 import { ServiceObject } from './service-object'
+import './studio-opening.css'
 
 function Lines({ text }: { text: string }) {
   return <>{text.split('\n').map((line, i) => <span className="heading-line" key={i}>{line}</span>)}</>
@@ -60,9 +61,14 @@ export function HdLanding({ lang }: { lang: HdLang }) {
             <section id="arbeiten" className="home-work" aria-labelledby="work-title">
               <header id={lang === 'de' ? 'website-erleben' : undefined} className="home-heading wrap">
                 <h2 id="work-title" data-motion="lines"><Lines text={t.workTitle} /></h2>
+                <div className="work-index" data-motion="fade">
+                  <Link href={localizedPath(lang, '/lukas/')}>L.U.K.A.S.<ArrowUpRight size={14} aria-hidden /></Link>
+                  <a href="#taxi-bb">Taxi B&amp;B</a>
+                  <a href="#tensa">TENSA</a>
+                </div>
               </header>
               <ProductFeature lang={lang} />
-              <article className="work-feature work-taxi" data-spotlight>
+              <article id="taxi-bb" className="work-feature work-taxi" data-spotlight>
                 <a href="https://www.taxibbessen.de/" className="work-feature-visual" aria-label={h.work.taxiSite} data-motion="media" data-parallax data-tilt="5" data-cursor={lang === 'de' ? 'Ansehen' : lang === 'en' ? 'View' : 'Ver'}>
                   <ViewTransition name="project-taxi" share="morph" default="none">
                     <Image
@@ -94,7 +100,7 @@ export function HdLanding({ lang }: { lang: HdLang }) {
                   </div>
                 </div>
               </article>
-              <article className="work-feature work-tensa" data-spotlight>
+              <article id="tensa" className="work-feature work-tensa" data-spotlight>
                 <Link href={h.work.tensa.href} transitionTypes={['nav-forward']} className="work-feature-visual" aria-label={h.work.tensa.case} data-motion="media" data-parallax data-tilt="5" data-cursor={lang === 'de' ? 'Ansehen' : lang === 'en' ? 'View' : 'Ver'}>
                   <ViewTransition name="project-tensa" share="morph" default="none">
                     <div className="work-feature-screen">
@@ -119,12 +125,19 @@ export function HdLanding({ lang }: { lang: HdLang }) {
           </Glide>
 
           <section id="anspruch" className="home-approach wrap" aria-labelledby="approach-title">
+            <span className="approach-label">{t.approachLabel}</span>
             <h2 id="approach-title">
               {t.approach[0]}
               <br />
               <ScrollAccent text={t.approach[1]} />
             </h2>
-            <p data-motion="fade">{t.approachText}</p>
+            <div className="approach-evidence" data-motion="fade">
+              <p>{t.approachText}</p>
+              <Link className="text-link" href={localizedPath(lang, '/lukas/#benchmarks')} data-track-id="home-benchmarks">
+                {{ de: 'Testergebnisse ansehen', en: 'View test results', es: 'Ver resultados de las pruebas' }[lang]}
+                <ArrowUpRight size={18} aria-hidden />
+              </Link>
+            </div>
           </section>
 
           <Marquee lang={lang} />

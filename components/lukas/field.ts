@@ -219,7 +219,7 @@ export function paintField(canvas: HTMLCanvasElement, violet: boolean) {
     }
     ring(false)
     ctx.save()
-    ctx.scale(1 + boost * 0.05, 1 + boost * 0.05)
+    // Scroll changes spin, light and wave intensity without zooming the core.
     ctx.globalCompositeOperation = 'source-over'
     ctx.fillStyle = ink
     ctx.beginPath()
@@ -256,7 +256,7 @@ export function paintField(canvas: HTMLCanvasElement, violet: boolean) {
     for (const p of signals) {
       const z = sin(a) * p.x + cos(a) * p.z
       p.l = (p.y * sin(b) + z * cos(b) + 1) * 0.5
-      const d = (95 + breath * 12 + boost * 15) * (0.9 + 0.15 * p.l)
+      const d = (95 + breath * 12) * (0.9 + 0.15 * p.l)
       p.x2 = (cos(a) * p.x - sin(a) * p.z) * d
       p.y2 = (p.y * cos(b) - z * sin(b)) * d
     }

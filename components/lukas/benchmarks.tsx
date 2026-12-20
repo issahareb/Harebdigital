@@ -1,98 +1,301 @@
-import { ArrowUpRight, Plus } from 'lucide-react'
+import { ArrowUpRight, Clock3, Plus } from 'lucide-react'
 import s from './benchmarks.module.css'
 
 const source =
-  'https://github.com/issahareb/Lukas_autonom/blob/b41313ed183f8ef1a6a1da971121d6ef3ed7fb6f/docs/benchmarks/'
+  'https://github.com/issahareb/Lukas_autonom/blob/41d98b5f552d6903474378b57791ffac5248371b/docs/benchmarks/'
 
 const tests = [
   { id: 'cases', value: '196', total: '200', path: 'grok-4.7' },
   { id: 'changes', value: '80', total: '90', path: 'grok-4.7-dynamic' },
-  { id: 'code', value: '270', total: '350', path: 'claw-swe-xhigh-2026-12-19' },
   { id: 'tasks', value: '46.51', total: null, path: 'wildclaw-glm5-2026-12-20' },
 ] as const
 
 const copy = {
   de: {
     date: 'Dezember 2026',
-    heading: 'L.U.K.A.S. im Test',
-    intro: 'Vier eigene Tests mit unterschiedlichen Kriterien. Eine unabhängige Bestätigung steht noch aus.',
     of: 'von',
     report: 'Testbericht lesen',
     cases: {
       title: 'Grok 4.7\nGeschäftsfälle',
-      result: 'Genauso viele richtige Antworten wie bei Grok mit Werkzeugen. Die Modellkosten pro Treffer lagen 28 % niedriger.',
-      method: 'Grok 4.7 bearbeitete 100 fiktive Fälle jeweils zweimal. L.U.K.A.S. lud Fall und Regel anhand bekannter Kennungen vorab, während Grok sie im Vergleichslauf selbst abrief. Gegenüber einem einfachen Programm, das dieselben Daten vorab lieferte, betrug die Ersparnis nur 2,66 %. Das kann Zufall sein. Der Vergleich erfasst allein die Modellgebühren.',
+      result:
+        'Genauso viele richtige Antworten wie bei Grok mit Werkzeugen. Die Modellkosten pro Treffer lagen 28 % niedriger.',
+      method:
+        'Grok 4.7 bearbeitete 100 fiktive Fälle jeweils zweimal. L.U.K.A.S. lud Fall und Regel anhand bekannter Kennungen vorab, während Grok sie im Vergleichslauf selbst abrief. Gegenüber einem einfachen Programm, das dieselben Daten vorab lieferte, betrug die Ersparnis nur 2,66 %. Das kann Zufall sein. Der Vergleich erfasst allein die Modellgebühren.',
     },
     changes: {
       title: 'Grok 4.7\nRegelwechsel',
       result: 'L.U.K.A.S. entschied 80-mal richtig. Grok kam mit eigener Dokumentauswahl auf 82 Treffer.',
-      method: 'In 60 der 90 Fälle musste das System eine Regel auswählen oder eine Korrektur berücksichtigen. Hier lagen beide Varianten 56-mal richtig. In dieser Teilgruppe lagen die Modellkosten pro Treffer mit L.U.K.A.S. um 31,8 % unter denen von Grok mit Werkzeugen. Gegenüber einem einfachen Vorababruf betrug der Unterschied 4,4 % und ist statistisch unsicher.',
-    },
-    code: {
-      title: 'Claw-SWE-Bench',
-      result: 'Im ersten Test bestanden 270 Codeänderungen, bei der Nachprüfung 277.',
-      method: 'L.U.K.A.S. hatte mit DeepSeek V4.1 Flash auf der Stufe „xhigh“ einen Versuch pro Aufgabe. Für die Nachprüfung wurden Fehler in der Testumgebung behoben. Die eingereichten Lösungen blieben unverändert.',
+      method:
+        'In 60 der 90 Fälle musste das System eine Regel auswählen oder eine Korrektur berücksichtigen. Hier lagen beide Varianten 56-mal richtig. In dieser Teilgruppe lagen die Modellkosten pro Treffer mit L.U.K.A.S. um 31,8 % unter denen von Grok mit Werkzeugen. Gegenüber einem einfachen Vorababruf betrug der Unterschied 4,4 % und ist statistisch unsicher.',
     },
     tasks: {
       title: 'WildClawBench',
       result: 'Durchschnittliche Punktzahl bei 60 Aufgaben im zweiten Lauf. Im ersten Lauf waren es 33,05 %.',
-      method: 'L.U.K.A.S. bearbeitete mit GLM-5 Aufgaben aus sechs Bereichen, darunter Recherche und Sicherheit. Teilpunkte zählten mit. Zwischen den Läufen änderte sich die Agentensoftware. In beiden Läufen bewertete ein Ersatzmodell eine Audioaufgabe. Im zweiten Lauf mussten fünf Aufgaben neu starten. Der Unterschied lässt sich keiner einzelnen Änderung zuschreiben.',
+      method:
+        'L.U.K.A.S. bearbeitete mit GLM-5 Aufgaben aus sechs Bereichen, darunter Recherche und Sicherheit. Teilpunkte zählten mit. Zwischen den Läufen änderte sich die Agentensoftware. In beiden Läufen bewertete ein Ersatzmodell eine Audioaufgabe. Im zweiten Lauf mussten fünf Aufgaben neu starten. Der Unterschied lässt sich keiner einzelnen Änderung zuschreiben.',
     },
   },
   en: {
     date: 'December 2026',
-    heading: 'Testing L.U.K.A.S.',
-    intro: 'Four in-house tests, each with its own tasks and scoring criteria. The results have yet to be independently verified.',
     of: 'out of',
     report: 'Read the report',
     cases: {
       title: 'Grok 4.7\nBusiness cases',
-      result: 'Both approaches got 196 right. Model fees per correct answer were 28% lower with L.U.K.A.S. than with Grok using tools.',
-      method: 'Grok 4.7 handled 100 synthetic cases twice. L.U.K.A.S. fetched the case and rule in advance using known IDs. In the comparison run, Grok fetched them itself. Against a simple program that supplied the same data in advance, the saving fell to 2.66% and could be due to chance. Only model fees were measured.',
+      result:
+        'Both approaches got 196 right. Model fees per correct answer were 28% lower with L.U.K.A.S. than with Grok using tools.',
+      method:
+        'Grok 4.7 handled 100 synthetic cases twice. L.U.K.A.S. fetched the case and rule in advance using known IDs. In the comparison run, Grok fetched them itself. Against a simple program that supplied the same data in advance, the saving fell to 2.66% and could be due to chance. Only model fees were measured.',
     },
     changes: {
       title: 'Grok 4.7\nChanging rules',
       result: 'L.U.K.A.S. made 80 correct decisions. Grok made 82 when it chose which documents to read.',
-      method: 'Of the 90 cases, 60 required choosing a rule or applying a correction. Both approaches got 56 of those right. In that subset, model fees per correct decision were 31.8% lower with L.U.K.A.S. than with Grok using tools. Against a simple program that fetched data in advance, the 4.4% saving was statistically uncertain.',
-    },
-    code: {
-      title: 'Claw-SWE-Bench',
-      result: '270 code changes passed the original tests. A technical recheck brought the count to 277.',
-      method: 'L.U.K.A.S. had one attempt per task with DeepSeek V4.1 Flash and a fixed “xhigh” setting. The recheck used the same code changes after issues in the test environment were fixed.',
+      method:
+        'Of the 90 cases, 60 required choosing a rule or applying a correction. Both approaches got 56 of those right. In that subset, model fees per correct decision were 31.8% lower with L.U.K.A.S. than with Grok using tools. Against a simple program that fetched data in advance, the 4.4% saving was statistically uncertain.',
     },
     tasks: {
       title: 'WildClawBench',
       result: 'Average score across 60 tasks on the second run. The first run averaged 33.05%.',
-      method: 'L.U.K.A.S. used GLM-5 for tasks in six areas including search and safety. Tasks could earn partial credit. The agent software changed between runs. Both runs used a substitute model to grade one audio task. Five tasks had to restart in the second run. The results cannot isolate the effect of any single change.',
+      method:
+        'L.U.K.A.S. used GLM-5 for tasks in six areas including search and safety. Tasks could earn partial credit. The agent software changed between runs. Both runs used a substitute model to grade one audio task. Five tasks had to restart in the second run. The results cannot isolate the effect of any single change.',
     },
   },
   es: {
     date: 'Diciembre de 2026',
-    heading: 'L.U.K.A.S. a prueba',
-    intro: 'Cuatro pruebas propias con tareas y criterios de evaluación diferentes. Los resultados aún están pendientes de verificación independiente.',
     of: 'de',
     report: 'Leer el informe',
     cases: {
       title: 'Grok 4.7\nCasos de negocio',
-      result: 'L.U.K.A.S. logró tantos aciertos como Grok con herramientas. El coste del modelo por acierto fue un 28 % menor.',
-      method: 'Grok 4.7 procesó 100 casos ficticios dos veces. L.U.K.A.S. obtuvo de antemano el caso y la regla a partir de identificadores conocidos. En la otra prueba, Grok consultó los datos por su cuenta. Frente a un programa sencillo que preparaba los mismos datos, el ahorro fue del 2,66 % y podría deberse al azar. Solo se midió el coste del modelo.',
+      result:
+        'L.U.K.A.S. logró tantos aciertos como Grok con herramientas. El coste del modelo por acierto fue un 28 % menor.',
+      method:
+        'Grok 4.7 procesó 100 casos ficticios dos veces. L.U.K.A.S. obtuvo de antemano el caso y la regla a partir de identificadores conocidos. En la otra prueba, Grok consultó los datos por su cuenta. Frente a un programa sencillo que preparaba los mismos datos, el ahorro fue del 2,66 % y podría deberse al azar. Solo se midió el coste del modelo.',
     },
     changes: {
       title: 'Grok 4.7\nCambios de reglas',
       result: 'L.U.K.A.S. acertó en 80 decisiones. Grok acertó en 82 cuando eligió qué documentos consultar.',
-      method: 'En 60 de los 90 casos había que elegir una regla o aplicar una corrección. Ambas variantes lograron 56 aciertos. En ese grupo, el coste del modelo por acierto fue un 31,8 % menor con L.U.K.A.S. que con Grok con herramientas. Frente a un programa sencillo que obtenía los datos de antemano, el ahorro del 4,4 % es estadísticamente incierto.',
-    },
-    code: {
-      title: 'Claw-SWE-Bench',
-      result: '270 cambios de código superaron las pruebas originales. Tras una revisión técnica, la cifra subió a 277.',
-      method: 'L.U.K.A.S. dispuso de un intento por tarea con DeepSeek V4.1 Flash y el ajuste «xhigh» fijo. Se corrigieron fallos del entorno de pruebas y se volvieron a evaluar los mismos cambios de código.',
+      method:
+        'En 60 de los 90 casos había que elegir una regla o aplicar una corrección. Ambas variantes lograron 56 aciertos. En ese grupo, el coste del modelo por acierto fue un 31,8 % menor con L.U.K.A.S. que con Grok con herramientas. Frente a un programa sencillo que obtenía los datos de antemano, el ahorro del 4,4 % es estadísticamente incierto.',
     },
     tasks: {
       title: 'WildClawBench',
       result: 'Puntuación media de 60 tareas en la segunda ronda. En la primera fue del 33,05 %.',
-      method: 'L.U.K.A.S. utilizó GLM-5 en seis áreas, entre ellas la búsqueda de información y la seguridad. Las tareas admitían puntuaciones parciales. El software del agente cambió entre rondas. En ambas se usó un modelo alternativo para evaluar una tarea de audio. En la segunda se reiniciaron cinco tareas. No se puede atribuir la diferencia a un único cambio.',
+      method:
+        'L.U.K.A.S. utilizó GLM-5 en seis áreas, entre ellas la búsqueda de información y la seguridad. Las tareas admitían puntuaciones parciales. El software del agente cambió entre rondas. En ambas se usó un modelo alternativo para evaluar una tarea de audio. En la segunda se reiniciaron cinco tareas. No se puede atribuir la diferencia a un único cambio.',
     },
   },
+}
+
+const ref = 'https://github.com/issahareb/Lukas_autonom/blob/41d98b5f552d6903474378b57791ffac5248371b/'
+const request = 'https://github.com/TokenRhythm/claw-swe-bench/issues/5'
+const comparisons = [
+  { name: 'L.U.K.A.S.', mode: 'adaptive', rate: 82.6, usd: 21.77 },
+  { name: 'L.U.K.A.S.', mode: 'fixed', rate: 79.1, usd: 24.37 },
+  { name: 'Hermes Agent', mode: 'mean', rate: 81.7, usd: 36 },
+  { name: 'OpenClaw', mode: 'mean', rate: 79.8, usd: 50 },
+] as const
+
+const evidence = {
+  de: {
+    headline: 'Wie schneidet L.U.K.A.S. ab?',
+    intro:
+      'L.U.K.A.S. erreicht im eigenen Programmiertest ähnliche Lösungsquoten wie Hermes und OpenClaw. Die beiden führen den veröffentlichten Vergleich für dieses Modell an.',
+    own: 'Eigener adaptiver Lauf',
+    solved: 'Aufgaben gelöst',
+    start: '278 im ersten Durchgang, 289 nach 16 Wiederholungen wegen einer Unterbrechung.',
+    system: 'Agent',
+    rate: 'Gelöst',
+    cost: 'Modellkosten',
+    adaptive: 'Adaptiv · 1 Lauf',
+    fixed: 'xhigh · 270 → 277',
+    mean: 'Ø aus 3 Läufen',
+    price:
+      'Kosten für 350 Aufgaben in US-Dollar zu einheitlichen Referenzpreisen. Unterschiedliche Testbedingungen, keine offizielle Platzierung.',
+    highlight: 'Weniger Modellkosten pro Lösung',
+    efficiency:
+      'Auch beim festen xhigh-Lauf kostete eine gelöste Aufgabe vor der Nachprüfung rechnerisch rund 9 US-Cent. Bei Hermes waren es 13, bei OpenClaw 18. Die veröffentlichten Mittelwerte sind nur bedingt vergleichbar.',
+    details: 'Wie die Werte entstanden sind',
+    pending: 'Unabhängige Prüfung angefragt · noch offen',
+    retry:
+      'Am 16. Dezember unterbrach fehlendes Guthaben den adaptiven Lauf. 16 Aufgaben wurden neu gestartet. Die 21,77 USD berücksichtigen nur die gewerteten Versuche. Verworfenes Rechenvolumen fehlt. Für diesen Lauf ist nur die Zusammenfassung erhalten.',
+    review:
+      'Am 19. Dezember gab es mit festem xhigh einen Versuch pro Aufgabe. Zuerst bestanden 270 von 350 Lösungen. Nach technischen Korrekturen an der Testumgebung bestanden sieben weitere unveränderte Lösungen. Das ergibt 277 von 350 ohne erneute Modellaufrufe.',
+    pricing:
+      'Die Vergleichszahlen stammen aus Tabelle 2 von Claw-SWE-Bench. Alle vier Zeilen verwenden dasselbe Modell. Die Kosten beruhen auf Tokenmengen und einheitlichen Preisen, ohne Serverkosten. Daraus lässt sich keine allgemeine Ersparnis ableiten.',
+    links: ['Adaptiver Lauf', '350 Einzelwerte', 'Kostenrechnung', 'Vergleichsstudie'],
+    other: 'Weitere Tests',
+    difference:
+      'Jeder Test misst etwas anderes. Die Details zeigen die Aufgaben, den Ablauf und die Grenzen der Ergebnisse.',
+  },
+  en: {
+    headline: 'How does L.U.K.A.S. compare?',
+    intro:
+      'In a self-reported coding run, L.U.K.A.S. performed in the same range as Hermes and OpenClaw, the two leaders for this model.',
+    own: 'In-house adaptive run',
+    solved: 'tasks solved',
+    start: '278 on the first pass, 289 after 16 retries following an interruption.',
+    system: 'Agent',
+    rate: 'Solved',
+    cost: 'Model cost',
+    adaptive: 'Adaptive · 1 run',
+    fixed: 'xhigh · 270 → 277',
+    mean: '3-run average',
+    price:
+      'US dollars for 350 tasks at common reference prices. The protocols differ. These results do not establish an official rank.',
+    highlight: 'Lower model cost per solution',
+    efficiency:
+      'Even before regrading, the fixed xhigh run cost about 9 US cents per solution at reference prices. The corresponding figures were 13 cents for Hermes and 18 for OpenClaw. Comparability with published averages is limited.',
+    details: 'How the scores were calculated',
+    pending: 'Independent evaluation requested · pending',
+    retry:
+      'The adaptive run on 16 December stopped when the account ran out of credits. I reran 16 tasks. The $21.77 covers retained attempts only and excludes discarded work. Only the aggregate results survive.',
+    review:
+      'On 19 December, fixed xhigh used one attempt per task. The first grading pass counted 270 of 350 solutions. After technical fixes to the test environment, seven more unchanged patches passed. The total rose to 277 without further model calls.',
+    pricing:
+      'The comparison uses Table 2 of Claw-SWE-Bench. All four entries use the same model. Costs use token counts at common rates and exclude infrastructure. These figures cannot establish general savings.',
+    links: ['Adaptive run', '350 task results', 'Cost calculation', 'Original study'],
+    other: 'Other tests',
+    difference:
+      'Each test measures a different outcome. Open a result to see the tasks, the method and the limits of the findings.',
+  },
+  es: {
+    headline: '¿Cómo se compara L.U.K.A.S.?',
+    intro:
+      'En una prueba propia de programación, L.U.K.A.S. obtuvo resultados cercanos a los de Hermes y OpenClaw, los dos agentes líderes con este modelo.',
+    own: 'Prueba propia adaptativa',
+    solved: 'tareas resueltas',
+    start: '278 en la primera ronda y 289 tras repetir 16 tareas por una interrupción.',
+    system: 'Agente',
+    rate: 'Aciertos',
+    cost: 'Coste del modelo',
+    adaptive: 'Adaptativo · 1 vez',
+    fixed: 'xhigh · 270 → 277',
+    mean: 'Media de 3 pruebas',
+    price:
+      'Dólares de EE. UU. por 350 tareas a precios de referencia comunes. Los protocolos difieren. Estos resultados no otorgan un puesto oficial.',
+    highlight: 'Menor coste del modelo por solución',
+    efficiency:
+      'Antes de la revisión, el coste calculado por solución con xhigh fijo fue de unos 9 centavos de dólar, frente a 13 en Hermes y 18 en OpenClaw. La comparación con los promedios publicados es limitada.',
+    details: 'Cómo se calcularon los resultados',
+    pending: 'Evaluación independiente solicitada y pendiente',
+    retry:
+      'La prueba adaptativa del 16 de diciembre se interrumpió por falta de saldo. Repetí 16 tareas. Los 21,77 USD solo cubren los intentos evaluados. Se excluyeron los descartados. Solo se conserva el resumen.',
+    review:
+      'El 19 de diciembre se hizo un intento por tarea con xhigh fijo. Al principio se aceptaron 270 de 350 soluciones. Tras corregir fallos técnicos del entorno de prueba, se aceptaron otras siete sin modificar el código. En total fueron 277 sin más consultas al modelo.',
+    pricing:
+      'Los datos de referencia proceden de la tabla 2 de Claw-SWE-Bench. Los cuatro resultados corresponden al mismo modelo. Los costes se calculan con los tokens y las mismas tarifas, sin incluir servidores. No permiten generalizar el ahorro.',
+    links: ['Prueba adaptativa', '350 resultados', 'Cálculo de costes', 'Estudio original'],
+    other: 'Otras pruebas',
+    difference:
+      'Cada prueba mide algo distinto. Abre cada resultado para consultar las tareas, el método y sus limitaciones.',
+  },
+}
+
+const reports = [
+  ref + 'artifacts/api-server/bench/swe/claw/results/lukas-v3-350-1.md',
+  ref + 'docs/benchmarks/claw-swe-xhigh-2026-12-19/README.md',
+  ref + 'docs/benchmark-costs.md',
+  'https://arxiv.org/html/2606.12344v2',
+]
+
+function Comparison({ lang }: { lang: keyof typeof evidence }) {
+  const t = evidence[lang]
+  const local = (value: number) => (lang === 'en' ? String(value) : String(value).replace('.', ','))
+  return (
+    <>
+      <div className={s.intro}>
+        <div>
+          <p className={s.label}>Claw-SWE-Bench · {copy[lang].date}</p>
+          <h2 id="benchmarks-heading">{t.headline}</h2>
+        </div>
+        <p className={s.context}>{t.intro}</p>
+      </div>
+      <div className={s.panel}>
+        <div className={s.leader}>
+          <p className={s.model}>DeepSeek V4.1 Flash</p>
+          <div className={s.readout}>
+            <div>
+              <span className={s.kicker}>{t.own}</span>
+              <p className={s.big}>
+                289<span>/350</span>
+              </p>
+              <p className={s.solved}>{t.solved}</p>
+            </div>
+            <span className={s.dial}>
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="52" pathLength="100" />
+                <circle cx="60" cy="60" r="52" pathLength="100" strokeDasharray="82.57 100" />
+                <circle cx="60" cy="60" r="44" pathLength="100" strokeDasharray=".22 1.78" />
+              </svg>
+              {local(82.6)}
+              <small>%</small>
+            </span>
+          </div>
+          <p className={s.first}>{t.start}</p>
+        </div>
+        <div className={s.matrix}>
+          <table aria-label="Claw-SWE-Bench · DeepSeek V4.1 Flash">
+            <thead>
+              <tr>
+                <th scope="col">{t.system}</th>
+                <th scope="col">{t.rate}</th>
+                <th scope="col">{t.cost}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {comparisons.map(({ name, mode, rate, usd }) => (
+                <tr key={name + mode} data-own={mode !== 'mean'}>
+                  <th scope="row">
+                    {name}
+                    <span>{t[mode]}</span>
+                  </th>
+                  <td>{local(rate)} %</td>
+                  <td>
+                    <span>{local(usd)} $</span>
+                    <span className={s.track} aria-hidden="true">
+                      <i style={{ width: usd * 2 + '%' }} />
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className={s.price}>{t.price}</p>
+        </div>
+        <div className={s.insight}>
+          <h3>{t.highlight}</h3>
+          <p>{t.efficiency}</p>
+        </div>
+        <details className={s.study}>
+          <summary>
+            {t.details}
+            <Plus size={19} aria-hidden="true" />
+          </summary>
+          <div>
+            <p>{t.retry}</p>
+            <p>{t.review}</p>
+            <p>{t.pricing}</p>
+          </div>
+          <div className={s.references}>
+            {reports.map((href, i) => (
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer">
+                {t.links[i]}
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+        </details>
+        <a className={s.pending} href={request} target="_blank" rel="noopener noreferrer">
+          <Clock3 size={16} aria-hidden="true" />
+          <span>{t.pending}</span>
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+      <div className={s.secondary}>
+        <h3>{t.other}</h3>
+        <p>{t.difference}</p>
+      </div>
+    </>
+  )
 }
 
 export function Benchmarks({ lang }: { lang: 'de' | 'en' | 'es' }) {
@@ -100,13 +303,7 @@ export function Benchmarks({ lang }: { lang: 'de' | 'en' | 'es' }) {
 
   return (
     <section id="benchmarks" aria-labelledby="benchmarks-heading" className={`wrap ${s.section}`}>
-      <div className={s.intro}>
-        <div>
-          <p className={s.label}>Benchmarks · {t.date}</p>
-          <h2 id="benchmarks-heading">{t.heading}</h2>
-        </div>
-        <p className={s.context}>{t.intro}</p>
-      </div>
+      <Comparison lang={lang} />
       {tests.map(({ id, path, value, total }) => {
         const test = t[id]
         const german = lang === 'de' && id === 'cases'
@@ -137,7 +334,8 @@ export function Benchmarks({ lang }: { lang: 'de' | 'en' | 'es' }) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {t.report}<span className="sr-only"> · {test.title}</span>
+                {t.report}
+                <span className="sr-only"> · {test.title}</span>
                 <ArrowUpRight size={17} aria-hidden="true" />
               </a>
             </div>

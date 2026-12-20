@@ -91,16 +91,14 @@ export function Anfrageformular({
   )
 
   return (
-    <form method="post" data-track-id="project-enquiry" onSubmit={absenden} className="mt-12 max-w-xl space-y-6" aria-busy={status === 'sending'}>
-      <h2 data-motion="rise" className="font-display text-xl font-bold tracking-tight">{f.titel}</h2>
-
+    <form method="post" data-track-id="project-enquiry" onSubmit={absenden} aria-label={f.titel} className="enquiry-form" aria-busy={status === 'sending'}>
       <div hidden aria-hidden="true">
         <label htmlFor="website">Website</label>
         <input id="website" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
       </div>
       <div>
         <label htmlFor="leistung" className="hd-feld-label">
-          {f.leistung}
+          {f.leistung} <span>({pathname.startsWith('/es') ? 'opcional' : 'optional'})</span>
         </label>
         <GlassSelect
           id="leistung"
@@ -112,7 +110,7 @@ export function Anfrageformular({
         />
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="hd-feld-label">
             {f.name} *
@@ -159,15 +157,20 @@ export function Anfrageformular({
         <textarea
           id="nachricht"
           name="nachricht"
-          rows={5}
+          rows={4}
           required
           minLength={10}
           maxLength={5000}
           placeholder={gewaehlt?.hinweis ?? f.nachrichtHinweis}
+          aria-describedby="message-length"
           value={nachricht}
           onChange={(e) => setNachricht(e.target.value)}
           className="hd-feld"
         />
+        <small id="message-length">
+          {pathname.startsWith('/en') ? 'At least 10 characters' : pathname.startsWith('/es') ? 'Mínimo 10 caracteres' : 'Mindestens 10 Zeichen'}
+          <span>{nachricht.length} / 5000</span>
+        </small>
       </div>
 
       <p className="text-sm leading-relaxed text-[color:var(--hd-ink-soft)]">
@@ -179,14 +182,11 @@ export function Anfrageformular({
           <a data-track-id="anfrageformular-a-2" href={fallback} className="mt-2 inline-block underline underline-offset-4">{f.alternativ}</a>
         </div>
       )}
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+      <div>
         <button data-track-id="anfrageformular-button-3" type="submit" disabled={status === 'sending'} className="hd-cta px-7 py-3.5 text-[17px] disabled:opacity-60 disabled:cursor-wait">
           {status === 'sending' ? f.sendet : f.senden}
           <ArrowRight className="h-5 w-5" aria-hidden />
         </button>
-        <p className="max-w-[34ch] text-[14px] leading-snug text-[color:var(--hd-ink-soft)]">
-          {f.hinweis}
-        </p>
       </div>
     </form>
   )

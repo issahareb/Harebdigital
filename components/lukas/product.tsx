@@ -19,8 +19,8 @@ const copy = {
     title: 'L.U.K.A.S. – KI-Agent für Unternehmen | Hareb Digital',
     description:
       'L.U.K.A.S. verteilt Aufgaben, prüft Quellen und bereitet Entscheidungen vor. Vergleiche in der Demo zwei Angebote nach Budget und Lieferfrist.',
-    label: 'Eigenentwicklung von Hareb Digital',
-    lead: 'Ein KI-Agent für die Aufgaben deines Teams.',
+    label: 'KI-Agent von Hareb Digital',
+    lead: 'Dein Team gibt das Ziel vor. L.U.K.A.S. plant die Schritte.',
     intro:
       'L.U.K.A.S. delegiert Teilaufgaben, prüft Quellen und setzt die Arbeit nach einer Pause fort. Du bestimmst das Budget und was deine Freigabe braucht.',
     explore: 'Demo starten',
@@ -45,8 +45,8 @@ const copy = {
     title: 'L.U.K.A.S. – AI agent for businesses | Hareb Digital',
     description:
       'L.U.K.A.S. delegates tasks, checks sources and helps your team make decisions. Try comparing two quotes against a budget and delivery deadline.',
-    label: 'Built by Hareb Digital',
-    lead: 'An AI agent for your team’s daily work.',
+    label: 'AI agent by Hareb Digital',
+    lead: 'Your team sets the goal. L.U.K.A.S. plans the steps.',
     intro:
       'L.U.K.A.S. delegates subtasks, checks sources and picks up where it left off. You set the budget and decide which steps need your approval.',
     explore: 'Start demo',
@@ -71,8 +71,8 @@ const copy = {
     title: 'L.U.K.A.S. – Agente de IA para empresas | Hareb Digital',
     description:
       'L.U.K.A.S. reparte tareas, verifica fuentes y ayuda a tomar decisiones. Compara dos ofertas según el presupuesto y el plazo de entrega en la demo.',
-    label: 'Desarrollado por Hareb Digital',
-    lead: 'Un agente de IA para el día a día de tu equipo.',
+    label: 'Agente de IA de Hareb Digital',
+    lead: 'Tu equipo fija la meta. L.U.K.A.S. planifica los pasos.',
     intro:
       'L.U.K.A.S. delega tareas, verifica fuentes y retoma el trabajo tras una pausa. Tú fijas el presupuesto y decides qué pasos requieren tu aprobación.',
     explore: 'Iniciar demo',
@@ -110,7 +110,9 @@ export function ProductFeature({ lang }: { lang: HdLang }) {
         <span className="project-index" aria-hidden>
           01 / 03
         </span>
-        <h3>L.U.K.A.S.</h3>
+        <h3>
+          L.U.K.A.S<span>.</span>
+        </h3>
         <span className="project-status">{t.label}</span>
         <p>{t.short}</p>
         <div className={`work-links ${s.featureLinks}`}>
@@ -150,7 +152,9 @@ export function Product({ lang }: { lang: HdLang }) {
           <section className={s.hero} aria-labelledby="product-name">
             <div className={s.intro}>
               <span className="project-index">{t.label}</span>
-              <h1 id="product-name">L.U.K.A.S.</h1>
+              <h1 id="product-name">
+                L.U.K.A.S<span>.</span>
+              </h1>
               <p className={s.lead}>{t.lead}</p>
               <p className={s.introText}>{t.intro}</p>
               <div className={s.actions}>
@@ -169,8 +173,8 @@ export function Product({ lang }: { lang: HdLang }) {
             </div>
           </section>
           <OfferDemo lang={lang} />
-          <Capabilities lang={lang} />
           <Benchmarks lang={lang} />
+          <Capabilities lang={lang} />
           <section className={s.pilot} id="pilot">
             <div className="wrap">
               <span className="eyebrow">{t.eyebrow}</span>
