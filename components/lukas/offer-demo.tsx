@@ -168,7 +168,7 @@ export function OfferDemo({ lang }: { lang: HdLang }) {
         </div>
         <p className={s.notice}>{t.notice}</p>
       </div>
-      <div>
+      <div className={s.sheet}>
         <table className={s.table}>
           <thead>
             <tr>

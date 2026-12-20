@@ -1,0 +1,85 @@
+/* One rhythm for links and the service disclosure, including the floating header. */
+.site-header .desktop-nav { align-items: center; }
+.site-header .desktop-nav > a,
+.site-header .desktop-nav > .service-menu > summary {
+  font-size: 13px;
+  line-height: 1.25;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.site-header .desktop-nav > .service-menu > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 7px;
+  list-style: none;
+}
+.site-header .desktop-nav > .service-menu > summary::-webkit-details-marker { display: none; }
+.site-header .desktop-nav .nav-lukas { font-weight: 700; }
+.site-header .nav-lukas::before {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  width: .56em;
+  aspect-ratio: 1;
+  background: #61782d;
+  border-radius: 50%;
+  box-shadow: 0 0 0 .23em #d6ed9680;
+  margin-right: .64em;
+}
+.site-header .header-actions > .language-nav a {
+  font-weight: 600;
+  min-width: 25px;
+  font-size: 10px;
+}
+.site-header .header-actions > .language-nav a[aria-current] {
+  text-decoration-color: #6a842b;
+  text-decoration-thickness: 2px;
+}
+
+/* Once the hero is offscreen the avatar docks beside the menu. Reserve its
+   footprint in the header without moving the actual dialog or its focus. */
+body:has(main) {
+  --studio-edge: clamp(24px, 3.4vw, 64px);
+  --studio-dock: 46px;
+  --studio-bar: 86px;
+}
+body:has(main):has([aria-controls="lukas-chat"]) .site-header[data-floating] {
+  padding-right: calc(var(--studio-edge) + var(--studio-dock) + 10px);
+}
+body:has(main):has(.site-header[data-floating]) button[aria-controls="lukas-chat"] {
+  top: calc((var(--studio-bar) - var(--studio-dock))/2);
+  bottom: auto;
+  inset-inline-end: var(--studio-edge);
+  width: var(--studio-dock);
+  min-height: var(--studio-dock);
+  height: var(--studio-dock);
+  padding: 0;
+  justify-content: center;
+  box-shadow: 0 1px 5px #151a1128;
+}
+body:has(main):has(.site-header[data-floating]) button[aria-controls="lukas-chat"] > :is([data-chat-launcher-label], svg) { display:none; }
+
+@media (min-width: 1051px) and (max-width: 1280px) {
+  header.site-header { gap: 12px; }
+  .site-header .wordmark.brand-image-frame { width: 172px; height: 39px; }
+  .site-header .header-actions { gap: 10px; }
+  .site-header .desktop-nav { gap: 17px; }
+  .site-header .header-cta[data-fill] { font-size: 12px; padding-left: 14px; gap: 8px; }
+  .site-header .desktop-nav .service-menu > div.service-menu-groups { left: -140px; }
+}
+@media (max-width: 800px) {
+  body:has(main) { --studio-bar: 72px; --studio-dock: 44px; --studio-edge: 18px; }
+}
+@media (max-width: 600px) {
+  body:has(main) { --studio-bar: 70px; }
+  header.site-header[data-floating] { padding-left: 18px; }
+}
+@media (max-width: 425px) {
+  body:has(main):has([aria-controls="lukas-chat"]) .site-header[data-floating] .header-actions > .language-nav {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .site-header .header-actions > .language-nav a { min-width: 23px; }
+}

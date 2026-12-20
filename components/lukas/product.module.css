@@ -214,3 +214,116 @@
     gap: 16px;
   }
 }
+.hero,
+.feature {
+  background:
+    radial-gradient(ellipse at 75% 50%, #1d3d30 0%, transparent 51%),
+    linear-gradient(128deg, #091411, #0c1312 68%);
+}
+.hero {
+  border-radius: clamp(14px, 1.8vw, 32px);
+}
+.feature {
+  background: radial-gradient(ellipse at 30% 50%, #203d30 0%, transparent 58%), #0a1110;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #daffbf52 0.7px, transparent 1px) left top/20px 20px;
+  mask-image: radial-gradient(ellipse at 74% 48%, black, transparent 72%);
+  opacity: 0.48;
+  pointer-events: none;
+}
+.hero h1 span,
+.feature h3 span {
+  color: var(--accent);
+}
+.hero .lead {
+  max-width: 25ch;
+  line-height: 1.14;
+  font-size: clamp(25px, 2.44vw, 42px);
+  letter-spacing: -0.04em;
+}
+.hero :global(.project-index) {
+  color: var(--accent);
+}
+.hero .actions :global(.text-link) {
+  min-height: 46px;
+  color: #edeee5;
+}
+.feature :global(.work-links) a {
+  min-height: 46px;
+}
+.feature :global(.project-status) {
+  color: #dcf7ab;
+}
+.pilot {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+.pilot::before {
+  content: '';
+  position: absolute;
+  inset: -1px 0;
+  background: repeating-radial-gradient(
+    ellipse 44% 88% at 104% 35%,
+    transparent 0 15px,
+    #3244153b 15.5px 16px,
+    transparent 16.8px 26px
+  );
+  mask-image: linear-gradient(-78deg, black, transparent 43%);
+  pointer-events: none;
+  z-index: -1;
+}
+.pilot h2 {
+  font-size: clamp(42px, 5.8vw, 90px);
+  max-width: 19ch;
+}
+.pilot .resources :global(.text-link) {
+  min-height: 44px;
+}
+.pair {
+  gap: 4%;
+}
+@media (max-width: 800px) {
+  .hero {
+    margin-inline: 10px;
+    padding: 24px 6vw 36px;
+    background: radial-gradient(ellipse at 50% 20%, #213e30 0%, transparent 50%), #0a1312;
+  }
+  .orbit {
+    width: min(105%, 410px);
+    margin: -8% 0 -4%;
+  }
+  .introText {
+    font-size: 16px;
+    line-height: 1.53;
+  }
+  .hero .lead {
+    font-size: clamp(22px, 5.4vw, 30px);
+    margin-block: 14px 12px;
+  }
+  .hero .actions {
+    gap: 8px 16px;
+  }
+  .hero .actions :global(.button) {
+    padding-inline: 15px;
+    gap: 9px;
+  }
+  .hero .actions :global(.text-link) {
+    gap: 6px;
+  }
+  .hero .actions :global(.text-link),
+  .hero .actions :global(.button) {
+    font-size: 14px;
+    letter-spacing: -0.02em;
+  }
+  .pair {
+    gap: 14px;
+  }
+  .pilot::before {
+    opacity: 0.42;
+  }
+}

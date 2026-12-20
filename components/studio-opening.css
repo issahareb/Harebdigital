@@ -1,0 +1,198 @@
+/* Keep the opening titles tied to the camera. The film controls the entire
+   copy group's opacity, pointer depth, handoff and reduced-motion state. */
+.home .cinematic-stage { --opening-inset: clamp(30px, 6.5vw, 130px); }
+.home .cinematic-stage .hero-artwork::after {
+  background:
+    linear-gradient(90deg, #090f0ff2, #111b19b8 41%, #16201d00 82%),
+    linear-gradient(0deg, #0b1413ee, #0b141323 52%, #0b141300);
+}
+.home .cinematic-stage .hero-copy > .hero-kicker {
+  color: #ebefda;
+  font: 550 clamp(11px, .92vw, 14px)/1.4 ui-monospace, monospace;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  gap: 15px;
+}
+.home .cinematic-stage .hero-kicker::before {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-left: 4px;
+  box-shadow: 0 0 0 4px #d4ed8a24, 0 0 20px #d4ed8ac0;
+}
+.home .cinematic-stage .hero-copy h1 {
+  line-height: 1.01;
+  letter-spacing: -.065em;
+  font-weight: 540;
+}
+.home .cinematic-stage .hero-copy h1 .hero-accent {
+  font-weight: 695;
+  letter-spacing: -.062em;
+  font-size: 1.15em;
+}
+.home .cinematic-stage .hero-copy > p:not(.hero-kicker) {
+  width: min(41ch, 100%);
+  color: #f1f1e7;
+  line-height: 1.53;
+}
+.home .cinematic-stage .hero-actions .button .cta-arrow { background: var(--ink); color: var(--accent); }
+.home .cinematic-stage .hero-actions .button:hover .cta-arrow { background: var(--accent); color: var(--ink); }
+.home .cinematic-stage .hero-example { font-weight: 600; }
+.home .cinematic-stage .hero-bottomline {
+  left: var(--opening-inset);
+  right: auto;
+  justify-content: start;
+  gap: 20px;
+}
+.home .cinematic-stage .hero-bottomline .motion-toggle {
+  border-radius: 50%;
+  border: 1px solid #f3f1eb66;
+  width: 44px;
+  height: 44px;
+}
+.home .cinematic-stage .scroll-cue svg { color: var(--accent); }
+body:has(main.home) button[aria-controls="lukas-chat"] {
+  inset-inline-end: max(42px, env(safe-area-inset-right));
+  bottom: max(39px, env(safe-area-inset-bottom));
+}
+@media (max-height: 740px), (max-width: 800px) {
+  body:has(main.home) button[aria-controls="lukas-chat"] { bottom: max(31px, env(safe-area-inset-bottom)); }
+}
+@media (min-height: 621px) {
+  .home .cinematic-stage .cinematic-frame .hero-copy {
+    padding: calc(var(--header-height) + clamp(42px, 9.5svh, 145px)) var(--opening-inset) 0;
+    width: 100%;
+    max-width: none;
+  }
+  .home .cinematic-stage .cinematic-frame .hero-copy h1 {
+    font-size: min(6.85vw, 10.4svh, 134px);
+  }
+  .home .cinematic-stage .hero-copy > p:not(.hero-kicker) {
+    font-size: clamp(15px, 1.25vw, 21px);
+    margin-top: clamp(20px, 3.4svh, 42px);
+  }
+  .home .cinematic-stage .hero-actions { margin-top: clamp(20px, 3.6svh, 42px); }
+}
+@media (max-width: 950px) {
+  .home .cinematic-stage .hero-artwork::after {
+    background: linear-gradient(115deg, #07120ff2 2%, #0a1613b6 56%, #16262105 89%),
+                linear-gradient(0deg, #091410f5, #0c171315 39%, #0b141300);
+  }
+  .home .cinematic-stage .cinematic-frame .hero-copy h1 { font-size: min(9.7vw, 9.4svh); }
+  .home .cinematic-stage:lang(es) .cinematic-frame .hero-copy h1 { font-size: min(8.7vw, 9svh); }
+}
+@media (max-width: 600px) {
+  .home .cinematic-stage { --opening-inset: max(26px, 8.3vw); }
+  .home .cinematic-stage .hero-copy > .hero-kicker { font-size: 10px; letter-spacing: .08em; }
+  .home .cinematic-stage .hero-copy h1 .hero-accent { font-size: 1.19em; }
+  .home .cinematic-stage .hero-actions { gap: 6px clamp(10px,4vw,20px); }
+  .home .cinematic-stage .hero-bottomline { gap: 12px; }
+  .home .cinematic-stage .hero-bottomline .scroll-cue { font-size: 9px; gap: 5px; }
+}
+@media (max-width: 385px) {
+  .home .cinematic-stage .hero-actions .button[data-fill] { gap: 5px; padding-inline: 12px 6px; }
+  .home .cinematic-stage .hero-actions .hero-example { gap: 3px; }
+}
+@media (max-width: 450px) {
+  body:has(main.home) button[aria-controls="lukas-chat"] {
+    inset-inline-end: max(20px, env(safe-area-inset-right));
+    bottom: max(35px, env(safe-area-inset-bottom));
+    min-height: 46px;
+    padding: 4px 10px 4px 5px;
+    gap: 6px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 370px) {
+  body:has(main.home) button[aria-controls="lukas-chat"] > :is([data-chat-launcher-label], svg) { display:none; }
+  body:has(main.home) button[aria-controls="lukas-chat"] { padding: 4px; }
+}
+@media (max-height: 500px) and (min-width: 601px) {
+  .home .cinematic-stage .cinematic-frame .hero-copy h1 { font-size: min(4vw, 7svh); }
+}
+
+/* Projects, then the evidence behind the product. */
+.home .home-work > .home-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+}
+.home .home-work > .home-heading h2 {
+  font-size: clamp(34px, 4.65vw, 80px);
+  letter-spacing: -.06em;
+}
+.home .work-index { display:flex; flex-wrap:wrap; gap: 0 clamp(16px,2.4vw,42px); }
+.home .work-index a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  font-size: clamp(12px,1vw,15px);
+  font-weight: 600;
+  border-bottom: 1px solid #aeb3a4;
+}
+.home .work-index a:hover { border-bottom-color: var(--ink); }
+.home .work-index a:first-child { color: var(--hd-accent); }
+.home .work-taxi { --light: #eabe5933; --case-tone: #f8d991; }
+.home .work-tensa { --light: #abaeff24; --case-tone: #d3d5ff; }
+.home :is(.work-taxi,.work-tensa) .project-index { color: var(--case-tone); }
+.home :is(.work-taxi,.work-tensa) .work-links .text-link:first-child {
+  min-height: 44px;
+  background: var(--case-tone);
+}
+.home :is(.work-taxi,.work-tensa) .work-feature-copy h3 {
+  font-weight: 700;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.home .home-approach {
+  display: grid;
+  align-items: end;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 24px clamp(56px, 8vw, 145px);
+}
+.home .home-approach .approach-label {
+  grid-column: 1 / -1;
+  color: var(--hd-accent);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font: 600 12px/1.5 ui-monospace, monospace;
+}
+.home .home-approach h2 {
+  font-size: clamp(44px, 5.3vw, 88px);
+  letter-spacing: -.055em;
+}
+.home .home-approach .approach-evidence p {
+  max-width: 41ch;
+  color: var(--muted);
+  font-size: clamp(16px,1.3vw,20px);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.home .home-approach .approach-evidence a {
+  margin-top: 20px;
+  display: inline-flex;
+  gap: 14px;
+  min-height: 46px;
+  padding-inline: 20px;
+  border-radius: 50px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 600;
+}
+.home .approach-evidence .text-link svg { color: var(--accent); }
+.home .home-approach + .marquee {
+  background: var(--accent);
+  border: 0;
+  padding-block: clamp(21px, 2.7vw, 40px);
+}
+.home .marquee .marquee-item { font-weight: 620; }
+.home .marquee .marquee-star { color: #536128; }
+.home .marquee .marquee-item:hover { color: #536128; -webkit-text-stroke-color: #536128; }
+@media (max-width: 800px) {
+  .home .home-approach { grid-template-columns: 1fr; gap: 20px; padding-block: 72px; }
+  .home .home-approach h2 { font-size: clamp(37px, 10vw, 60px); }
+}

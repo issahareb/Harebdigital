@@ -11,6 +11,7 @@ import { GlassSlot, warmGlass } from './glass'
 import type { HdLang } from '@/lib/hd-texte'
 import { localizedPath } from '@/lib/locale'
 import type { StudioCopy } from '@/lib/studio-copy'
+import './studio-navigation.css'
 
 export function Wordmark({ light = false }: { light?: boolean }) {
   return (
@@ -70,7 +71,7 @@ export function SiteNavigation({ lang, copy: t }: {
   const links = [
     { href: `${home}#arbeiten`, label: t.nav[0] },
     { href: `${home}#leistungen`, label: t.nav[1], services: true },
-    { href: localizedPath(lang, '/lukas/'), label: 'L.U.K.A.S.' },
+    { href: localizedPath(lang, '/lukas/'), label: 'L.U.K.A.S.', product: true },
     { href: `${home}#zusammenarbeit`, label: lang === 'de' ? 'Zusammenarbeit' : lang === 'en' ? 'How we work' : 'Colaboración' },
   ]
   const contact = { href: localizedPath(lang, '/kontakt/'), label: t.project }
@@ -154,7 +155,7 @@ export function SiteNavigation({ lang, copy: t }: {
       <nav className="desktop-nav" aria-label={lang === 'de' ? 'Hauptnavigation' : lang === 'es' ? 'Navegación principal' : 'Main navigation'}>
         {links.map(link => lang === 'de' && link.services ? <details className="service-menu" key={link.href} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node)) event.currentTarget.open = false }} onKeyDown={event => { if (event.key === 'Escape') { event.currentTarget.open = false; event.currentTarget.querySelector('summary')?.focus() } }}>
           <summary onPointerEnter={warmGlass} onFocus={warmGlass}>{link.label}<ChevronDown size={12} aria-hidden /></summary><div className="service-menu-groups" data-glass-host=""><GlassSlot kind="popup" />{SERVICE_GROUPS.map(group => <div key={group.href} className="service-menu-group"><Link className="service-menu-group-title" href={group.href} onClick={event => { const menu = event.currentTarget.closest('details'); if (menu) menu.open = false }}>{group.label}</Link>{group.links.map(service => <Link key={service.href} href={service.href} transitionTypes={['nav-forward']} onClick={event => { const menu = event.currentTarget.closest('details'); if (menu) menu.open = false }}>{service.label}</Link>)}</div>)}</div>
-        </details> : <Link data-track-id="site-navigation-link-4" key={link.href} href={link.href} aria-current={pathname === link.href ? 'page' : undefined}>{link.label}</Link>)}
+        </details> : <Link data-track-id="site-navigation-link-4" key={link.href} href={link.href} className={link.product ? 'nav-lukas' : undefined} aria-current={pathname === link.href ? 'page' : undefined}>{link.label}</Link>)}
       </nav>
       <div className="header-actions">
         {languages()}
@@ -175,7 +176,7 @@ export function SiteNavigation({ lang, copy: t }: {
             <nav id="mobile-navigation" className="mobile-nav" aria-label={t.menu}>
               {[...links, contact].map((link, i) => (
                 <Link data-track-id="site-navigation-link-9" key={link.href} href={link.href} aria-current={pathname === link.href ? 'page' : undefined} prefetch={false} onClick={() => closeMenu(true)} style={{ '--item': i } as React.CSSProperties}>
-                  <span className="menu-link-label">{link.label}</span><ArrowUpRight aria-hidden />
+                  <span className={`menu-link-label${'product' in link && link.product ? ' nav-lukas' : ''}`}>{link.label}</span><ArrowUpRight aria-hidden />
                 </Link>
               ))}
             </nav>

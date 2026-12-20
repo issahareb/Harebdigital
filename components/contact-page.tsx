@@ -1,5 +1,6 @@
 import { ADDITIONAL_SERVICES } from '@/lib/additional-services'
 import { Suspense } from 'react'
+import { ArrowUpRight, Mail, Phone } from 'lucide-react'
 import Link from 'next/link'
 import { Anfrageformular } from './anfrageformular'
 import { HdUnterseite } from './hd-unterseite'
@@ -39,17 +40,24 @@ export function ContactPage({ lang }: { lang: HdLang }) {
   const copy = STUDIO_COPY[lang]
   const telephone = /^[+\d][\d\s()/.-]+$/.test(marke.telefon) ? marke.telefon : null
   return (
-    <HdUnterseite lang={lang} motiv>
+    <HdUnterseite lang={lang} motiv className="enquiry-page">
       <nav className="breadcrumbs" aria-label={copy.breadcrumb}>
         <Link data-track-id="contact-page-link-1" href={localizedPath(lang)}>{copy.home}</Link>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{t.titel}</span>
       </nav>
-      <span className="eyebrow">HAREB DIGITAL · NRW</span>
-      <h1 className="mt-5">{t.titel}</h1>
-      <p className="service-detail-lead">{copy.contactText}</p>
       <div className="contact-columns">
-        <div>
+        <div className="contact-intro">
+          <span className="eyebrow">{marke.inhaber} · {marke.arbeitsort}</span>
+          <h1>{t.titel}</h1>
+          <p>{t.formular.hinweis}</p>
+          <a className="contact-direct" data-track-id="contact-page-a-4" href={`mailto:${marke.kontaktEmail}`}>
+            <Mail size={18} aria-hidden />
+            {marke.kontaktEmail}
+            <ArrowUpRight size={17} aria-hidden />
+          </a>
+        </div>
+        <div className="contact-compose">
           <Suspense
             fallback={
               <p className="mt-12">
@@ -77,43 +85,21 @@ export function ContactPage({ lang }: { lang: HdLang }) {
           </noscript>
         </div>
         <div className="contact-aside">
-          <dl className="contact-info">
-            <div>
-              <dt>{t.epost}</dt>
-              <dd>
-                <a data-track-id="contact-page-a-4" href={`mailto:${marke.kontaktEmail}`}>{marke.kontaktEmail}</a>
-              </dd>
-            </div>
-            {telephone && (
-              <div>
-                <dt>{t.telefon}</dt>
-                <dd>
-                  <a data-track-id="contact-page-a-5" href={`tel:${telephone.replace(/\s/g, '')}`}>{telephone}</a>
-                  <p className="mt-2 text-sm">{lang === 'de' ? 'Hier antwortet mein KI-Assistent L.U.K.A.S.' : lang === 'en' ? 'My AI assistant L.U.K.A.S. answers here.' : 'Aquí responde mi asistente de IA L.U.K.A.S.'}</p>
-                </dd>
-              </div>
-            )}
-            <div>
-              <dt>{lang === 'de' ? 'Postanschrift' : lang === 'en' ? 'Postal address' : 'Dirección postal'}</dt>
-              <dd>{marke.co}<br />{marke.strasse}<br />{marke.plz} {marke.ort}<br /><span className="text-sm">{lang === 'de' ? 'Postanschrift über Online-Impressum, kein Geschäftssitz' : lang === 'en' ? 'Mailing address via Online-Impressum, not a place of business' : 'Dirección postal a través de Online-Impressum, no es sede comercial'}</span></dd>
-            </div>
-            <div>
-              <dt>{lang === 'de' ? 'Arbeitsort' : lang === 'en' ? 'Working from' : 'Lugar de trabajo'}</dt>
-              <dd>
-                {marke.arbeitsort}, {lang === 'de' ? 'Deutschland' : lang === 'en' ? 'Germany' : 'Alemania'}
-              </dd>
-            </div>
-            <div>
-              <dt>
-                {lang === 'de'
-                  ? 'Dein Ansprechpartner'
-                  : lang === 'en'
-                    ? 'Your contact'
-                    : 'Tu contacto'}
-              </dt>
-              <dd>{marke.inhaber}</dd>
-            </div>
-          </dl>
+          {telephone && (
+            <>
+              <a className="contact-direct" data-track-id="contact-page-a-5" href={`tel:${telephone.replace(/\s/g, '')}`}>
+                <Phone size={18} aria-hidden />
+                {telephone}
+                <ArrowUpRight size={17} aria-hidden />
+              </a>
+              <p>{lang === 'de' ? 'Hier antwortet mein KI-Assistent L.U.K.A.S.' : lang === 'en' ? 'My AI assistant L.U.K.A.S. answers here.' : 'Aquí responde mi asistente de IA L.U.K.A.S.'}</p>
+            </>
+          )}
+          <details>
+            <summary>{t.sitz}</summary>
+            <address>{marke.co}<br />{marke.strasse}<br />{marke.plz} {marke.ort}</address>
+            <p>{lang === 'de' ? 'Postanschrift über Online-Impressum, kein Geschäftssitz' : lang === 'en' ? 'Mailing address via Online-Impressum, not a place of business' : 'Dirección postal a través de Online-Impressum, no es sede comercial'}</p>
+          </details>
         </div>
       </div>
       <JsonLd
