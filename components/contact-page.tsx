@@ -89,7 +89,7 @@ export function ContactPage({ lang }: { lang: HdLang }) {
                 <dt>{t.telefon}</dt>
                 <dd>
                   <a data-track-id="contact-page-a-5" href={`tel:${telephone.replace(/\s/g, '')}`}>{telephone}</a>
-                  <p className="mt-2 text-sm">{lang === 'de' ? 'KI-Telefonassistenz LUKAS' : lang === 'en' ? 'LUKAS AI phone assistant' : 'Asistente telefónico de IA LUKAS'}</p>
+                  <p className="mt-2 text-sm">{lang === 'de' ? 'Hier antwortet mein KI-Assistent L.U.K.A.S.' : lang === 'en' ? 'My AI assistant L.U.K.A.S. answers here.' : 'Aquí responde mi asistente de IA L.U.K.A.S.'}</p>
                 </dd>
               </div>
             )}

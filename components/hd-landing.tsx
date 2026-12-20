@@ -22,7 +22,7 @@ import { Marquee } from './marquee'
 import { ProofBand } from './proof-band'
 import { AutoplayVideo } from './autoplay-video'
 import { TENSA_GATE_URL } from './tensa-case'
-import { VoiceStage } from './voice-stage'
+import { Capabilities } from './lukas/capabilities'
 import { ProductFeature } from './lukas/product'
 import { ServiceObject } from './service-object'
 
@@ -61,6 +61,7 @@ export function HdLanding({ lang }: { lang: HdLang }) {
               <header id={lang === 'de' ? 'website-erleben' : undefined} className="home-heading wrap">
                 <h2 id="work-title" data-motion="lines"><Lines text={t.workTitle} /></h2>
               </header>
+              <ProductFeature lang={lang} />
               <article className="work-feature work-taxi" data-spotlight>
                 <a href="https://www.taxibbessen.de/" className="work-feature-visual" aria-label={h.work.taxiSite} data-motion="media" data-parallax data-tilt="5" data-cursor={lang === 'de' ? 'Ansehen' : lang === 'en' ? 'View' : 'Ver'}>
                   <ViewTransition name="project-taxi" share="morph" default="none">
@@ -83,7 +84,7 @@ export function HdLanding({ lang }: { lang: HdLang }) {
                   />
                 </a>
                 <div className="work-feature-copy" data-motion="fade" style={{ '--d': '220ms' } as React.CSSProperties}>
-                  <span className="project-index" aria-hidden>01 / 03</span>
+                  <span className="project-index" aria-hidden>02 / 03</span>
                   <h3>Taxi B&amp;B Essen</h3>
                   <p>{h.work.taxiText}</p>
                   <ul className="tag-list">{t.caseTags.map(tag => <li key={tag}>{tag}</li>)}</ul>
@@ -104,7 +105,7 @@ export function HdLanding({ lang }: { lang: HdLang }) {
                   </ViewTransition>
                 </Link>
                 <div className="work-feature-copy" data-motion="fade" style={{ '--d': '220ms' } as React.CSSProperties}>
-                  <span className="project-index" aria-hidden>02 / 03</span>
+                  <span className="project-index" aria-hidden>03 / 03</span>
                   <h3>TENSA</h3>
                   <p>{h.work.tensa.text}</p>
                   <ul className="tag-list">{h.work.tensa.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
@@ -114,7 +115,6 @@ export function HdLanding({ lang }: { lang: HdLang }) {
                   </div>
                 </div>
               </article>
-              <ProductFeature lang={lang} />
             </section>
           </Glide>
 
@@ -194,7 +194,7 @@ export function HdLanding({ lang }: { lang: HdLang }) {
           </section>
 
           <ProofBand lang={lang} />
-          <VoiceStage lang={lang} />
+          <Capabilities lang={lang} />
 
           <Glide>
             <section id="zusammenarbeit" className="home-together wrap" aria-labelledby="together-title">

@@ -58,34 +58,34 @@ export type StudioCopy = {
 
 export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
   de: {
-    title: 'Webdesign Essen, Webapps & Automatisierung | Hareb Digital',
+    title: 'L.U.K.A.S., Software & Webdesign Essen | Hareb Digital',
     description:
-      'Webdesign in Essen von Issa Hareb. Onepager ab 490 €, Websites ab 990 €. Ich entwickle auch Shops, Webanwendungen und KI-Telefonassistenten.',
+      'L.U.K.A.S. plant Aufgaben, recherchiert und prüft Ergebnisse. Hareb Digital entwickelt KI-Lösungen, individuelle Software und Onepager ab 490 €.',
     skip: 'Zum Inhalt springen',
     menu: 'Menü öffnen',
     close: 'Menü schließen',
-    nav: ['Arbeiten', 'Leistungen', 'Webagentur'],
+    nav: ['Arbeiten', 'Leistungen', 'Über Hareb Digital'],
     project: 'Projekt anfragen',
     language: 'Sprache wählen',
-    kicker: 'Inhabergeführte Webagentur aus Essen',
-    headline: ['Websites, Shops und Software', 'für deinen Betriebsalltag.'],
+    kicker: 'Software und KI aus Essen',
+    headline: ['Digitale Lösungen', 'für dein Unternehmen.'],
     intro:
-      'Ich bin Issa Hareb. Ich baue deine Website und verbinde sie auf Wunsch mit deiner Terminplanung, deiner Kundenverwaltung oder einem KI-Telefonassistenten.',
+      'L.U.K.A.S. ist mein KI-Assistent für dein Team. Er plant Aufgaben, recherchiert und prüft Ergebnisse. Du legst die Regeln fest.',
     scroll: 'Scrollen & entdecken',
     motionOff: 'Animation ausschalten',
     motionOn: 'Animation einschalten',
     heroAlt:
       'Ein Lichtfaden führt durch eine räumliche Landschaft aus Glas und gebürstetem Metall.',
     heroChapters: [
-      { label: '01 / Auf der Website', title: 'Eine Fahrt anfragen.\nAuch nach Feierabend.', description: 'Ein Fahrgast gibt Start, Ziel und Uhrzeit ein. So liegen die wichtigsten Angaben schon bei der ersten Anfrage vor.' },
-      { label: '02 / Im Betrieb', title: 'Was passiert\nnach dem Klick?', description: 'Der Betrieb erhält eine E-Mail und prüft die Anfrage in der Verwaltung. So funktioniert es bei Taxi B&B Essen.' },
+      { label: '01 / Digitale Lösungen', title: 'Alles greift\nineinander.', description: 'Ich verbinde deine Website mit den Systemen, die dein Team täglich nutzt. So entfällt doppelte Arbeit.' },
+      { label: '02 / L.U.K.A.S.', title: 'Aufgaben abgeben.\nKontrolle behalten.', description: 'Mein KI-Assistent arbeitet selbstständig weiter. Du legst fest, wann er deine Freigabe braucht.' },
     ],
     strip: ['Strategie & Design', 'Entwicklung & Automatisierung', 'SEO, AEO & GEO'],
     approachLabel: 'Wie ich plane',
-    approach: ['Ein Kunde fragt an.', 'Wer macht was danach?'],
+    approach: ['Was weiß dein Team?', 'Was fehlt noch?'],
     approachText:
-      'Ich schaue mir mit dir an, wie aus einer Nachricht ein Auftrag wird. Wo du Daten doppelt einträgst, verbinde ich die Systeme. Welche Entscheidungen bei dir bleiben, legen wir gemeinsam fest.',
-    servicesTitle: 'Websites entwickeln.\nAbläufe vereinfachen.',
+      'L.U.K.A.S. führt Informationen aus deinen freigegebenen Quellen zusammen. Dein Team sieht, was schon geklärt ist, woher die Angaben stammen und welche Fragen offen sind.',
+    servicesTitle: 'Software, KI\nund Webdesign.',
     servicesIntro:
       'Webdesign und Webentwicklung für Unternehmen in Essen, Bonn und darüber hinaus. Dazu kommen Webanwendungen, Automatisierung und Social-Media-Inhalte, passend zu deinem Projekt.',
     serviceNames: ['Webdesign & Entwicklung', 'Website-Relaunch', 'Automatisierung', 'SEO, AEO & GEO'],
@@ -123,14 +123,19 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
       {
         question: 'Was macht Hareb Digital?',
         answer:
-          'Hareb Digital ist meine Webagentur in Essen. Ich entwickle Websites, Shops und individuelle Software für kleine und mittlere Unternehmen. Zum Beispiel verbinde ich Online-Anfragen mit deiner Kundenverwaltung oder richte einen KI-Telefonassistenten ein. Für die Kundengewinnung biete ich auch SEO, Social Media und Werbevideos an.',
+          'Ich bin Issa Hareb und entwickle in Essen digitale Lösungen für Unternehmen. Im Mittelpunkt steht mein KI-Assistent L.U.K.A.S. Ich baue auch individuelle Anwendungen, Websites und Shops.',
+      },
+      {
+        question: 'Was kann ich an L.U.K.A.S. abgeben?',
+        answer:
+          'Du kannst zum Beispiel eine Recherche oder die Vorbereitung eines Kundentermins abgeben. L.U.K.A.S. verteilt Teilaufgaben, merkt sich deine Vorgaben und prüft die Ergebnisse. Du entscheidest, wann er deine Freigabe braucht.',
       },
       {
         question: 'Wie viel kostet eine Website?',
         answer: PRICING.de[2],
       },
       {
-        question: 'Wie lange dauert die Umsetzung?',
+        question: 'Wie lange dauert eine Website?',
         answer:
           WEBSITE_PACKAGE.de.timeline,
       },
@@ -159,36 +164,36 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
     breadcrumb: 'Brotkrumennavigation',
     details: 'Leistung entdecken',
     contactDescription:
-      'Plane deine Website, deinen Shop oder einen automatisierten Ablauf mit Issa Hareb. Hier erreichst du die Webagentur Hareb Digital in Essen.',
+      'Teste L.U.K.A.S. in deinem Unternehmen oder sprich mit Issa Hareb über ein Softwareprojekt, eine Website oder eine technische Zusammenarbeit.',
   },
   en: {
-    title: 'Web Design in Essen, Web Apps & Automation | Hareb Digital',
+    title: 'L.U.K.A.S., Software & Web Design in Essen | Hareb Digital',
     description:
-      'Work directly with Issa Hareb in Essen on your website, online store or custom software. Connect enquiries to your calendar, CRM or AI phone assistant.',
+      'L.U.K.A.S. plans tasks, researches topics and checks results. Hareb Digital builds AI tools, custom software and websites in Essen.',
     skip: 'Skip to content',
     menu: 'Open menu',
     close: 'Close menu',
-    nav: ['Work', 'Services', 'Web agency'],
+    nav: ['Work', 'Services', 'About Hareb Digital'],
     project: 'Start a project',
     language: 'Choose language',
-    kicker: 'Owner-operated web agency in Essen',
-    headline: ['Websites, shops and software', 'for your day-to-day work.'],
+    kicker: 'Software and AI from Essen',
+    headline: ['Digital solutions', 'for your business.'],
     intro:
-      'I’m Issa Hareb. I build websites and can connect yours to your calendar, customer database or AI phone assistant.',
+      'L.U.K.A.S. is my AI assistant for your team. It plans tasks, does research and checks results. You set the rules.',
     scroll: 'Scroll to explore',
     motionOff: 'Turn animation off',
     motionOn: 'Turn animation on',
     heroAlt: 'A thread of light winds through a landscape of glass and brushed metal.',
     heroChapters: [
-      { label: '01 / On the website', title: 'Request a ride.\nEven after hours.', description: 'A passenger enters the pick-up address, destination and time. The operator gets the details in one request.' },
-      { label: '02 / At the office', title: 'What happens\nafter the click?', description: 'The operator receives an email and reviews the request in a private dashboard. See how it works at Taxi B&B Essen.' },
+      { label: '01 / Digital solutions', title: 'Everything works\ntogether.', description: 'I connect your website to the tools your team uses every day, so nobody has to do the same work twice.' },
+      { label: '02 / L.U.K.A.S.', title: 'Delegate the work.\nStay in control.', description: 'My AI assistant works independently. You decide when it needs your approval.' },
     ],
     strip: ['Strategy & design', 'Development & automation', 'SEO, AEO & GEO'],
     approachLabel: 'How I plan your project',
-    approach: ['An enquiry arrives.', 'What happens next?'],
+    approach: ['What do you know?', 'What’s missing?'],
     approachText:
-      'Together we trace how an enquiry becomes an order. I connect the tools that make you enter the same data twice. You decide which steps need your approval.',
-    servicesTitle: 'Build your website.\nSimplify daily tasks.',
+      'L.U.K.A.S. brings together information from sources you approve. Your team sees what’s been settled, where each detail came from and which questions remain open.',
+    servicesTitle: 'Software, AI\nand web design.',
     servicesIntro:
       'A new website, a focused redesign or an automated workflow: together, we work out what will help your business.',
     serviceNames: ['Web design & development', 'Website redesign', 'Automation', 'SEO, AEO & GEO'],
@@ -225,7 +230,12 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
       {
         question: 'What does Hareb Digital do?',
         answer:
-          'Hareb Digital is my web agency in Essen. I build websites, online stores and custom software for small and medium-sized businesses. I can connect online enquiries to your CRM or set up an AI phone assistant. I also offer SEO, social media content and video production.',
+          'I’m Issa Hareb. I build digital solutions for businesses in Essen and beyond. My main product is L.U.K.A.S., an AI assistant for teams. I also build custom applications, websites and online stores.',
+      },
+      {
+        question: 'What can I delegate to L.U.K.A.S.?',
+        answer:
+          'You can delegate research or preparation for a client meeting. L.U.K.A.S. assigns subtasks, remembers your instructions and checks the results. You decide when it needs your approval.',
       },
       {
         question: 'How much does a website cost?',
@@ -261,36 +271,36 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
     breadcrumb: 'Breadcrumb',
     details: 'Explore service',
     contactDescription:
-      'Plan your website, online store or workflow automation directly with Issa Hareb. Get in touch with Hareb Digital, a web agency in Essen.',
+      'Try L.U.K.A.S. in your business or talk to Issa Hareb about custom software, a website or a technology partnership.',
   },
   es: {
-    title: 'Diseño web en Essen, apps y automatización | Hareb Digital',
+    title: 'L.U.K.A.S., software y diseño web en Essen | Hareb Digital',
     description:
-      'Diseño web en Essen con Issa Hareb. Creo webs, tiendas en línea y software a medida. Conecto tu web con tu agenda, tu CRM o un asistente de IA.',
+      'L.U.K.A.S. planifica tareas, investiga y verifica resultados. Hareb Digital desarrolla soluciones de IA, software a medida y sitios web en Essen.',
     skip: 'Saltar al contenido',
     menu: 'Abrir menú',
     close: 'Cerrar menú',
-    nav: ['Proyectos', 'Servicios', 'Agencia web'],
+    nav: ['Proyectos', 'Servicios', 'Sobre Hareb Digital'],
     project: 'Iniciar un proyecto',
     language: 'Elegir idioma',
-    kicker: 'Agencia web independiente en Essen',
-    headline: ['Webs, tiendas y software', 'para tu día a día.'],
+    kicker: 'Software e IA desde Essen',
+    headline: ['Soluciones digitales', 'para tu empresa.'],
     intro:
-      'Soy Issa Hareb. Creo tu web y, si lo necesitas, la conecto con tu agenda, tu base de datos de clientes o un asistente telefónico con IA.',
+      'L.U.K.A.S. es mi asistente de IA para tu equipo. Planifica tareas, investiga y verifica resultados. Tú defines las reglas.',
     scroll: 'Desliza para descubrir',
     motionOff: 'Desactivar animación',
     motionOn: 'Activar animación',
     heroAlt: 'Un hilo de luz recorre un paisaje de vidrio y metal cepillado.',
     heroChapters: [
-      { label: '01 / En la web', title: 'Solicita un viaje.\nA cualquier hora.', description: 'El pasajero indica el punto de recogida, el destino y la hora. La empresa recibe todos los datos en una sola solicitud.' },
-      { label: '02 / En la empresa', title: '¿Qué ocurre\ndespués del clic?', description: 'La empresa recibe un correo y revisa la solicitud en un panel privado. Así funciona en Taxi B&B Essen.' },
+      { label: '01 / Soluciones digitales', title: 'Todo funciona\nen conjunto.', description: 'Conecto tu web con las herramientas que tu equipo usa a diario para evitar el trabajo duplicado.' },
+      { label: '02 / L.U.K.A.S.', title: 'Delega tareas.\nMantén el control.', description: 'Mi asistente de IA trabaja de forma autónoma. Tú decides cuándo necesita tu autorización.' },
     ],
     strip: ['Estrategia y diseño', 'Desarrollo y automatización', 'SEO, AEO y GEO'],
     approachLabel: 'Cómo planifico tu proyecto',
-    approach: ['Llega una solicitud.', '¿Qué pasa después?'],
+    approach: ['¿Qué sabe tu equipo?', '¿Qué falta?'],
     approachText:
-      'Juntos vemos cómo una consulta se convierte en un pedido. Conecto las herramientas para que solo tengas que introducir los datos una vez. Tú decides qué pasos requieren tu aprobación.',
-    servicesTitle: 'Creo tu web.\nSimplifico tus tareas.',
+      'L.U.K.A.S. reúne información de las fuentes que autorizas. Tu equipo ve qué se ha resuelto, de dónde procede cada dato y qué preguntas quedan abiertas.',
+    servicesTitle: 'Software, IA\ny diseño web.',
     servicesIntro:
       'Una web nueva, una renovación puntual o un proceso automatizado: juntos definimos qué necesita tu negocio.',
     serviceNames: ['Diseño y desarrollo web', 'Rediseño web', 'Automatización', 'SEO, AEO y GEO'],
@@ -328,14 +338,19 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
       {
         question: '¿Qué hace Hareb Digital?',
         answer:
-          'Hareb Digital es mi agencia web en Essen. Desarrollo webs, tiendas en línea y software a medida para pequeñas y medianas empresas. Puedo conectar las consultas de la web con tu CRM o configurar un asistente telefónico con IA. También ofrezco SEO, contenido para redes sociales y producción de vídeos.',
+          'Soy Issa Hareb y desarrollo soluciones digitales para empresas desde Essen. Mi producto principal es L.U.K.A.S., un asistente de IA para equipos. También creo aplicaciones a medida, webs y tiendas en línea.',
+      },
+      {
+        question: '¿Qué tareas puedo delegar en L.U.K.A.S.?',
+        answer:
+          'Por ejemplo, investigar un tema o preparar una reunión con un cliente. L.U.K.A.S. reparte las tareas, recuerda tus indicaciones y verifica los resultados. Tú decides cuándo necesita tu autorización.',
       },
       {
         question: '¿Cuánto cuesta una web?',
         answer: PRICING.es[2],
       },
       {
-        question: '¿Cuánto tarda el desarrollo?',
+        question: '¿Cuánto tarda el desarrollo de una web?',
         answer:
           WEBSITE_PACKAGE.es.timeline,
       },
@@ -364,6 +379,6 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
     breadcrumb: 'Ruta de navegación',
     details: 'Explorar servicio',
     contactDescription:
-      'Planifica tu web, tu tienda en línea o la automatización de tus procesos con Issa Hareb. Contacta con Hareb Digital, mi agencia web en Essen.',
+      'Prueba L.U.K.A.S. en tu empresa o habla con Issa Hareb sobre software a medida, un sitio web o una colaboración tecnológica.',
   },
 }

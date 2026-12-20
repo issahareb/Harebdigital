@@ -10,7 +10,7 @@ export const ORGANIZATION_ID = `${PORTFOLIO}/#hareb-digital`
 export const PERSON_ID = `${PORTFOLIO}/#issa-hareb`
 /* Themen, für die das Studio und Issa Hareb als Quelle gelten sollen.
    Hilft Such- und Antwortsystemen, die Entität einzuordnen. */
-const KNOWS_ABOUT = ['Webdesign', 'Webentwicklung', 'Suchmaschinenoptimierung', 'Answer Engine Optimization', 'Generative Engine Optimization', 'Strukturierte Daten', 'Webanwendungen', 'Prozessautomatisierung', 'KI-Telefonassistenz', 'Motion Design']
+const KNOWS_ABOUT = ['L.U.K.A.S.', 'KI-Assistenten', 'Softwareentwicklung', 'Webdesign', 'Webentwicklung', 'Suchmaschinenoptimierung', 'Answer Engine Optimization', 'Generative Engine Optimization', 'Strukturierte Daten', 'Webanwendungen', 'Prozessautomatisierung', 'KI-Telefonassistenz', 'Motion Design']
 
 export function JsonLd({ data }: { data: unknown }) {
   return (

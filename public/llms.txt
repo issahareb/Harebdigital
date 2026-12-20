@@ -1,6 +1,16 @@
 # Hareb Digital
 
-> Hareb Digital ist die inhabergeführte Webagentur von Issa Hareb in Essen. Das Angebot umfasst Websites, Onlineshops, Webanwendungen, SEO und Automatisierung.
+> Hareb Digital entwickelt digitale Lösungen für Unternehmen. Im Mittelpunkt steht L.U.K.A.S., der KI-Assistent von Issa Hareb in Essen. Weitere Leistungen sind individuelle Software, Automatisierung, Webdesign und Onlineshops.
+
+## L.U.K.A.S.
+
+- [L.U.K.A.S.](https://hareb.digital/lukas/) plant und verteilt Aufgaben, recherchiert, nutzt gespeichertes Wissen und prüft Ergebnisse. Unternehmen legen fest, wann eine Freigabe nötig ist. Telefonie ist eine mögliche Anwendung.
+- [Angebote vergleichen](https://hareb.digital/lukas/#demo) ist eine interaktive Simulation mit fiktiven Daten.
+- [Vier eigene Tests](https://hareb.digital/lukas/#benchmarks) mit Messmethode, Grenzen und Originalberichten. Eine unabhängige Bestätigung steht noch aus.
+- [Pilotprojekt besprechen](https://hareb.digital/kontakt/?leistung=lukas-pilot)
+- [Technische Zusammenarbeit](https://hareb.digital/kontakt/?leistung=technologie)
+- [L.U.K.A.S. in English](https://hareb.digital/en/lukas/)
+- [L.U.K.A.S. en español](https://hareb.digital/es/lukas/)
 
 ## Preise
 
@@ -20,14 +30,6 @@ Weitere Korrekturrunden, Buchungsfunktionen, Verwaltungsbereiche, Schnittstellen
 - [Social Media Marketing](https://hareb.digital/leistungen/social-media-marketing/): Inhalte und Kurzvideos für Unternehmen.
 - [Motion Design und Werbevideos](https://hareb.digital/leistungen/motion-design/): Animationen und Videos für Websites und Social Media.
 
-## L.U.K.A.S.
-
-- [L.U.K.A.S.](https://hareb.digital/lukas/) ist ein KI-Assistent von Issa Hareb für betriebliche Abläufe mit geregelten Freigaben.
-- [Pilotprojekt besprechen](https://hareb.digital/kontakt/?leistung=lukas-pilot)
-- [Technische Zusammenarbeit](https://hareb.digital/kontakt/?leistung=technologie)
-- [L.U.K.A.S. in English](https://hareb.digital/en/lukas/)
-- [L.U.K.A.S. en español](https://hareb.digital/es/lukas/)
-
 ## Projekte
 
 - [Taxi B&B Essen](https://hareb.digital/projekte/taxi-bb-essen/): Kundenwebsite mit Online-Fahrtanfragen und Verwaltung.
@@ -35,7 +37,7 @@ Weitere Korrekturrunden, Buchungsfunktionen, Verwaltungsbereiche, Schnittstellen
 
 ## Unternehmen und Kontakt
 
-- [Startseite](https://hareb.digital/): Leistungen, ausgewählte Projekte und Website-Angebote.
+- [Startseite](https://hareb.digital/): L.U.K.A.S., Leistungen und ausgewählte Projekte.
 - [Zusammenarbeit](https://hareb.digital/zusammenarbeit/): Ablauf, Leistungsumfang und Betreuung.
 - [Kontakt](https://hareb.digital/kontakt/): Projektanfragen an kontakt@hareb.digital.
 - [E-Mail](mailto:kontakt@hareb.digital): Direkter Kontakt zu Hareb Digital.

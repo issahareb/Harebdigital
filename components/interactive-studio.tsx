@@ -65,7 +65,7 @@ export function GoalExperience({ embedded = false }: { embedded?: boolean }) {
       </div>
       <div className={s.previewStage}><SitePreview goal={goal} /><span className={s.stageCaption} aria-live="polite"><Check size={14} />{goals.find(item => item.value === goal)?.label}<span>Deine Auswahl verändert die Vorschau.</span></span></div>
     </div>
-    {!embedded && <a className={s.nextChapter} href="#handwerker-demo">Und was passiert nach dem Klick?<ArrowDown size={17} /></a>}
+    {!embedded && <a className={s.nextChapter} href="#handwerker-demo">Terminbuchung ausprobieren<ArrowDown size={17} /></a>}
   </section>
 }
 

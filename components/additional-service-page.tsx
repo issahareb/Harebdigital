@@ -34,7 +34,7 @@ export function AdditionalServicePage({service:s}: {service:Service}) {
     {(s.slug === 'motion-design' || s.slug === 'social-media-marketing') && <><MotionFeature lang="de" /><TikTokCaseStudy lang="de" /></>}
     {s.slug === 'ki-telefonie' && <>
       <VoiceOffer lang="de" />
-      <Link className="text-link" href="/lukas/" data-track-id="phone-lukas">L.U.K.A.S. kennenlernen und Rückruf durchspielen</Link>
+      <Link className="text-link" href="/lukas/" data-track-id="phone-lukas">Was L.U.K.A.S. noch kann</Link>
     </>}
     <section className="service-buying-questions" aria-label="Fragen zur Zusammenarbeit"><h2>Vor dem Projektstart</h2>{SERVICE_QUESTIONS[s.slug]?.map(item => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>
     <LocalServices currentPath={`/leistungen/${s.slug}/`} />
