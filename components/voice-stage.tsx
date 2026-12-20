@@ -127,10 +127,9 @@ export function VoiceStage({ lang }: { lang: HdLang }) {
   }
 
   return (
-    <section className="voice-stage wrap" aria-labelledby="voice-heading" id="lukas">
-      <div className="voice-copy" data-motion="fade">
+    <div className="voice-stage" role="group" aria-label={t.title}>
+      <div className="voice-copy">
         <span className="eyebrow">{t.title}</span>
-        <h2 id="voice-heading">L.U.K.A.S.</h2>
         <p>{t.intro}</p>
         <a href={`tel:${marke.telefon.replace(/\s/g, '')}`} onClick={stop} data-track-id="home-lukas-call">
           <Phone size={17} aria-hidden />{t.call}
@@ -158,6 +157,6 @@ export function VoiceStage({ lang }: { lang: HdLang }) {
         </button>
         {state === 'silent' && <small role="status">{t.silent}</small>}
       </div>
-    </section>
+    </div>
   )
 }

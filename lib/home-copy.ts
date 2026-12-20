@@ -25,7 +25,7 @@ export function homeCopy(lang: HdLang) {
   if (lang === 'de') return {
     more: 'Mehr erfahren',
     less: 'Weniger anzeigen',
-    servicesIntro: 'für Unternehmen in Essen, Bonn und darüber hinaus. Ich entwickle auch Software für deinen Betrieb und automatisiere Abläufe mit und ohne KI.',
+    servicesIntro: 'verbinde ich mit deinen internen Abläufen. So landen Anfragen direkt dort, wo dein Team sie bearbeitet.',
     servicesLink: 'Webdesign und Webentwicklung',
     categories: [
       {
@@ -60,12 +60,13 @@ export function homeCopy(lang: HdLang) {
       {
         id: 'ablaeufe',
         title: 'Automatisierung & KI',
-        summary: 'Wiederkehrende Aufgaben und Anrufe nach deinen Regeln bearbeiten.',
+        summary: 'L.U.K.A.S. übernimmt Aufgaben nach deinen Regeln.',
         items: [
+          { label: 'L.U.K.A.S.', text: 'KI-Assistent für dein Team', href: '/lukas/' },
           { label: 'Automatisierung', text: 'Weniger Routine. Mehr Freiraum.', href: '/leistungen/automatisierung/' },
           { label: 'KI-Telefonie', text: 'Deine KI nimmt ab, während du arbeitest', href: '/leistungen/ki-telefonie/' },
         ],
-        lead: 'Wie aus einer Anfrage ein Termin wird, kannst du hier ausprobieren. Auch die Telefonstimme hörst du direkt auf der Seite.',
+        lead: 'Wir legen fest, welche Informationen L.U.K.A.S. nutzen darf, welche Aufgaben er übernimmt und wann er nachfragt.',
         demos: ['automation', 'booking', 'voice'],
       },
       {
@@ -106,7 +107,7 @@ export function homeCopy(lang: HdLang) {
   if (lang === 'en') return {
     more: 'Learn more',
     less: 'Show less',
-    servicesIntro: 'for businesses in Essen, Bonn and beyond, plus web applications, automation and social media content.',
+    servicesIntro: 'work hand in hand with your existing software, so enquiries go straight to the people handling them.',
     servicesLink: 'Web design and development',
     categories: [
       {
@@ -141,12 +142,13 @@ export function homeCopy(lang: HdLang) {
       {
         id: 'ablaeufe',
         title: 'Automation & AI',
-        summary: 'Handle recurring tasks and calls according to your rules.',
+        summary: 'L.U.K.A.S. handles tasks according to your rules.',
         items: [
+          { label: 'L.U.K.A.S.', text: 'AI assistant for your team', href: '/en/lukas/' },
           { label: 'Automation', text: 'Less routine. More room to grow.', href: '/en/leistungen/automatisierung/' },
-          { label: 'AI phone assistant', text: 'Your AI answers while you work', href: '/en/lukas/#lukas' },
+          { label: 'AI phone assistant', text: 'AI call handling · In German', href: '/leistungen/ki-telefonie/' },
         ],
-        lead: 'Decide when a call can be handled automatically and when a person takes over. Listen to the phone assistant below.',
+        lead: 'We define which information L.U.K.A.S. can use, which tasks it takes on and when it needs to ask you.',
         demos: ['voice'],
       },
       {
@@ -186,7 +188,7 @@ export function homeCopy(lang: HdLang) {
   return {
     more: 'Saber más',
     less: 'Mostrar menos',
-    servicesIntro: 'para empresas de Essen, Bonn y más allá, además de aplicaciones web, automatización y contenido para redes sociales.',
+    servicesIntro: 'integrados con tus herramientas para que cada consulta llegue al equipo que la gestiona.',
     servicesLink: 'Diseño y desarrollo web',
     categories: [
       {
@@ -221,12 +223,13 @@ export function homeCopy(lang: HdLang) {
       {
         id: 'ablaeufe',
         title: 'Automatización e IA',
-        summary: 'Gestiona tareas recurrentes y llamadas según tus reglas.',
+        summary: 'L.U.K.A.S. gestiona tareas según tus reglas.',
         items: [
+          { label: 'L.U.K.A.S.', text: 'Asistente de IA para tu equipo', href: '/es/lukas/' },
           { label: 'Automatización', text: 'Menos rutina. Más libertad.', href: '/es/leistungen/automatisierung/' },
-          { label: 'Teléfono con IA', text: 'Tu IA atiende mientras trabajas', href: '/es/lukas/#lukas' },
+          { label: 'Telefonía con IA', text: 'Atención telefónica · En alemán', href: '/leistungen/ki-telefonie/' },
         ],
-        lead: 'Tú decides qué llamadas se pueden atender automáticamente y cuándo debe intervenir una persona. Escucha al asistente a continuación.',
+        lead: 'Definimos qué información puede usar L.U.K.A.S., qué tareas asume y cuándo debe consultarte.',
         demos: ['voice'],
       },
       {

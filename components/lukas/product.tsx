@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowDown, ArrowUpRight, AudioLines } from 'lucide-react'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import type { HdLang } from '@/lib/hd-texte'
 import { DOMAIN, PORTFOLIO } from '@/lib/marke'
 import { localizedPath } from '@/lib/locale'
@@ -8,32 +8,33 @@ import { SiteHeader } from '../site-header'
 import { SiteFooter } from '../site-footer'
 import { PageTransition } from '../page-transition'
 import { JsonLd, ORGANIZATION_ID, PERSON_ID } from '../studio-schema'
-import { VoiceStage } from '../voice-stage'
+import { Benchmarks } from './benchmarks'
+import { Capabilities } from './capabilities'
 import { Constellation } from './constellation'
-import { Callback } from './callback'
+import { OfferDemo } from './offer-demo'
 import s from './product.module.css'
 
 const copy = {
   de: {
-    title: 'L.U.K.A.S. – KI-Assistent für Unternehmen | Hareb Digital',
+    title: 'L.U.K.A.S. – KI-Agent für Unternehmen | Hareb Digital',
     description:
-      'Lerne den KI-Assistenten von Hareb Digital kennen. Spiele einen Rückruf mit Freigabe durch, höre Telefonbeispiele und plane deinen eigenen Piloten.',
-    label: 'Eigene Entwicklung von Hareb Digital',
-    lead: 'Ein KI-Assistent, der Aufgaben nach deinen Regeln bearbeitet.',
+      'L.U.K.A.S. verteilt Aufgaben, prüft Quellen und bereitet Entscheidungen vor. Vergleiche in der Demo zwei Angebote nach Budget und Lieferfrist.',
+    label: 'Eigenentwicklung von Hareb Digital',
+    lead: 'Ein KI-Agent für die Aufgaben deines Teams.',
     intro:
-      'Was darf die KI selbst erledigen? Wann muss sie bei dir nachfragen? Probier es an einer Rückrufbitte aus.',
-    explore: 'Ablauf testen',
-    listen: 'Stimme hören',
+      'L.U.K.A.S. delegiert Teilaufgaben, prüft Quellen und setzt die Arbeit nach einer Pause fort. Du bestimmst das Budget und was deine Freigabe braucht.',
+    explore: 'Demo starten',
+    results: 'Testergebnisse',
     more: 'L.U.K.A.S. entdecken',
     short:
-      'Eine Kundin verschiebt ihren Rückruf. Wie merkt sich der Assistent die neue Uhrzeit und wann darf er handeln?',
+      'L.U.K.A.S. plant Aufgaben, verteilt die Arbeit und hält Ergebnisse fest. Dein Team kann jederzeit sehen, was erledigt ist und wo eine Entscheidung ansteht.',
     pilot: 'Pilot besprechen',
     eyebrow: 'Pilotprojekt',
-    heading: 'Welchen Ablauf möchtest du abgeben?',
+    heading: 'Welche Aufgabe kostet euch Zeit?',
     detail:
-      'Wir wählen eine Aufgabe und eine Anbindung. Mit Testdaten prüfen wir, was der Agent eigenständig abschließt, wie oft du eingreifen musst und was ein erledigter Vorgang kostet.',
+      'Wir wählen einen Ablauf und eine Anbindung. Mit Testdaten messen wir, was L.U.K.A.S. selbst erledigt, wie oft dein Team eingreift und was jeder abgeschlossene Vorgang kostet.',
     limit:
-      'Im Abschlussbericht vergleichst du die Ergebnisse mit deinem bisherigen Ablauf. Wir vereinbaren die Erfolgskriterien vorab. Der Preis richtet sich nach dem Umfang.',
+      'Wir legen vorab fest, woran du den Erfolg misst. Der Abschlussbericht vergleicht die Ergebnisse mit eurem bisherigen Ablauf. Der Preis richtet sich nach dem Umfang.',
     licence:
       'Der Quellcode steht unter der AGPL-3.0. Einrichtung, Integration und laufende Betreuung kannst du separat beauftragen.',
     partner: 'Integration besprechen',
@@ -41,55 +42,55 @@ const copy = {
     code: 'Quellcode',
   },
   en: {
-    title: 'L.U.K.A.S. – AI assistant for businesses | Hareb Digital',
+    title: 'L.U.K.A.S. – AI agent for businesses | Hareb Digital',
     description:
-      'Meet the AI assistant built by Hareb Digital. Try a callback with an approval step, listen to voice samples and explore a pilot for your business.',
+      'L.U.K.A.S. delegates tasks, checks sources and helps your team make decisions. Try comparing two quotes against a budget and delivery deadline.',
     label: 'Built by Hareb Digital',
-    lead: 'An AI assistant that follows your rules.',
+    lead: 'An AI agent for your team’s daily work.',
     intro:
-      'What can the assistant handle on its own? When does it need your approval? Try a callback request to find out.',
-    explore: 'Try the workflow',
-    listen: 'Hear the voice',
+      'L.U.K.A.S. delegates subtasks, checks sources and picks up where it left off. You set the budget and decide which steps need your approval.',
+    explore: 'Start demo',
+    results: 'Test results',
     more: 'Explore L.U.K.A.S.',
     short:
-      'A customer reschedules a call. How does the assistant remember the new time, and when can it act?',
+      'L.U.K.A.S. plans tasks, delegates work and keeps track of results. Your team can see what’s done and where a decision is needed.',
     pilot: 'Plan a pilot',
     eyebrow: 'Pilot project',
-    heading: 'Which task would you hand over?',
+    heading: 'Which task takes up your team’s time?',
     detail:
-      'We choose one workflow and one integration. Using test data, we measure which tasks the agent finishes on its own, how often you need to step in and what each completed task costs.',
+      'We choose one workflow and one integration. With test data, we measure what L.U.K.A.S. completes on its own, how often your team steps in and how much each completed task costs.',
     limit:
-      'The final report compares the pilot to your existing workflow. We agree on success criteria in advance. Pricing depends on scope.',
+      'We agree on success criteria up front. The final report compares the pilot to your existing workflow. Pricing depends on scope.',
     licence:
       'The source code is available under AGPL-3.0. Setup, integration and ongoing support are separate services.',
     partner: 'Discuss an integration',
-    tech: 'How it works',
+    tech: 'Technical details',
     code: 'Source code',
   },
   es: {
-    title: 'L.U.K.A.S. – Asistente de IA para empresas | Hareb Digital',
+    title: 'L.U.K.A.S. – Agente de IA para empresas | Hareb Digital',
     description:
-      'Conoce al asistente de IA de Hareb Digital. Prueba una devolución de llamada con aprobación, escucha la voz y prepara un piloto para tu empresa.',
+      'L.U.K.A.S. reparte tareas, verifica fuentes y ayuda a tomar decisiones. Compara dos ofertas según el presupuesto y el plazo de entrega en la demo.',
     label: 'Desarrollado por Hareb Digital',
-    lead: 'Un asistente de IA que trabaja según tus reglas.',
+    lead: 'Un agente de IA para el día a día de tu equipo.',
     intro:
-      '¿Qué puede hacer por su cuenta? ¿Cuándo necesita tu permiso? Pruébalo con una solicitud de llamada.',
-    explore: 'Probar el flujo',
-    listen: 'Escuchar la voz',
+      'L.U.K.A.S. delega tareas, verifica fuentes y retoma el trabajo tras una pausa. Tú fijas el presupuesto y decides qué pasos requieren tu aprobación.',
+    explore: 'Iniciar demo',
+    results: 'Resultados',
     more: 'Descubrir L.U.K.A.S.',
     short:
-      'Una clienta cambia la hora de una llamada. ¿Cómo recuerda el asistente la nueva hora y cuándo puede actuar?',
-    pilot: 'Planear un piloto',
+      'L.U.K.A.S. planifica tareas, reparte el trabajo y guarda los resultados. Tu equipo puede ver qué se ha hecho y qué decisiones quedan pendientes.',
+    pilot: 'Planificar un piloto',
     eyebrow: 'Proyecto piloto',
-    heading: '¿Qué tarea te gustaría delegar?',
+    heading: '¿Qué tarea le quita tiempo a tu equipo?',
     detail:
-      'Elegimos un proceso y una integración. Con datos de prueba medimos qué tareas completa el agente por sí solo, cuándo debes intervenir y cuánto cuesta cada tarea completada.',
+      'Elegimos un proceso y una integración. Con datos de prueba medimos qué completa L.U.K.A.S. por su cuenta, cuándo interviene tu equipo y cuánto cuesta cada tarea finalizada.',
     limit:
-      'El informe final compara los resultados con tu proceso actual. Acordamos de antemano los criterios de éxito. El precio depende del alcance.',
+      'Acordamos de antemano los criterios de éxito. El informe final compara los resultados con tu proceso actual. El precio depende del alcance.',
     licence:
       'El código fuente se publica bajo la AGPL-3.0. La instalación, la integración y el soporte se contratan por separado.',
     partner: 'Proponer una integración',
-    tech: 'Cómo funciona',
+    tech: 'Detalles técnicos',
     code: 'Código fuente',
   },
 }
@@ -107,7 +108,7 @@ export function ProductFeature({ lang }: { lang: HdLang }) {
       </div>
       <div className="work-feature-copy" data-motion="fade">
         <span className="project-index" aria-hidden>
-          03 / 03
+          01 / 03
         </span>
         <h3>L.U.K.A.S.</h3>
         <span className="project-status">{t.label}</span>
@@ -122,10 +123,15 @@ export function ProductFeature({ lang }: { lang: HdLang }) {
             {t.more}
             <ArrowUpRight size={16} aria-hidden />
           </Link>
-          <a className="text-link" href="#lukas">
-            {t.listen}
-            <AudioLines size={17} aria-hidden />
-          </a>
+          <Link
+            className="text-link"
+            href={localizedPath(lang, '/lukas/#demo')}
+            data-track-id="home-lukas-demo"
+            transitionTypes={['nav-forward']}
+          >
+            {t.explore}
+            <ArrowUpRight size={17} aria-hidden />
+          </Link>
         </div>
       </div>
     </article>
@@ -152,9 +158,9 @@ export function Product({ lang }: { lang: HdLang }) {
                   <span>{t.explore}</span>
                   <ArrowDown size={18} aria-hidden />
                 </a>
-                <a className="text-link" href="#lukas">
-                  {t.listen}
-                  <AudioLines size={19} aria-hidden />
+                <a className="text-link" href="#benchmarks" data-track-id="lukas-benchmarks">
+                  {t.results}
+                  <ArrowDown size={19} aria-hidden />
                 </a>
               </div>
             </div>
@@ -162,8 +168,9 @@ export function Product({ lang }: { lang: HdLang }) {
               <Constellation lang={lang} />
             </div>
           </section>
-          <Callback lang={lang} />
-          <VoiceStage lang={lang} />
+          <OfferDemo lang={lang} />
+          <Capabilities lang={lang} />
+          <Benchmarks lang={lang} />
           <section className={s.pilot} id="pilot">
             <div className="wrap">
               <span className="eyebrow">{t.eyebrow}</span>

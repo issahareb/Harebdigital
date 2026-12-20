@@ -1,9 +1,9 @@
 import type { HdLang } from '@/lib/hd-texte'
 
 const ITEMS: Record<HdLang, string[]> = {
-  de: ['Webdesign', 'SEO, AEO & GEO', 'Automatisierung', 'Webanwendungen', 'KI-Telefonie', 'Motion Design'],
-  en: ['Web design', 'SEO, AEO & GEO', 'Automation', 'Web applications', 'AI phone assistant', 'Motion design'],
-  es: ['Diseño web', 'SEO, AEO y GEO', 'Automatización', 'Aplicaciones web', 'Telefonía IA', 'Motion design'],
+  de: ['L.U.K.A.S.', 'Automatisierung', 'Webanwendungen', 'Webdesign', 'SEO, AEO & GEO', 'Motion Design'],
+  en: ['L.U.K.A.S.', 'Automation', 'Web applications', 'Web design', 'SEO, AEO & GEO', 'Motion design'],
+  es: ['L.U.K.A.S.', 'Automatización', 'Aplicaciones web', 'Diseño web', 'SEO, AEO y GEO', 'Motion design'],
 }
 
 function Star() {
