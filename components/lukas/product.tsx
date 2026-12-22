@@ -17,12 +17,11 @@ import s from './product.module.css'
 const copy = {
   de: {
     title: 'L.U.K.A.S. – KI-Agent für Unternehmen | Hareb Digital',
-    description:
-      'L.U.K.A.S. verteilt Aufgaben, prüft Quellen und bereitet Entscheidungen vor. Vergleiche in der Demo zwei Angebote nach Budget und Lieferfrist.',
+    description: 'L.U.K.A.S. unterstützt Vertrieb, Social Media und Kundenservice. Entdecke elf Einsatzbereiche und teste den Angebotsvergleich in der Demo.',
     label: 'KI-Agent von Hareb Digital',
-    lead: 'Dein Team gibt das Ziel vor. L.U.K.A.S. plant die Schritte.',
-    intro:
-      'L.U.K.A.S. delegiert Teilaufgaben, prüft Quellen und setzt die Arbeit nach einer Pause fort. Du bestimmst das Budget und was deine Freigabe braucht.',
+    lead: 'Ein KI-Team für deinen Arbeitsalltag.',
+    intro: 'L.U.K.A.S. recherchiert für den Vertrieb, plant Social-Media-Beiträge und nimmt Anrufe an. Er verteilt Aufgaben an spezialisierte KI-Agenten und merkt sich deine Entscheidungen.',
+    features: 'Funktionen',
     explore: 'Demo starten',
     results: 'Testergebnisse',
     more: 'L.U.K.A.S. entdecken',
@@ -43,12 +42,11 @@ const copy = {
   },
   en: {
     title: 'L.U.K.A.S. – AI agent for businesses | Hareb Digital',
-    description:
-      'L.U.K.A.S. delegates tasks, checks sources and helps your team make decisions. Try comparing two quotes against a budget and delivery deadline.',
+    description: 'L.U.K.A.S. researches sales prospects, plans social posts and answers calls. He delegates to specialist AI agents and remembers your decisions.',
     label: 'AI agent by Hareb Digital',
-    lead: 'Your team sets the goal. L.U.K.A.S. plans the steps.',
-    intro:
-      'L.U.K.A.S. delegates subtasks, checks sources and picks up where it left off. You set the budget and decide which steps need your approval.',
+    lead: 'An AI team for everyday work.',
+    intro: 'L.U.K.A.S. researches sales prospects, plans social posts and answers calls. He delegates to specialist AI agents and remembers your decisions.',
+    features: 'Features',
     explore: 'Start demo',
     results: 'Test results',
     more: 'Explore L.U.K.A.S.',
@@ -69,12 +67,11 @@ const copy = {
   },
   es: {
     title: 'L.U.K.A.S. – Agente de IA para empresas | Hareb Digital',
-    description:
-      'L.U.K.A.S. reparte tareas, verifica fuentes y ayuda a tomar decisiones. Compara dos ofertas según el presupuesto y el plazo de entrega en la demo.',
+    description: 'L.U.K.A.S. busca posibles clientes, planifica publicaciones y atiende llamadas. Reparte tareas entre agentes especializados y recuerda tus decisiones.',
     label: 'Agente de IA de Hareb Digital',
-    lead: 'Tu equipo fija la meta. L.U.K.A.S. planifica los pasos.',
-    intro:
-      'L.U.K.A.S. delega tareas, verifica fuentes y retoma el trabajo tras una pausa. Tú fijas el presupuesto y decides qué pasos requieren tu aprobación.',
+    lead: 'Un equipo de IA para tu día a día.',
+    intro: 'L.U.K.A.S. busca posibles clientes, planifica publicaciones y atiende llamadas. Reparte tareas entre agentes especializados y recuerda tus decisiones.',
+    features: 'Funciones',
     explore: 'Iniciar demo',
     results: 'Resultados',
     more: 'Descubrir L.U.K.A.S.',
@@ -158,7 +155,11 @@ export function Product({ lang }: { lang: HdLang }) {
               <p className={s.lead}>{t.lead}</p>
               <p className={s.introText}>{t.intro}</p>
               <div className={s.actions}>
-                <a className="button button-accent" href="#demo" data-track-id="lukas-demo">
+                <a className="button button-accent" href="#funktionen" data-track-id="lukas-functions">
+                  <span>{t.features}</span>
+                  <ArrowDown size={18} aria-hidden />
+                </a>
+                <a className="text-link" href="#demo" data-track-id="lukas-demo">
                   <span>{t.explore}</span>
                   <ArrowDown size={18} aria-hidden />
                 </a>
@@ -172,9 +173,9 @@ export function Product({ lang }: { lang: HdLang }) {
               <Constellation lang={lang} />
             </div>
           </section>
+          <Capabilities lang={lang} />
           <OfferDemo lang={lang} />
           <Benchmarks lang={lang} />
-          <Capabilities lang={lang} />
           <section className={s.pilot} id="pilot">
             <div className="wrap">
               <span className="eyebrow">{t.eyebrow}</span>
