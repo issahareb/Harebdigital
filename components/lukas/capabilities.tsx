@@ -41,8 +41,8 @@ const copy: Record<HdLang, Copy> = {
     rows: {
       'lukas-social': [
         'Social Media',
-        'Profile gestalten, Beiträge planen und über angebundene Dienste automatisch posten.',
-        'Du eröffnest eine zweite Filiale. L.U.K.A.S. schreibt die Profilbeschreibung, plant die erste Woche und macht aus einem Foto einen Instagram-Text und einen LinkedIn-Beitrag. Wenn die Plattform es über die Anbindung erlaubt, kann er Profile anlegen und pflegen sowie freigegebene Posts zum geplanten Zeitpunkt veröffentlichen.',
+        'Profiltexte schreiben und Beiträge für die automatische Veröffentlichung vorbereiten.',
+        'Du eröffnest eine zweite Filiale. L.U.K.A.S. schreibt die Profilbeschreibung, plant die erste Woche und macht aus einem Foto einen Instagram-Text und einen LinkedIn-Beitrag. Ein angebundenes Planungstool kann die freigegebenen Beiträge automatisch veröffentlichen, wenn es die nötigen Kontorechte hat.',
       ],
       'lukas-vertrieb': [
         'Vertrieb',
@@ -72,7 +72,7 @@ const copy: Record<HdLang, Copy> = {
       'lukas-buero': [
         'Büro & Tagesplanung',
         'Fällige Rückrufe, offene Freigaben und geplante Aufgaben auf einen Blick sehen.',
-        'Du tippst morgens „/heute“ ein und siehst, welcher Rückruf ansteht und welcher Entwurf auf deine Entscheidung wartet. L.U.K.A.S. liest dafür die gespeicherten Einträge direkt aus. Für diese Übersicht fallen keine KI-Modellkosten an.',
+        'Im privaten Personal-Chat tippst du morgens „/heute“ ein und siehst, welcher Rückruf ansteht und welcher Entwurf auf deine Entscheidung wartet. L.U.K.A.S. liest dafür die gespeicherten Einträge direkt aus. Für diese Übersicht fallen keine KI-Modellkosten an.',
       ],
       'lukas-technik': [
         'Softwareentwicklung',
@@ -107,8 +107,8 @@ const copy: Record<HdLang, Copy> = {
     rows: {
       'lukas-social': [
         'Social media',
-        'Shape profiles, plan content and publish automatically through connected services.',
-        'Opening a second location? L.U.K.A.S. writes the bio, plans the first week and turns one photo into an Instagram caption and a LinkedIn post. Where the platform and connector allow it, he can create and manage profiles and publish approved posts on schedule.',
+        'Write profile bios and prepare posts for automatic publishing.',
+        'Opening a second location? L.U.K.A.S. writes the bio, plans the first week and turns one photo into an Instagram caption and a LinkedIn post. A connected scheduling tool with the required account permissions can publish approved posts automatically.',
       ],
       'lukas-vertrieb': [
         'Sales',
@@ -138,7 +138,7 @@ const copy: Record<HdLang, Copy> = {
       'lukas-buero': [
         'Daily planning',
         'See due callbacks, pending approvals and scheduled work together.',
-        'Type “/today” to see which call is due and which draft needs a decision. L.U.K.A.S. reads the saved entries directly, so this overview incurs no AI model charges.',
+        'In a private Personal chat, type “/today” to see which call is due and which draft needs a decision. L.U.K.A.S. reads the saved entries directly, so this overview incurs no AI model charges.',
       ],
       'lukas-technik': [
         'Software development',
@@ -173,8 +173,8 @@ const copy: Record<HdLang, Copy> = {
     rows: {
       'lukas-social': [
         'Redes sociales',
-        'Preparar perfiles, planificar contenido y publicar automáticamente con servicios conectados.',
-        'Abres un segundo local. L.U.K.A.S. redacta la biografía, organiza la primera semana y prepara textos distintos para Instagram y LinkedIn a partir de una foto. Si la plataforma y la integración lo permiten, puede crear y gestionar perfiles y publicar el contenido aprobado a la hora prevista.',
+        'Redactar biografías y preparar contenido para su publicación automática.',
+        'Abres un segundo local. L.U.K.A.S. redacta la biografía, organiza la primera semana y prepara textos distintos para Instagram y LinkedIn a partir de una foto. Una herramienta de programación conectada con los permisos necesarios puede publicar automáticamente el contenido aprobado.',
       ],
       'lukas-vertrieb': [
         'Ventas',
@@ -204,7 +204,7 @@ const copy: Record<HdLang, Copy> = {
       'lukas-buero': [
         'Planificación diaria',
         'Ver llamadas pendientes, solicitudes de aprobación y tareas programadas.',
-        'Escribe «/today» para ver a quién debes llamar y qué borrador espera tu decisión. L.U.K.A.S. consulta los registros guardados directamente. Este resumen no genera costes de uso del modelo de IA.',
+        'En un chat privado de Personal, escribe «/today» (en inglés) para ver a quién debes llamar y qué borrador espera tu decisión. L.U.K.A.S. consulta los registros guardados directamente. Este resumen no genera costes de uso del modelo de IA.',
       ],
       'lukas-technik': [
         'Desarrollo de software',
