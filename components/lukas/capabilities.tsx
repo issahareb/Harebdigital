@@ -1,17 +1,21 @@
-import { FileSearch, GitFork, History, Mail, Phone, ShieldCheck } from 'lucide-react'
+import { CalendarDays, ChartColumn, CodeXml, FileSearch, GitFork, History, Mail, Megaphone, Phone, ShieldCheck, Users } from 'lucide-react'
 import type { HdLang } from '@/lib/hd-texte'
 import { Disclosure } from '../disclosure'
 import { VoiceStage } from '../voice-stage'
 import s from './capabilities.module.css'
 
 const capabilities = [
-  { id: 'lukas-aufgaben', icon: GitFork },
+  { id: 'lukas-social', icon: Megaphone },
+  { id: 'lukas-vertrieb', icon: Users },
+  { id: 'lukas-nachrichten', icon: Mail },
+  { id: 'lukas', icon: Phone },
+  { id: 'lukas-werbung', icon: ChartColumn },
   { id: 'lukas-recherche', icon: FileSearch },
+  { id: 'lukas-buero', icon: CalendarDays },
+  { id: 'lukas-technik', icon: CodeXml },
+  { id: 'lukas-aufgaben', icon: GitFork },
   { id: 'lukas-gedaechtnis', icon: History },
   { id: 'lukas-freigaben', icon: ShieldCheck },
-  { id: 'lukas-nachrichten', icon: Mail },
-  // Existing deep links to the voice samples target the disclosure itself.
-  { id: 'lukas', icon: Phone },
 ] as const
 
 type Row = [title: string, summary: string, example: string]
@@ -22,129 +26,207 @@ type Copy = {
   more: string
   less: string
   listen: string
-  rows: [Row, Row, Row, Row, Row, Row]
+  rows: Record<(typeof capabilities)[number]['id'], Row>
 }
 
 const copy: Record<HdLang, Copy> = {
   de: {
     label: 'L.U.K.A.S. im Einsatz',
-    title: 'Was du abgeben kannst.',
-    intro: 'Du bestimmst, auf welche Daten und Werkzeuge L.U.K.A.S. zugreifen darf. So könnte er dein Team bei der Auswahl eines Lieferanten unterstützen.',
+    title: 'Was übernimmt L.U.K.A.S.?',
+    intro:
+      'Du willst eine neue Filiale eröffnen. L.U.K.A.S. kann die Konkurrenz vor Ort prüfen, Beiträge für die Eröffnung vorbereiten und später Kundenfragen beantworten. Du legst fest, welche Dienste er nutzen darf und wann er nachfragen muss.',
     more: 'Beispiel',
     less: 'Schließen',
     listen: 'Hörbeispiele',
-    rows: [
-      [
-        'Aufgaben verteilen',
-        'Ein Ziel in Teilaufträge zerlegen und die Ergebnisse zusammenführen.',
-        'Du brauchst bis Freitag drei Angebote. L.U.K.A.S. kann einen Agenten mit der Anbietersuche beauftragen und einen zweiten die Anforderungen aus deinem Briefing zusammenstellen lassen.',
+    rows: {
+      'lukas-social': [
+        'Social Media',
+        'Profiltexte schreiben und Beiträge für die automatische Veröffentlichung vorbereiten.',
+        'Du eröffnest eine zweite Filiale. L.U.K.A.S. schreibt die Profilbeschreibung, plant die erste Woche und macht aus einem Foto einen Instagram-Text und einen LinkedIn-Beitrag. Ein angebundenes Planungstool kann die freigegebenen Beiträge automatisch veröffentlichen, wenn es die nötigen Kontorechte hat.',
       ],
-      [
-        'Quellen prüfen',
-        'Angaben vergleichen und offene Fragen markieren.',
-        'Auf der Website steht „sofort lieferbar“, im Angebot „vier Wochen“. L.U.K.A.S. stellt beide Angaben mit Quelle gegenüber. Du siehst, wo sich eine Rückfrage lohnt.',
+      'lukas-vertrieb': [
+        'Vertrieb',
+        'Passende Firmen recherchieren und den ersten Kontakt vorbereiten.',
+        '„Finde fünf Hotels in Essen mit Tagungsräumen.“ L.U.K.A.S. sammelt Links zu den Räumen, vermerkt fehlende Angaben und entwirft für jedes Hotel eine persönliche Anfrage. Du entscheidest, wen du anschreibst.',
       ],
-      [
-        'Arbeit fortsetzen',
-        'Änderungen merken und nach einer Pause am letzten Stand anknüpfen.',
-        'Dein Team erhöht die Stückzahl von 30 auf 50. Wenn die Arbeit am Montag weitergeht, kann L.U.K.A.S. die neue Menge und die Nachricht dazu aufgreifen. Bereits geprüfte Anbieter bleiben im Vergleich.',
+      'lukas-nachrichten': [
+        'Kundenservice',
+        'Anfragen aus Website-Chat, WhatsApp und E-Mail mit deinen Unterlagen beantworten.',
+        'Eine Kundin fragt, ob die Montage im Preis steckt. L.U.K.A.S. prüft die freigegebene Leistungsbeschreibung. Fehlt darin der Preis, kann er eine Rückfrage für dein Team vorbereiten. Im Website-Chat kann eine zusätzliche Prüfung unbelegte Preisangaben vor der Antwort abfangen.',
       ],
-      [
-        'Grenzen setzen',
-        'Zugriffe, Freigaben und Kosten der KI festlegen.',
-        'Du gibst nur den Angebotsordner zum Lesen frei und begrenzt das Budget für die KI-Aufrufe. L.U.K.A.S. darf die Angebote auswerten. Eine Bestellung bleibt dir vorbehalten.',
+      'lukas': [
+        'Telefon & Rückrufe',
+        'Anrufe annehmen, Anliegen erfassen und Rückrufe einplanen.',
+        'Während du auf der Baustelle bist, möchte ein Kunde den Montagstermin verschieben. Mit eingerichteter Telefonie nimmt L.U.K.A.S. die Nummer und den Rückrufwunsch für 16 Uhr auf. Der Rückruf erscheint in deiner Tagesübersicht. Den neuen Termin vereinbarst du im Gespräch.',
       ],
-      [
-        'Nachrichten vorbereiten',
-        'Fehlende Angaben in einer gezielten Rückfrage zusammenfassen.',
-        'Bei einem Angebot fehlen Versandkosten und Liefertermin. L.U.K.A.S. formuliert eine kurze E-Mail an den Anbieter. Du prüfst den Entwurf und entscheidest über den Versand.',
+      'lukas-werbung': [
+        'Werbung & Umsatz',
+        'Ausgaben für Google Ads und Meta Ads mit Anfragen und Umsatz vergleichen.',
+        'Eine Kampagne bringt mehr Klicks. Bringt sie auch mehr Aufträge? Aus deinen Kampagnen- und Verkaufsdaten kann L.U.K.A.S. die Kosten je Auftrag berechnen, wenn sich die Verkäufe zuordnen lassen. Änderungen an Kampagnen sind standardmäßig deaktiviert.',
       ],
-      [
-        'Telefonate annehmen',
-        'Anliegen erfassen und Rückrufwünsche weitergeben.',
-        'Ein Lieferant ruft an, während du im Gespräch bist. Mit eingerichteter Telefonie kann L.U.K.A.S. den Grund des Anrufs, eine Nummer und die passende Rückrufzeit aufnehmen.',
+      'lukas-recherche': [
+        'Einkauf & Recherche',
+        'Angebote vergleichen und Aussagen bis zur Quelle zurückverfolgen.',
+        'Ein Anbieter verspricht auf seiner Website sofortige Lieferung, im Angebot stehen vier Wochen. L.U.K.A.S. zeigt dir beide Fundstellen, kennzeichnet fehlende Versandkosten und entwirft die Rückfrage. Du siehst auch, welche Webseiten er tatsächlich gelesen hat.',
       ],
-    ],
+      'lukas-buero': [
+        'Büro & Tagesplanung',
+        'Fällige Rückrufe, offene Freigaben und geplante Aufgaben auf einen Blick sehen.',
+        'Im privaten Personal-Chat tippst du morgens „/heute“ ein und siehst, welcher Rückruf ansteht und welcher Entwurf auf deine Entscheidung wartet. L.U.K.A.S. liest dafür die gespeicherten Einträge direkt aus. Für diese Übersicht fallen keine KI-Modellkosten an.',
+      ],
+      'lukas-technik': [
+        'Softwareentwicklung',
+        'Code prüfen, Fehler eingrenzen und Korrekturen in einer Testumgebung erproben.',
+        'Nach einem Update scheitert die Buchung auf dem Handy. Mit Zugriff auf den Code und einer eingerichteten Testumgebung kann L.U.K.A.S. den Fehler mit Beispieldaten nachstellen, eine Änderung vorschlagen und das Testergebnis zur Prüfung vorlegen.',
+      ],
+      'lukas-aufgaben': [
+        'Projektarbeit',
+        'Spezialisierte KI-Agenten parallel an einem Auftrag arbeiten lassen.',
+        'Du planst einen Produktstart. Ein Agent untersucht die Angebote der Konkurrenz, ein zweiter prüft eure Produktunterlagen. L.U.K.A.S. führt beides in einem Entwurf für die Verkaufsseite zusammen und markiert Aussagen, für die noch ein Beleg fehlt.',
+      ],
+      'lukas-gedaechtnis': [
+        'Firmenwissen',
+        'Entscheidungen festhalten und bewährte Abläufe wiederverwenden.',
+        'Ab April gilt eine neue Preisliste. L.U.K.A.S. kann die Änderung für künftige Angebote speichern. Die alte Fassung bleibt nachvollziehbar. Aus wiederkehrenden Schritten kann er eine Arbeitsanleitung entwerfen, die du vor dem Einsatz prüfst.',
+      ],
+      'lukas-freigaben': [
+        'Rechte & Kosten',
+        'Zugriffe begrenzen, Freigaben verlangen und KI-Ausgaben kontrollieren.',
+        'Du erlaubst die Recherche und setzt ein Budget. Für den E-Mail-Versand verlangst du eine separate Freigabe. Der Code prüft die Berechtigung vor der Aktion. L.U.K.A.S. kann sich die Freigabe nicht selbst erteilen. Im Tagesbericht siehst du Aktionen und Verbrauch.',
+      ],
+    },
   },
   en: {
     label: 'L.U.K.A.S. at work',
-    title: 'What you can delegate.',
-    intro: 'You decide which data and tools L.U.K.A.S. can access. Here’s how it could help your team choose a supplier.',
+    title: 'What can L.U.K.A.S. do?',
+    intro:
+      'Opening a new location? L.U.K.A.S. can research local competitors, prepare launch posts and answer customer questions once you open. You decide which services he can use and when he needs to ask.',
     more: 'Example',
     less: 'Close',
     listen: 'Voice samples',
-    rows: [
-      [
-        'Delegate tasks',
-        'Break a goal into smaller jobs and bring the results together.',
-        'You need three quotes by Friday. L.U.K.A.S. can ask one agent to find suppliers while another gathers the requirements from your brief.',
+    rows: {
+      'lukas-social': [
+        'Social media',
+        'Write profile bios and prepare posts for automatic publishing.',
+        'Opening a second location? L.U.K.A.S. writes the bio, plans the first week and turns one photo into an Instagram caption and a LinkedIn post. A connected scheduling tool with the required account permissions can publish approved posts automatically.',
       ],
-      [
-        'Check sources',
-        'Compare claims and flag unanswered questions.',
-        'The website says “in stock” and the quote says “four weeks”. L.U.K.A.S. shows the two claims alongside their sources so you know what to ask.',
+      'lukas-vertrieb': [
+        'Sales',
+        'Find prospective customers and prepare a personal introduction.',
+        '“Find five hotels in Essen with meeting rooms.” L.U.K.A.S. links to each venue, flags missing details and drafts an individual enquiry for each hotel. You choose whom to contact.',
       ],
-      [
-        'Resume work',
-        'Keep track of changes and pick up where you left off.',
-        'Your team increases the order from 30 to 50 units. When work resumes on Monday, L.U.K.A.S. can use the updated quantity and the message behind it, keeping the suppliers already reviewed in the comparison.',
+      'lukas-nachrichten': [
+        'Customer service',
+        'Use your documents to answer website chats, WhatsApp messages and emails.',
+        'A customer asks if installation is included. L.U.K.A.S. checks the service description you shared. If pricing is missing, he can prepare a question for your team. In website chat, an extra check can catch unsupported prices before a reply goes out.',
       ],
-      [
-        'Set limits',
-        'Decide who has access, what needs approval and how much AI calls can cost.',
-        'You allow read-only access to the quotes folder and set a budget for AI calls. L.U.K.A.S. can compare the quotes while you retain the sole authority to place an order.',
+      'lukas': [
+        'Calls & callbacks',
+        'Answer calls, capture the request and schedule a callback.',
+        'While you’re on site, a customer calls to move Monday’s appointment. With telephony connected, L.U.K.A.S. takes their number and records a 4 pm callback in your daily overview. You agree on a new date during the call.',
       ],
-      [
-        'Draft messages',
-        'Turn missing information into a focused follow-up.',
-        'A quote is missing shipping costs and a delivery date. L.U.K.A.S. drafts a short email to the supplier. You review it and decide whether to send it.',
+      'lukas-werbung': [
+        'Ads & revenue',
+        'Compare Google Ads and Meta Ads spend with enquiries and revenue.',
+        'One campaign gets more clicks. Does it win more orders? When your sales records link orders to campaigns, L.U.K.A.S. can calculate cost per order from your ad and sales data. Campaign changes are disabled by default.',
       ],
-      [
-        'Answer calls',
-        'Record the reason for a call and pass on callback requests.',
-        'A supplier calls while you’re in a meeting. With telephony enabled, L.U.K.A.S. can take down the reason for the call, a number and a convenient time to call back.',
+      'lukas-recherche': [
+        'Purchasing & research',
+        'Compare quotes and trace claims back to their sources.',
+        'A supplier promises immediate delivery online but quotes four weeks. L.U.K.A.S. shows both sources, flags missing shipping costs and drafts a follow-up. You can also see which pages he actually read.',
       ],
-    ],
+      'lukas-buero': [
+        'Daily planning',
+        'See due callbacks, pending approvals and scheduled work together.',
+        'In a private Personal chat, type “/today” to see which call is due and which draft needs a decision. L.U.K.A.S. reads the saved entries directly, so this overview incurs no AI model charges.',
+      ],
+      'lukas-technik': [
+        'Software development',
+        'Review code, isolate bugs and try fixes in a test environment.',
+        'After an update, mobile bookings fail. With code access and a configured sandbox, L.U.K.A.S. can reproduce the problem with sample data, propose a fix and present the test result for review.',
+      ],
+      'lukas-aufgaben': [
+        'Project work',
+        'Put specialist AI agents to work on different parts of the same project.',
+        'You’re launching a product. One agent researches competing offers while another reviews your product documents. L.U.K.A.S. combines their findings in a draft sales page and flags claims that still need evidence.',
+      ],
+      'lukas-gedaechtnis': [
+        'Company knowledge',
+        'Keep track of decisions and reuse proven workflows.',
+        'Your prices change in April. L.U.K.A.S. can save the update for future quotes while retaining the previous version. Repeated steps can become a draft procedure for you to review before use.',
+      ],
+      'lukas-freigaben': [
+        'Access & costs',
+        'Limit access, require approval and control AI spending.',
+        'You allow research and set a budget. Sending the email requires separate approval. The software checks permission before acting. L.U.K.A.S. cannot grant himself approval. Your daily report shows actions and usage.',
+      ],
+    },
   },
   es: {
     label: 'L.U.K.A.S. en acción',
-    title: 'Qué puedes delegar.',
-    intro: 'Tú decides a qué datos y herramientas puede acceder L.U.K.A.S. Así podría ayudar a tu equipo a elegir un proveedor.',
+    title: '¿Qué hace L.U.K.A.S.?',
+    intro:
+      '¿Abres un nuevo local? L.U.K.A.S. puede estudiar a la competencia, preparar publicaciones para la apertura y atender consultas después. Tú decides qué servicios puede usar y cuándo debe pedir permiso.',
     more: 'Ejemplo',
     less: 'Cerrar',
     listen: 'Escuchar ejemplos',
-    rows: [
-      [
-        'Repartir tareas',
-        'Dividir un objetivo en tareas y reunir los resultados.',
-        'Necesitas tres presupuestos para el viernes. L.U.K.A.S. puede encargar a un agente la búsqueda de proveedores mientras otro reúne los requisitos de tu proyecto.',
+    rows: {
+      'lukas-social': [
+        'Redes sociales',
+        'Redactar biografías y preparar contenido para su publicación automática.',
+        'Abres un segundo local. L.U.K.A.S. redacta la biografía, organiza la primera semana y prepara textos distintos para Instagram y LinkedIn a partir de una foto. Una herramienta de programación conectada con los permisos necesarios puede publicar automáticamente el contenido aprobado.',
       ],
-      [
-        'Verificar fuentes',
-        'Contrastar datos y señalar las dudas pendientes.',
-        'La web indica «disponible» y el presupuesto indica «cuatro semanas». L.U.K.A.S. muestra ambos datos con sus fuentes para que sepas qué preguntar.',
+      'lukas-vertrieb': [
+        'Ventas',
+        'Buscar posibles clientes y preparar un primer contacto personalizado.',
+        '«Busca cinco hoteles en Essen con salas de reuniones». L.U.K.A.S. reúne los enlaces, señala los datos que faltan y redacta una consulta para cada hotel. Tú eliges a quién escribir.',
       ],
-      [
-        'Retomar el trabajo',
-        'Recordar los cambios y continuar desde el último paso.',
-        'Tu equipo aumenta el pedido de 30 a 50 unidades. Al retomar la tarea el lunes, L.U.K.A.S. puede recuperar la nueva cantidad y el mensaje que la confirma. Los proveedores ya revisados siguen en la comparación.',
+      'lukas-nachrichten': [
+        'Atención al cliente',
+        'Responder por chat web, WhatsApp y correo con la información de tus documentos.',
+        'Una clienta pregunta si el montaje está incluido. L.U.K.A.S. consulta la descripción del servicio y puede preparar una pregunta para tu equipo si falta el precio. En el chat web, una comprobación adicional puede detectar precios sin respaldo antes de responder.',
       ],
-      [
-        'Definir límites',
-        'Controlar los permisos, las autorizaciones y el coste de la IA.',
-        'Concedes acceso de solo lectura a la carpeta de presupuestos y fijas un límite de gasto para las consultas de IA. L.U.K.A.S. puede comparar ofertas. Solo tú puedes hacer el pedido.',
+      'lukas': [
+        'Llamadas',
+        'Atender llamadas, recoger el motivo y programar la devolución.',
+        'Estás en una obra y un cliente quiere cambiar la cita del lunes. Con la telefonía conectada, L.U.K.A.S. anota su número y la petición de llamarle a las 16 horas. La llamada aparece en tu resumen diario. Tú acuerdas la nueva fecha por teléfono.',
       ],
-      [
-        'Redactar mensajes',
-        'Preparar una consulta con los datos que faltan.',
-        'Una oferta no incluye los gastos de envío ni la fecha de entrega. L.U.K.A.S. prepara un correo breve al proveedor. Tú revisas el borrador y decides si enviarlo.',
+      'lukas-werbung': [
+        'Anuncios y ventas',
+        'Comparar el gasto en Google Ads y Meta Ads con las consultas y los ingresos.',
+        'Una campaña recibe más clics. ¿Consigue más pedidos? Si tus datos vinculan cada venta con su campaña, L.U.K.A.S. puede calcular el coste por pedido. Los cambios en campañas están desactivados por defecto.',
       ],
-      [
-        'Atender llamadas',
-        'Recoger el motivo de la llamada y las solicitudes de devolución.',
-        'Un proveedor llama mientras estás en una reunión. Con la telefonía configurada, L.U.K.A.S. puede tomar nota del motivo, el número y la hora a la que conviene devolver la llamada.',
+      'lukas-recherche': [
+        'Compras y análisis',
+        'Comparar presupuestos y consultar las fuentes de cada afirmación.',
+        'Un proveedor promete entrega inmediata en la web y cuatro semanas en su oferta. L.U.K.A.S. muestra ambas fuentes, indica si faltan los gastos de envío y redacta una consulta. También ves qué páginas ha leído.',
       ],
-    ],
+      'lukas-buero': [
+        'Planificación diaria',
+        'Ver llamadas pendientes, solicitudes de aprobación y tareas programadas.',
+        'En un chat privado de Personal, escribe «/today» (en inglés) para ver a quién debes llamar y qué borrador espera tu decisión. L.U.K.A.S. consulta los registros guardados directamente. Este resumen no genera costes de uso del modelo de IA.',
+      ],
+      'lukas-technik': [
+        'Desarrollo de software',
+        'Revisar código, localizar errores y probar correcciones en un entorno de pruebas.',
+        'Tras una actualización fallan las reservas desde el móvil. Con acceso al código y un entorno de pruebas configurado, L.U.K.A.S. puede reproducir el fallo con datos ficticios, proponer una corrección y mostrarte el resultado de la prueba.',
+      ],
+      'lukas-aufgaben': [
+        'Proyectos',
+        'Repartir un proyecto entre varios agentes de IA que trabajan en paralelo.',
+        'Preparas un lanzamiento. Un agente estudia a la competencia y otro revisa la documentación del producto. L.U.K.A.S. reúne los resultados en un borrador de la página de ventas y destaca las afirmaciones que aún necesitan respaldo.',
+      ],
+      'lukas-gedaechtnis': [
+        'Conocimiento interno',
+        'Conservar decisiones y reutilizar procesos que ya funcionan.',
+        'En abril cambian tus tarifas. L.U.K.A.S. puede guardar el cambio para próximos presupuestos y conservar la versión anterior. Los pasos habituales pueden convertirse en un procedimiento que revisas antes de usarlo.',
+      ],
+      'lukas-freigaben': [
+        'Permisos y costes',
+        'Limitar accesos, exigir autorización y controlar el gasto en IA.',
+        'Autorizas la investigación y fijas un presupuesto. Enviar el correo requiere otra autorización. El código comprueba los permisos antes de actuar. L.U.K.A.S. no puede autorizarse a sí mismo. El informe diario muestra las acciones y el consumo.',
+      ],
+    },
   },
 }
 
@@ -160,8 +242,8 @@ export function Capabilities({ lang }: { lang: HdLang }) {
         <p>{t.intro}</p>
       </header>
       <div className={s.list}>
-        {capabilities.map(({ id, icon: Icon }, index) => {
-          const [title, summary, example] = t.rows[index]
+        {capabilities.map(({ id, icon: Icon }) => {
+          const [title, summary, example] = t.rows[id]
           const phone = id === 'lukas'
           return (
             <Disclosure
