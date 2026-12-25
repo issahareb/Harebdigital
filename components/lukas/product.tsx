@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/seo'
 import { SiteHeader } from '../site-header'
 import { SiteFooter } from '../site-footer'
 import { PageTransition } from '../page-transition'
-import { JsonLd, ORGANIZATION_ID, PERSON_ID } from '../studio-schema'
+import { developer, JsonLd, ORGANIZATION_ID } from '../studio-schema'
 import { Benchmarks } from './benchmarks'
 import { Capabilities } from './capabilities'
 import { Constellation } from './constellation'
@@ -235,7 +235,7 @@ export function Product({ lang }: { lang: HdLang }) {
           name: 'L.U.K.A.S.',
           description: t.lead,
           applicationCategory: 'BusinessApplication',
-          author: { '@id': PERSON_ID, name: 'Issa Hareb', '@type': 'Person' },
+          author: developer(lang),
           publisher: { '@id': ORGANIZATION_ID, name: 'Hareb Digital', '@type': 'Organization' },
         }}
       />

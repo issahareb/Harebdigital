@@ -1,17 +1,23 @@
+import { DOMAIN } from '@/lib/marke'
+import { localizedPath } from '@/lib/locale'
+import { developer, JsonLd } from '../studio-schema'
 import { ArrowUpRight, Clock3, Plus } from 'lucide-react'
 import s from './benchmarks.module.css'
 
 const source =
-  'https://github.com/issahareb/Lukas_autonom/blob/41d98b5f552d6903474378b57791ffac5248371b/docs/benchmarks/'
+  'https://github.com/issahareb/Lukas_autonom/blob/919c591b88af6061228ba28f1cc2aa985aeaec70/docs/benchmarks/'
 
 const tests = [
+  { id: 'tasks', value: '48.44', total: null, path: 'wildclaw-glm5-2026-12-21' },
+  { id: 'tau', value: '242', total: '278', path: 'tau2-2026-12-21' },
   { id: 'cases', value: '196', total: '200', path: 'grok-4.7' },
   { id: 'changes', value: '80', total: '90', path: 'grok-4.7-dynamic' },
-  { id: 'tasks', value: '46.51', total: null, path: 'wildclaw-glm5-2026-12-20' },
 ] as const
 
 const copy = {
   de: {
+    credit: 'Entwicklung und redaktionelle Verantwortung',
+    note: 'Die Messwerte stammen aus eigenen Testläufen von Hareb Digital. KI half dabei, die verlinkten Berichte zusammenzufassen und zu übersetzen.',
     date: 'Dezember 2026',
     of: 'von',
     report: 'Testbericht lesen',
@@ -28,14 +34,23 @@ const copy = {
       method:
         'In 60 der 90 Fälle musste das System eine Regel auswählen oder eine Korrektur berücksichtigen. Hier lagen beide Varianten 56-mal richtig. In dieser Teilgruppe lagen die Modellkosten pro Treffer mit L.U.K.A.S. um 31,8 % unter denen von Grok mit Werkzeugen. Gegenüber einem einfachen Vorababruf betrug der Unterschied 4,4 % und ist statistisch unsicher.',
     },
+    overview: 'Alle Testberichte und Daten',
     tasks: {
       title: 'WildClawBench',
-      result: 'Durchschnittliche Punktzahl bei 60 Aufgaben im zweiten Lauf. Im ersten Lauf waren es 33,05 %.',
+      result: 'Im dritten Lauf mit GLM-5 lag der Mittelwert über 60 Aufgaben bei 48,435 %. Im zweiten waren es 46,508 %.',
       method:
-        'L.U.K.A.S. bearbeitete mit GLM-5 Aufgaben aus sechs Bereichen, darunter Recherche und Sicherheit. Teilpunkte zählten mit. Zwischen den Läufen änderte sich die Agentensoftware. In beiden Läufen bewertete ein Ersatzmodell eine Audioaufgabe. Im zweiten Lauf mussten fünf Aufgaben neu starten. Der Unterschied lässt sich keiner einzelnen Änderung zuschreiben.',
+        'Alle zwölf Nullwertungen zählen mit. L.U.K.A.S. konnte Brave und weitere Medienwerkzeuge nutzen. Für eine Aufgabe kam ein Ersatzprüfer für Ton zum Einsatz. Die Kosten inklusive Suche liegen bei rund 9,48 USD. Der Bericht erklärt die technischen Nachprüfungen und eine noch offene Abrechnung.',
+    },
+    tau: {
+      title: 'τ²-Bench (Tau2)\nExgentic',
+      result: 'Mit DeepSeek als Kunde löste L.U.K.A.S. 87,05 % der Fälle in Handel, Flugreisen und Telekommunikation.',
+      method:
+        'Der Agent nutzte in beiden Läufen DeepSeek V4.1 Flash. Mit demselben Modell als Kunde waren es 242 von 278 Fällen für 1,97 USD. Mit GPT-4.1 als Kunde waren es 180 für 9,73 USD. Auch das Ausgabelimit des Agenten änderte sich. Unbewertete Fälle bleiben in der Gesamtzahl. Beide Messungen stammen vom Projekt.',
     },
   },
   en: {
+    credit: 'Development and editorial responsibility',
+    note: 'Hareb Digital ran these tests. AI helped summarize and translate the linked reports.',
     date: 'December 2026',
     of: 'out of',
     report: 'Read the report',
@@ -52,14 +67,23 @@ const copy = {
       method:
         'Of the 90 cases, 60 required choosing a rule or applying a correction. Both approaches got 56 of those right. In that subset, model fees per correct decision were 31.8% lower with L.U.K.A.S. than with Grok using tools. Against a simple program that fetched data in advance, the 4.4% saving was statistically uncertain.',
     },
+    overview: 'All benchmark reports and data',
     tasks: {
       title: 'WildClawBench',
-      result: 'Average score across 60 tasks on the second run. The first run averaged 33.05%.',
+      result: 'The third GLM-5 run averaged 48.435% across 60 tasks, up from 46.508% on the second run.',
       method:
-        'L.U.K.A.S. used GLM-5 for tasks in six areas including search and safety. Tasks could earn partial credit. The agent software changed between runs. Both runs used a substitute model to grade one audio task. Five tasks had to restart in the second run. The results cannot isolate the effect of any single change.',
+        'All twelve zeros count. L.U.K.A.S. had access to Brave and additional media tools. One task used a substitute audio judge. Costs including search were about USD 9.48. The report details the technical rechecks and one unsettled request.',
+    },
+    tau: {
+      title: 'τ²-Bench (Tau2)\nExgentic',
+      result: 'With DeepSeek as the customer, L.U.K.A.S. solved 87.05% of the retail, airline and telecom cases.',
+      method:
+        'Both runs used DeepSeek V4.1 Flash as the agent. With the same model simulating customers it solved 242 of 278 cases for USD 1.97. With GPT-4.1 as the customer it solved 180 for USD 9.73. The agent output limit also changed. Ungraded cases remain in the denominator. Both runs are self-reported.',
     },
   },
   es: {
+    credit: 'Desarrollo y responsabilidad editorial',
+    note: 'Hareb Digital realizó estas pruebas. La IA ayudó a resumir y traducir los informes enlazados.',
     date: 'Diciembre de 2026',
     of: 'de',
     report: 'Leer el informe',
@@ -76,11 +100,18 @@ const copy = {
       method:
         'En 60 de los 90 casos había que elegir una regla o aplicar una corrección. Ambas variantes lograron 56 aciertos. En ese grupo, el coste del modelo por acierto fue un 31,8 % menor con L.U.K.A.S. que con Grok con herramientas. Frente a un programa sencillo que obtenía los datos de antemano, el ahorro del 4,4 % es estadísticamente incierto.',
     },
+    overview: 'Todos los informes y datos',
     tasks: {
       title: 'WildClawBench',
-      result: 'Puntuación media de 60 tareas en la segunda ronda. En la primera fue del 33,05 %.',
+      result: 'La media de GLM-5 en 60 tareas pasó del 46,508 % en la segunda ejecución al 48,435 % en la tercera.',
       method:
-        'L.U.K.A.S. utilizó GLM-5 en seis áreas, entre ellas la búsqueda de información y la seguridad. Las tareas admitían puntuaciones parciales. El software del agente cambió entre rondas. En ambas se usó un modelo alternativo para evaluar una tarea de audio. En la segunda se reiniciaron cinco tareas. No se puede atribuir la diferencia a un único cambio.',
+        'Se incluyen los doce ceros. L.U.K.A.S. tuvo acceso a Brave y a herramientas multimedia adicionales. En una tarea se sustituyó el evaluador de audio. El coste estimado con las búsquedas fue de 9,48 USD. El informe detalla las revisiones técnicas y una solicitud pendiente de facturación.',
+    },
+    tau: {
+      title: 'τ²-Bench (Tau2)\nExgentic',
+      result: 'Con DeepSeek como cliente, L.U.K.A.S. resolvió el 87,05 % de los casos de comercio, aerolíneas y telecomunicaciones.',
+      method:
+        'El agente utilizó DeepSeek V4.1 Flash en ambas pruebas. Con el mismo modelo como cliente resolvió 242 de 278 casos por 1,97 USD. Con GPT-4.1 como cliente resolvió 180 por 9,73 USD. También cambió el límite de salida del agente. El total incluye los casos sin evaluar. Ambas mediciones son propias.',
     },
   },
 }
@@ -197,7 +228,12 @@ const reports = [
   'https://arxiv.org/html/2606.12344v2',
 ]
 
-function Comparison({ lang }: { lang: keyof typeof evidence }) {
+function reportUrl(lang: keyof typeof copy, test: typeof tests[number]) {
+  const german = lang === 'de' && test.id === 'cases'
+  return `${source}${test.path}/${german ? 'README.de.md' : 'README.md'}`
+}
+
+function Comparison({ lang, author }: { lang: keyof typeof evidence; author: { name: string; url: string } }) {
   const t = evidence[lang]
   const local = (value: number) => (lang === 'en' ? String(value) : String(value).replace('.', ','))
   return (
@@ -207,7 +243,15 @@ function Comparison({ lang }: { lang: keyof typeof evidence }) {
           <p className={s.label}>Claw-SWE-Bench · {copy[lang].date}</p>
           <h2 id="benchmarks-heading">{t.headline}</h2>
         </div>
-        <p className={s.context}>{t.intro}</p>
+        <div className={s.context}>
+          <p>{t.intro}</p>
+          <p className={s.credit}>
+            {copy[lang].credit}{' '}
+            <a href={author.url} rel="author">{author.name}</a>
+            <br />
+            {copy[lang].note}
+          </p>
+        </div>
       </div>
       <div className={s.panel}>
         <div className={s.leader}>
@@ -292,7 +336,12 @@ function Comparison({ lang }: { lang: keyof typeof evidence }) {
       </div>
       <div className={s.secondary}>
         <h3>{t.other}</h3>
-        <p>{t.difference}</p>
+        <div>
+          <p>{t.difference}</p>
+          <a className={s.directory} href={lang === 'de' ? 'https://issahareb.github.io/Lukas_autonom/de/' : 'https://issahareb.github.io/Lukas_autonom/'}>
+            {copy[lang].overview} <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </>
   )
@@ -300,11 +349,26 @@ function Comparison({ lang }: { lang: keyof typeof evidence }) {
 
 export function Benchmarks({ lang }: { lang: 'de' | 'en' | 'es' }) {
   const t = copy[lang]
+  const author = developer(lang)
+  const url = DOMAIN + localizedPath(lang, '/lukas/') + '#benchmarks'
+  const summary = {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    '@id': url,
+    url,
+    name: evidence[lang].headline,
+    inLanguage: lang,
+    author,
+    about: { '@type': 'SoftwareApplication', '@id': 'https://hareb.digital/lukas/#software', name: 'L.U.K.A.S.' },
+    citation: [...reports, ...tests.map(test => reportUrl(lang, test))],
+  }
 
   return (
     <section id="benchmarks" aria-labelledby="benchmarks-heading" className={`wrap ${s.section}`}>
-      <Comparison lang={lang} />
-      {tests.map(({ id, path, value, total }) => {
+      <JsonLd data={summary} />
+      <Comparison lang={lang} author={author} />
+      {tests.map((entry) => {
+        const { id, value, total } = entry
         const test = t[id]
         const german = lang === 'de' && id === 'cases'
         return (
@@ -329,7 +393,7 @@ export function Benchmarks({ lang }: { lang: 'de' | 'en' | 'es' }) {
             <div className={s.method}>
               <p>{test.method}</p>
               <a
-                href={`${source}${path}/${german ? 'README.de.md' : 'README.md'}`}
+                href={reportUrl(lang, entry)}
                 hrefLang={german ? 'de' : 'en'}
                 target="_blank"
                 rel="noopener noreferrer"

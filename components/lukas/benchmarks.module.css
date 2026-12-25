@@ -667,3 +667,25 @@
     font-size: 50px;
   }
 }
+
+.directory {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  margin-top: 0.75rem;
+  color: var(--highlight);
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+
+.credit {
+  margin-top: 1em;
+  font-size: clamp(14px, 1vw, 16px);
+  line-height: 1.55;
+}
+.credit a {
+  color: var(--highlight);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
