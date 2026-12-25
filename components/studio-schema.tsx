@@ -2,6 +2,7 @@ import { ADDITIONAL_SERVICES } from '@/lib/additional-services'
 import { HD_TEXTE, type HdLang } from '@/lib/hd-texte'
 import { STUDIO_COPY } from '@/lib/studio-copy'
 import { DOMAIN, marke, PORTFOLIO } from '@/lib/marke'
+import { profiles } from '@/lib/profiles'
 import { localizedPath } from '@/lib/locale'
 import { ONE_PAGER_PRICE, HOSTING_MONTHLY_PRICE } from '@/lib/pricing'
 
@@ -11,6 +12,22 @@ export const PERSON_ID = `${PORTFOLIO}/#issa-hareb`
 /* Themen, für die das Studio und Issa Hareb als Quelle gelten sollen.
    Hilft Such- und Antwortsystemen, die Entität einzuordnen. */
 const KNOWS_ABOUT = ['L.U.K.A.S.', 'KI-Assistenten', 'Softwareentwicklung', 'Webdesign', 'Webentwicklung', 'Suchmaschinenoptimierung', 'Answer Engine Optimization', 'Generative Engine Optimization', 'Strukturierte Daten', 'Webanwendungen', 'Prozessautomatisierung', 'KI-Telefonassistenz', 'Motion Design']
+
+export function developer(lang: HdLang) {
+  return {
+    '@type': 'Person',
+    '@id': PERSON_ID,
+    name: marke.inhaber,
+    url: PORTFOLIO + localizedPath(lang, '/portfolio'),
+    jobTitle: {
+      de: 'Entwickler von L.U.K.A.S. und Gründer von Hareb Digital',
+      en: 'Developer of L.U.K.A.S. and founder of Hareb Digital',
+      es: 'Creador de L.U.K.A.S. y fundador de Hareb Digital',
+    }[lang],
+    worksFor: { '@id': ORGANIZATION_ID },
+    sameAs: Object.values(profiles),
+  }
+}
 
 export function JsonLd({ data }: { data: unknown }) {
   return (
@@ -50,14 +67,8 @@ export function StudioSchema({ lang }: { lang: HdLang }) {
             sameAs: ['https://share.google/EUZlSQOOkoXIK0AMM', 'https://clutch.co/profile/hareb-digital', 'https://www.sortlist.com/fr/agency/hareb-digital'],
           },
           {
-            '@type': 'Person',
-            '@id': PERSON_ID,
-            name: marke.inhaber,
-            url: PORTFOLIO,
-            jobTitle: 'Founder & Web Developer',
+            ...developer(lang),
             knowsAbout: KNOWS_ABOUT,
-            worksFor: { '@id': ORGANIZATION_ID },
-            sameAs: ['https://www.instagram.com/issa3701__/', 'https://www.tiktok.com/@issa3701'],
           },
           {
             '@type': 'WebSite',
@@ -76,6 +87,7 @@ export function StudioSchema({ lang }: { lang: HdLang }) {
             inLanguage: lang,
             isPartOf: { '@id': `${DOMAIN}/#website` },
             about: { '@id': ORGANIZATION_ID },
+            author: { '@id': PERSON_ID },
             mainEntity: { '@id': `${url}#services` },
           },
           {

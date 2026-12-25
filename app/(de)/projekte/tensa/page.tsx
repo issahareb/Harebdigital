@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { HdUnterseite } from '@/components/hd-unterseite'
-import { JsonLd, ORGANIZATION_ID, PERSON_ID } from '@/components/studio-schema'
+import { developer, JsonLd, ORGANIZATION_ID } from '@/components/studio-schema'
 import { TENSA_GATE_URL, TensaVideo } from '@/components/tensa-case'
 
 const url = 'https://hareb.digital/projekte/tensa/'
@@ -24,7 +24,7 @@ export default function Page() {
       inLanguage: 'de',
       name: 'TENSA: Kundenprojekt von Issa Hareb',
       description: metadata.description,
-      author: { '@id': PERSON_ID, '@type': 'Person', name: 'Issa Hareb', url: 'https://issahareb.me/portfolio', worksFor: { '@id': ORGANIZATION_ID } },
+      author: developer('de'),
       publisher: { '@id': ORGANIZATION_ID, '@type': 'Organization', name: 'Hareb Digital', url: 'https://hareb.digital/' },
       about: { '@type': 'WebSite', name: 'TENSA', url: TENSA_GATE_URL },
     }} />

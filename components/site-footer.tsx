@@ -7,6 +7,7 @@ import type { HdLang } from '@/lib/hd-texte'
 import { HD_TEXTE } from '@/lib/hd-texte'
 import { STUDIO_COPY } from '@/lib/studio-copy'
 import { localizedPath } from '@/lib/locale'
+import { profiles } from '@/lib/profiles'
 import { marke, PORTFOLIO } from '@/lib/marke'
 import { PrivacySettingsLink } from './privacy-settings-link'
 
@@ -63,9 +64,11 @@ export function SiteFooter({ lang, compact = false }: { lang: HdLang; compact?: 
       <div className="footer-bottom wrap">
         <p>
           © {new Date().getFullYear()} Hareb Digital ·{' '}
-          <a data-track-id="site-footer-a-4" href={PORTFOLIO} rel="me">
+          <a data-track-id="site-footer-a-4" href={PORTFOLIO + localizedPath(lang, '/portfolio')} rel="me">
             Issa Hareb
-          </a>{' '}
+          </a>
+          {' · '}<a href={profiles.github} rel="me">GitHub</a>
+          {' · '}<a href={profiles.linkedin} rel="me">LinkedIn</a>
           <br />
           {lang === 'de'
             ? 'In Essen ansässig · Projekte in Essen, Bonn und bundesweit'
