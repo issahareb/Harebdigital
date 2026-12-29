@@ -64,7 +64,7 @@ In „Der Anspruch“ färbt `components/scroll-accent.tsx` die zweite Überschr
 
 Die Social-Nachweise stammen vom ehemaligen Instagram-Account dailyraphood und sind entsprechend als Archiv gekennzeichnet. Der sichtbare Profil-Link „Mr Han“ führt zu TikTok (`@issa3701`).
 
-Das Formular bereitet eine E-Mail vor und öffnet das E-Mail-Programm. Es sendet nicht automatisch und zeigt keinen erfundenen Versand-Erfolg. Die Auswahl kann mit `?leistung=automatisierung` vorbelegt werden. Ohne JavaScript bleibt ein direkter E-Mail-Link verfügbar.
+Das Formular sendet die Anfrage direkt über `app/api/kontakt/route.ts` (`lib/contact-mail.ts`) per Resend an die fest im Server hinterlegte Adresse. Dafür muss `RESEND_API_KEY` gesetzt sein, sonst antwortet der Server mit 503. Erfolg wird erst nach bestätigter Antwort des Servers angezeigt. Bei einem Fehler bleibt ein vorbereiteter E-Mail-Link als Ausweg. Die Auswahl kann mit `?leistung=automatisierung` vorbelegt werden. Der Projektkonfigurator der deutschen Startseite übergibt seine Angaben an dieses Formular und sendet selbst nichts.
 
 ## Noch offene Angaben vor einer Veröffentlichung
 
