@@ -7,21 +7,20 @@ import './robot.css'
    mit Glas, Licht und Augen, die dem Zeiger folgen. Alle Münder benutzen
    dieselben Pfadbefehle, damit einer in den anderen übergehen kann. */
 const FACES = {
-  neutral: { eyes: [1, 1], brows: '', mouth: 'M34 52Q41 55 48 52Q41 55 34 52Z' },
-  happy: { eyes: [0.8, 0.8], brows: '', mouth: 'M32 50Q40 62 49 49Q42 53 32 50Z' },
-  sad: { eyes: [0.78, 0.78], brows: 'M24 33L34 29M46 29L56 33', mouth: 'M34 56Q41 48 48 56Q41 48 34 56Z' },
-  angry: { eyes: [0.58, 0.58], brows: 'M24 30L35 35M45 35L56 30', mouth: 'M34 55Q40 50 48 54Q40 50 34 55Z' },
-  puzzled: { eyes: [0.5, 0.95], brows: 'M24 33L34 34M46 29Q51 25 56 29', mouth: 'M34 54Q39 51 48 53Q42 57 34 54Z' },
-  surprised: { eyes: [1.15, 1.15], brows: 'M24 30Q29 26 34 29M46 29Q51 26 56 30', mouth: 'M37 53.5Q41 45 45 53.5Q41 62 37 53.5Z' },
-  hungry: { eyes: [1.1, 1.1], brows: '', mouth: 'M31 50Q40 40 50 50Q40 70 31 50Z' },
-  sleepy: { eyes: [0.16, 0.16], brows: '', mouth: 'M37 54Q41 53 45 54Q41 53 37 54Z' },
-  wink: { eyes: [1, 0.13], brows: 'M46 31Q51 28 55 31', mouth: 'M32 50Q40 62 49 49Q42 53 32 50Z' },
-  delighted: { eyes: [0.1, 0.1], brows: '', mouth: 'M31 49Q40 65 50 49Q41 52 31 49Z' },
+  neutral: { eyes: [1, 1], brows: '', mouth: 'M35 53Q41 55.5 47 53Q41 56 35 53Z' },
+  happy: { eyes: [0.84, 0.84], brows: '', mouth: 'M33 50.5Q41 61 49 50.5Q41 53.5 33 50.5Z' },
+  sad: { eyes: [0.74, 0.74], brows: 'M24.5 34L33 31M49 31L57.5 34', mouth: 'M36 56Q41 51 46 56Q41 52.4 36 56Z' },
+  angry: { eyes: [0.56, 0.56], brows: 'M24.5 31.5L34 35M48 35L57.5 31.5', mouth: 'M36 55.5Q41 52 46 55.5Q41 53.4 36 55.5Z' },
+  puzzled: { eyes: [0.52, 0.86], brows: 'M24.5 34.2L33.5 34.2M46.5 32.2Q51 28.8 55.5 32.2', mouth: 'M37 55.5Q42 55.6 47 52.5Q43 56.2 37 55.5Z' },
+  surprised: { eyes: [0.98, 0.98], brows: 'M25 31.4Q29 28.8 33 31.4M47 31.4Q51 28.8 55 31.4', mouth: 'M37.8 53.6Q41 47.4 44.2 53.6Q41 59.6 37.8 53.6Z' },
+  hungry: { eyes: [1, 1], brows: '', mouth: 'M34 51Q41 45.5 48 51Q41 64 34 51Z' },
+  sleepy: { eyes: [0.16, 0.16], brows: '', mouth: 'M38 54Q41 53 44 54Q41 53.6 38 54Z' },
+  wink: { eyes: [0.92, 0.2], brows: '', mouth: 'M33 50.5Q42 61 49 49.5Q42 53.5 33 50.5Z' },
+  delighted: { eyes: [0.1, 0.1], brows: '', mouth: 'M32.5 50Q41 63.5 49.5 50Q41 53 32.5 50Z' },
 } satisfies Record<string, { eyes: [number, number]; brows: string; mouth: string }>
 
 export type Face = keyof typeof FACES
 export type Mood = 'idle' | 'speaking' | 'thinking' | 'chewing'
-const FILLED = new Set<Face>(['happy', 'wink', 'delighted', 'hungry', 'surprised'])
 
 export function Robot({ className = '', face = 'neutral', mood = 'idle', gaze = true }: { className?: string; face?: Face; mood?: Mood; gaze?: boolean }) {
   const f = FACES[face]
@@ -103,9 +102,9 @@ export function Robot({ className = '', face = 'neutral', mood = 'idle', gaze = 
               </g>
               <g stroke="var(--robot-accent)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
                 {f.brows && <path d={f.brows} />}
-                {mood !== 'speaking' && <path className="robot-mouth" d={f.mouth} fill={FILLED.has(face) ? 'var(--robot-accent)' : 'none'} style={{ d: `path("${f.mouth}")` } as CSSProperties} />}
+                {mood !== 'speaking' && <path className="robot-mouth" transform="translate(-1 0)" d={f.mouth} fill="var(--robot-accent)" style={{ d: `path("${f.mouth}")` } as CSSProperties} />}
               </g>
-              <ellipse className="robot-talk" cx="41" cy="53" rx="5" ry="3.6" fill="var(--robot-accent)" />
+              <ellipse className="robot-talk" cx="40" cy="53" rx="5" ry="3.6" fill="var(--robot-accent)" />
             </g>
             <path className="robot-shine" d="M15 27h31C36 33 27 42 23 60H15Z" fill={paint('glass')} />
           </g>
@@ -126,9 +125,9 @@ export function TinyFace({ x, y, w = 60, face = 'neutral', className }: { x: num
         {f.eyes.map((height, i) => face === 'delighted'
           ? <path key={i} transform={`translate(${i ? 51 : 29} 40)`} d="M-6.2 3.4Q0-7.4 6.2 3.4" fill="none" stroke="#c9f158" strokeWidth="3.6" strokeLinecap="round" />
           : <rect key={i} x={i ? 46.3 : 24.3} y={40 - 6.2 * height} width="9.4" height={12.4 * height} rx={Math.min(4.7, 6.2 * height)} fill="#c9f158" />)}
-        <g stroke="#c9f158" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" fill={FILLED.has(face) ? '#c9f158' : 'none'}>
+        <g stroke="#c9f158" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" fill="#c9f158">
           {f.brows && <path d={f.brows} fill="none" />}
-          <path d={f.mouth} />
+          <path d={f.mouth} transform="translate(-1 0)" />
         </g>
       </g>
     </g>

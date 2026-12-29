@@ -1,3 +1,4 @@
+import { Robot } from './play/robot'
 import { VoiceOffer } from './voice-offer'
 import { ViewTransition } from 'react'
 import { MotionFeature } from './motion-feature'
@@ -48,7 +49,7 @@ export function AdditionalServicePage({service:s}: {service:Service}) {
     {(s.slug === 'motion-design' || s.slug === 'social-media-marketing') && <><MotionFeature lang="de" /><TikTokCaseStudy lang="de" /></>}
     {s.slug === 'ki-telefonie' && <>
       <VoiceOffer lang="de" />
-      <Link className="text-link" href="/lukas/" data-track-id="phone-lukas">Was L.U.K.A.S. noch kann</Link>
+      <Link className="service-lukas" href="/lukas/" data-track-id="phone-lukas"><Robot face="happy" gaze={false} /><span><b>Was L.U.K.A.S. noch kann</b>Mails beantworten, Angebote vergleichen, Termine eintragen</span><InlineArrow size={26} aria-hidden /></Link>
     </>}
     <section className="service-buying-questions" aria-label="Fragen zur Zusammenarbeit"><h2>Vor dem Projektstart</h2>{SERVICE_QUESTIONS[s.slug]?.map(item => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>
     <LocalServices currentPath={`/leistungen/${s.slug}/`} />

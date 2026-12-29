@@ -1,7 +1,7 @@
 .robot { --robot-accent: #c9f158; display: block; position: relative; }
 .robot svg { display: block; width: 100%; height: 100%; overflow: visible; transition: transform .5s var(--ease-morph); transform: rotate(calc(var(--gaze-x, 0) * 3deg)); }
 .robot-look, .robot-shine { transition: transform .24s cubic-bezier(.2, .8, .2, 1); }
-.robot-look { transform: translate(calc(var(--gaze-x, 0) * 5px), calc(var(--gaze-y, 0) * 4px)); }
+.robot-look { transform: translate(calc(var(--gaze-x, 0) * 5px), calc(var(--gaze-y, 0) * 2.6px)); }
 .robot-shine { transform: translate(calc(var(--gaze-x, 0) * -1.6px), calc(var(--gaze-y, 0) * -1px)); }
 .robot-lid { transition: transform .28s cubic-bezier(.2, .8, .2, 1), opacity .12s; }
 .robot-lid[data-off] { opacity: 0; }
@@ -28,7 +28,7 @@
 [data-still] .robot * { animation-play-state: paused; }
 @keyframes robot-bob { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg) translateY(-.8px); } }
 @keyframes robot-blink { 0%, 44%, 48%, 100% { transform: scaleY(1); } 46% { transform: scaleY(.1); } }
-@keyframes robot-lamp { 50% { opacity: .55; } }
+@keyframes robot-lamp { 50% { fill: color-mix(in srgb, var(--robot-lamp, #ff6a3d), #fff 34%); } }
 @keyframes robot-talk { from { transform: scale(1.05, .3); } to { transform: scale(.8, 1.15); } }
 @keyframes robot-scan { from { transform: translate(-5px, 2px); } to { transform: translate(5px, 2px); } }
 @keyframes robot-chew { from { transform: scale(1, 1); } to { transform: scale(1.025, .965); } }

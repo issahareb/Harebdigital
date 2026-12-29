@@ -1,13 +1,13 @@
 'use client'
 
-import { ArrowUpRight as InlineArrow } from 'lucide-react'
-
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'motion/react'
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, CalendarDays, Layers3, MousePointer2, Headset, PenTool, ShoppingBag, Menu } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, CalendarDays, Layers3, MousePointer2, Headset, PenTool, ShoppingBag } from 'lucide-react'
 import styles from './intro-offer.module.css'
 import { GlassLens, warmGlass } from './glass'
+import { SiteExample } from './site-examples'
+import { EXAMPLES, type ExampleId } from './site-examples/pages'
 import { ONE_PAGER_PRICE, WEBSITE_PRICE, SHOP_PRICE, SHOP_FEATURES, HOSTING_MONTHLY_PRICE, WEBSITE_PACKAGE } from '@/lib/pricing'
 
 const fromPrice = (price: number) => `ab ${price.toLocaleString('de-DE')} €`
@@ -21,10 +21,11 @@ const packages = [
   { name: 'Onlineshop', short: 'Produkte online verkaufen.', price: fromPrice(SHOP_PRICE), text: 'Dein Shop.\nBereit für Bestellungen.', details: 'Ein individuell gestalteter Onlineshop vom Produktkatalog bis zur Bestellabwicklung. Welche Zahlungs- und Versanddienste angebunden werden, stimmen wir im Angebot ab.', features: SHOP_FEATURES, service: 'webanwendungen', icon: ShoppingBag },
 ]
 
-function OfferPreview({ index }: { index: number }) {
+function OfferPreview({ index, still }: { index: number; still: boolean }) {
   const [day, setDay] = useState(12)
   const [time, setTime] = useState('10:00')
-  if (index === 2) return <div className={styles.calendar}>
+  if (index in SITES) return <SiteExample id={SITES[index]} still={still} />
+  return <div className={styles.calendar}>
     <div className={styles.calendarHeading}><span className={styles.previewLogo}>h<span>.</span></span><span>Dein nächster Termin<small>Wähle deinen Wunschzeitpunkt</small></span><CalendarDays size={22} /></div>
     <div className={styles.month}>Dein Wunschdatum <span>Beispielmonat</span></div>
     <div className={styles.days}>
@@ -35,27 +36,9 @@ function OfferPreview({ index }: { index: number }) {
     <div className={styles.demoSelection} aria-live="polite"><Check size={15} /> Tag {day} · {time} Uhr ausgewählt</div>
     <p className={styles.demoNote}>Interaktive Vorschau · keine echte Buchung</p>
   </div>
-
-  if (index === 4) return <div className={styles.sitePreview} aria-hidden="true">
-    <div className={styles.browserBar}><i /><i /><i /><span>dein-shop.de</span></div>
-    <div className={styles.miniNav}><span className={styles.previewLogo}>shop.</span><span>Kollektion · Warenkorb</span></div>
-    <div className={styles.miniHero}><strong>Deine Produkte.<br />Dein Shop<span>.</span></strong><span className={styles.miniCta}>Kollektion entdecken <ArrowUpRight size={13} /></span></div>
-    <div className={styles.miniFooter}><span>Produkte</span><span>Versand</span><span>Checkout</span></div>
-  </div>
-
-  return <div className={`${styles.sitePreview} ${index === 1 ? styles.companyPreview : ''}`} aria-hidden="true">
-    <div className={styles.browserBar}><i /><i /><i /><span>dein-unternehmen.de</span><ArrowUpRight size={12} /></div>
-    <div className={styles.miniNav}><span className={styles.previewLogo}>h<span>.</span></span><span>{index === 0 ? 'Dein nächster großer Schritt' : 'Start    Leistungen    Kontakt'}</span><span className={styles.miniMenu}><Menu size={18} aria-hidden /></span></div>
-    <div className={styles.miniHero}>
-      <span className={styles.miniLabel}>{index === 0 ? 'FÜR IDEEN, DIE MEHR VERDIENEN.' : index === 1 ? 'DEIN UNTERNEHMEN. DEIN CHARAKTER.' : 'GUTE IDEEN WACHSEN WEITER.'}</span>
-      <strong>{index === 0 ? <>Kleine Seite.<br />Große Wirkung<span>.</span></> : index === 1 ? <>Ein Auftritt,<br />der bleibt<span>.</span></> : <>Bereit für<br />dein Morgen<span>?</span></>}</strong>
-      <span className={styles.miniCta}>Lass uns starten <ArrowUpRight size={13} /></span>
-      <div className={styles.orbit}><div /><div /><div /></div>
-    </div>
-    <div className={styles.miniFooter}>{index === 1 ? <><span>01 / Leistungen</span><span>02 / Über uns</span><span>03 / Kontakt</span></> : <><span>Individuell gestaltet</span><span>Für jedes Display <InlineArrow size={16} aria-hidden /></span></>}</div>
-    {index === 3 && <div className={styles.careFloat}><span className={styles.statusDot} /><div>Gut betreut.<small>Von der ersten Idee an.</small></div><Check size={16} /></div>}
-  </div>
 }
+
+const SITES: Record<number, ExampleId> = { 0: 'bakery', 1: 'interior', 3: 'garden', 4: 'shop' }
 
 /* Preise und Nummern rollen wie ein Zählwerk auf den neuen Wert. Die echte
    Ziffer bleibt als Text im HTML (für Suche, Vorlesen und Kopieren), die
@@ -149,7 +132,7 @@ export function IntroOffer({ headingLevel = 'h2', bare = false }: { headingLevel
   const follow = (dx: number) => { if (drag.current && !reduce) drag.current.style.transform = dx ? `translateX(${dx * 0.35}px) rotate(${dx * 0.025}deg)` : '' }
 
   const preview = <Slide key={active} className={styles.card}>
-    <OfferPreview index={active} />
+    <OfferPreview index={active} still={reduce} />
   </Slide>
 
   return <section id="angebote" className={`${styles.section} wrap section-space`} aria-labelledby={bare ? undefined : 'offer-title'} aria-label={bare ? 'Angebote' : undefined}>
@@ -175,9 +158,9 @@ export function IntroOffer({ headingLevel = 'h2', bare = false }: { headingLevel
           onTouchCancel={() => { follow(0); touch.current = null }}>
           <div className={styles.visual}>
             {!reduce && <span key={`sweep-${active}`} className={styles.sweep} aria-hidden />}
-            <div className={styles.visualTop}><span>HAREB DIGITAL / {active === 2 ? 'LIVE DEMO' : 'DESIGNVORSCHAU'}</span><Rolling text={`0${active + 1}`} /></div>
+            <div className={styles.visualTop}><span>{active in SITES ? `Erfundenes Beispiel: ${EXAMPLES[SITES[active]].name}` : 'Zum Ausprobieren'}</span><Rolling text={`0${active + 1}`} /></div>
             <div className={styles.previewWrap}>
-              <span key={`deck-${active}`} className={styles.deck} data-dir={dir} aria-hidden><i /><i /></span>
+              {!(active in SITES) && <span key={`deck-${active}`} className={styles.deck} data-dir={dir} aria-hidden><i /><i /></span>}
               <div ref={drag} className={styles.dragLayer}>
                 {reduce ? preview : <AnimatePresence initial={false} custom={dir} mode="popLayout">
                   <motion.div key={active} className={styles.cardMotion} custom={dir} variants={card} initial="enter" animate="center" exit="exit">{preview}</motion.div>

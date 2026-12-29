@@ -1401,10 +1401,6 @@ body:has(.website-landing-page) > [data-track-ignore] > button { position: stati
 .footer-services { padding-block: 32px; border-top: 1px solid var(--line); }
 .footer-services > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 30px; margin-top: 16px; }
 .footer-services a { display: flex; align-items: center; gap: 8px; padding-block: 12px; font-size: 14px; }
-.service-buying-questions { margin-top: 48px; }
-.service-buying-questions details { padding: 20px 0; border-bottom: 1px solid var(--line); }
-.service-buying-questions summary { cursor: pointer; font-size: 19px; }
-.service-buying-questions details p { margin-top: 16px; max-width: 65ch; }
 @media (max-width: 600px) { .footer-services > div { grid-template-columns: 1fr; } }
 
 /* Keep the homepage focused; full explanations live on the linked detail pages. */

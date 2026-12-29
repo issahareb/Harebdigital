@@ -65,14 +65,16 @@
 @media (prefers-reduced-motion: no-preference) {
   .word > span { animation: up .9s calc(var(--w) * 80ms) var(--out) backwards; }
   .head { animation: arrive 1s .15s var(--out) backwards; }
-  .head[data-landing] { animation: hop .6s var(--out); }
+  /* arrive bleibt in der Liste. Fiele es weg, liefe es nach dem Hüpfer noch einmal
+     und der Kopf käme mitten in der Karte wieder von unten herein. */
+  .head[data-landing] { animation: arrive 1s .15s var(--out) backwards, hop .6s var(--out); }
   .hand { animation: grip .6s .75s var(--out) backwards; }
   .bubble { animation: say .5s var(--out) backwards; }
   .toy { animation: drop .8s calc(.8s + var(--i) * 90ms) var(--out) backwards; }
   .toy[data-eaten] { pointer-events: none; animation: fly .62s cubic-bezier(.45, 0, .7, .6) forwards; }
 }
 @keyframes up { from { translate: 0 115%; } }
-@keyframes arrive { from { transform: translateY(70%); } }
+@keyframes arrive { from { translate: 0 70%; } }
 @keyframes hop { 25% { transform: scale(1.05, .92); } 55% { transform: translateY(-5%) scale(.98, 1.03); } }
 @keyframes grip { from { transform: translateY(90%); } }
 @keyframes say { from { opacity: 0; transform: scale(.7); } }
