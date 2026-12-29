@@ -12,6 +12,11 @@ for (const [name, viewport, url] of [
   ['mobile', { width: 390, height: 844 }, '/'],
   ['english', { width: 1440, height: 1000 }, '/en/'],
   ['service', { width: 1440, height: 1000 }, '/leistungen/neue-website/'],
+  ['lukas', { width: 1440, height: 1000 }, '/lukas/'],
+  ['lukas-mobile', { width: 390, height: 844 }, '/lukas/'],
+  ['telephony', { width: 390, height: 844 }, '/leistungen/ki-telefonie/'],
+  ['project', { width: 1440, height: 1000 }, '/projekte/tensa/'],
+  ['details', { width: 1440, height: 1000 }, '/zusammenarbeit/'],
   ['contact', { width: 390, height: 844 }, '/kontakt/?leistung=automatisierung'],
 ]) {
   const context = await browser.newContext({ viewport })
@@ -24,7 +29,8 @@ for (const [name, viewport, url] of [
     await page.waitForTimeout(70)
   }
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
-  await page.waitForTimeout(200)
+  // Der Chat-Knopf blendet seine Beschriftung erst nach der Rückkehr ein.
+  await page.waitForTimeout(1100)
   await page.waitForLoadState('networkidle')
   await page.screenshot({ path: `${output}/${name}.png`, fullPage: true })
   const metrics = await page.evaluate(() => ({
@@ -57,13 +63,6 @@ for (const [name, viewport, url] of [
   console.log(JSON.stringify(result))
   if (name === 'desktop') {
     await page.screenshot({ path: `${output}/desktop-hero.png` })
-    await page.evaluate(() => scrollTo(0, 500))
-    await page.waitForTimeout(200)
-    console.log(
-      'Motion',
-      await page.locator('.hero-artwork').evaluate((el) => getComputedStyle(el).transform),
-    )
-    await page.screenshot({ path: `${output}/desktop-scroll.png` })
   }
   if (name === 'mobile') {
     await page.screenshot({ path: `${output}/mobile-hero.png` })
@@ -85,10 +84,10 @@ console.log(
 )
 const reduced = await browser.newPage({ reducedMotion: 'reduce' })
 await reduced.goto(base + '/', { waitUntil: 'networkidle' })
-await reduced.evaluate(() => scrollTo(0, 450))
-console.log(
-  'Reduced motion',
-  await reduced.locator('.hero-artwork').evaluate((el) => getComputedStyle(el).transform),
+assert.equal(
+  await reduced.locator('[data-play-hero]').evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === 'running' && a.effect.getTiming().iterations === Infinity).length),
+  0,
+  'Reduced motion keeps the opening still',
 )
 await fs.writeFile(`${output}/audit.json`, JSON.stringify(summary, null, 2))
 await browser.close()

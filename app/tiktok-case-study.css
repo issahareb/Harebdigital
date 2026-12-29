@@ -3,7 +3,7 @@
   margin-top: clamp(62px, 7vw, 108px);
   padding: clamp(22px, 3.8vw, 54px);
   background: #161a17;
-  color: #f3f1eb;
+  color: #f7f9f1;
   border: 1px solid #3c4936;
   border-radius: 22px;
   overflow: hidden;
@@ -17,10 +17,10 @@
 .ttc-topline { padding-bottom: 24px; border-bottom: 1px solid #343c33; }
 .ttc-layout { display: grid; grid-template-columns: minmax(0,1.22fr) minmax(240px,.78fr); gap: clamp(30px, 7vw, 95px); margin-block: clamp(32px,5vw,62px); align-items: center; }
 .ttc-copy { min-width: 0; }
-.ttc-kicker, .ttc-idea-label { color: #d4ed8a; font-size: 11px; letter-spacing: .16em; font-weight: 650; text-transform: uppercase; }
+.ttc-kicker, .ttc-idea-label { color: #c9f158; font-size: 11px; letter-spacing: .16em; font-weight: 650; text-transform: uppercase; }
 .ttc h3 { font-size: clamp(39px, 5.4vw, 81px); line-height: 1.02; letter-spacing: -.066em; font-weight: 500; margin-top: 23px; }
 .ttc-headline-line { display: block; }
-.ttc-headline-line em { color: #d4ed8a; font-style: normal; }
+.ttc-headline-line em { color: #c9f158; font-style: normal; }
 .ttc-lead { color: #d0d6ca; line-height: 1.8; font-size: clamp(14px, 1.2vw, 17px); margin-top: 30px; max-width: 570px; }
 .ttc-idea { margin-top: 40px; padding-top: 26px; border-top: 1px solid #3d4939; }
 .ttc-idea h4 { margin: 15px 0 12px; font-size: clamp(21px,2vw,27px); font-family: var(--font-heading-face),Arial,sans-serif; font-weight: 500; letter-spacing: -.035em; }
@@ -28,12 +28,12 @@
 .ttc-sequence { padding: 0; margin: 30px 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 9px; }
 .ttc-sequence li { font-size: 11px; color: #e4eadc; line-height: 1.5; border-top: 2px solid #788c63; padding-top: 13px; }
 .ttc-sequence small { display: block; color: #b5d080; margin-bottom: 9px; font-size: 10px; }
-.ttc-cta { display: inline-flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 50px; padding: 12px 17px; border-radius: 6px; color: #161a17; background: #d4ed8a; font-size: 13px; font-weight: 650; transition: background-color .18s, transform .18s; }
+.ttc-cta { display: inline-flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 50px; padding: 12px 17px; border-radius: 6px; color: #161a17; background: #c9f158; font-size: 13px; font-weight: 650; transition: background-color .18s, transform .18s; }
 .ttc-cta:hover { background: #e6f9b0; transform: translateY(-2px); }
 .ttc-media { width: min(100%, 360px); margin-inline: auto; }
 .ttc-media-tag { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; font-size: 10px; letter-spacing: .12em; color: #e3eadd; font-weight: 650; }
 .ttc-media-tag span:last-child { margin-left: auto; }
-.ttc-record-dot { width: 7px; height: 7px; border-radius: 50%; background: #d4ed8a; }
+.ttc-record-dot { width: 7px; height: 7px; border-radius: 50%; background: #c9f158; }
 .ttc-video { display: block; width: 100%; aspect-ratio: 9 / 16; border: 1px solid #56684a; border-radius: 17px; background: #0a0c0a; object-fit: cover; }
 .ttc-media-caption { display: block; margin-top: 13px; font-size: 10px; color: #aeb9aa; letter-spacing: .1em; text-align: center; }
 .ttc-results { border-top: 1px solid #485443; padding-top: 23px; }
@@ -43,8 +43,8 @@
 .ttc-metric:last-child { border-right: none; }
 .ttc-metric strong { display: block; white-space: nowrap; font-size: clamp(24px,3vw,40px); font-family: var(--font-heading-face),Arial,sans-serif; font-weight: 500; color: #f4f5ee; line-height: 1.12; letter-spacing: -.05em; }
 .ttc-metric span { font-size: 11px; color: #bdc7b7; line-height: 1.5; }
-.ttc-metric--ratio strong { color: #d4ed8a; }
-.ttc-proof { font-size: 13px; color: #d4ed8a; margin-top: 26px; }
+.ttc-metric--ratio strong { color: #c9f158; }
+.ttc-proof { font-size: 13px; color: #c9f158; margin-top: 26px; }
 .ttc-disclaimer { max-width: 920px; color: #aebca9; font-size: 11px; line-height: 1.75; margin-top: 12px; }
 @media (max-width: 920px) {
   .ttc-layout { grid-template-columns: minmax(0,1fr) minmax(195px,.72fr); gap: 26px; }

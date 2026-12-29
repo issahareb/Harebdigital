@@ -38,9 +38,9 @@
 @media(prefers-reduced-motion:reduce) { .site-header .navigation-dialog { transition:none; transform:none; } }
 
 /* A split, folded navigation surface with large staggered links. */
-.site-header .navigation-dialog { inset:18px; width:calc(100vw - 36px); max-width:none; height:calc(100svh - 36px); max-height:none; border-radius:12px; overflow-y:auto; background:var(--paper); box-shadow:0 30px 100px #20211e30; transform:translateY(-16px) scale(.97); clip-path:inset(0 0 100% 65% round 12px); transition:clip-path .5s cubic-bezier(.22,1,.36,1),opacity .3s,transform .5s; }
+.site-header .navigation-dialog { inset:18px; width:calc(100vw - 36px); max-width:none; height:calc(100svh - 36px); max-height:none; border-radius:12px; overflow-y:auto; background:var(--paper); box-shadow:0 30px 100px #12180f30; transform:translateY(-16px) scale(.97); clip-path:inset(0 0 100% 65% round 12px); transition:clip-path .5s cubic-bezier(.22,1,.36,1),opacity .3s,transform .5s; }
 .site-header .navigation-dialog[data-open=true] { clip-path:inset(0 round 12px); transform:none; }
-.site-header .navigation-dialog::backdrop { background:#20211e70; backdrop-filter:blur(8px); }
+.site-header .navigation-dialog::backdrop { background:#12180f70; backdrop-filter:blur(8px); }
 .navigation-dialog .menu-topbar { height:85px; padding:18px 6%; border-bottom:1px solid var(--line); }
 /* Reserve space for the language switcher below the five links. */
 .navigation-dialog .menu-content { padding:clamp(22px,min(5vw,4svh),70px) 6%; position:relative; }

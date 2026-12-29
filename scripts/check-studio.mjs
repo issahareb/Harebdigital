@@ -20,32 +20,30 @@ try {
     await page.getByRole('button', { name: 'Alle ablehnen' }).click()
     assert.equal(await page.locator('.site-header[data-floating]').count(), 0)
     assert.equal(await page.locator('h1').count(), 1)
-    assert.match(await page.locator('h1').innerText(), /Digitale Lösungen/)
+    assert.match(await page.locator('h1').innerText(), /Ich baue\.\s*L\.U\.K\.A\.S\.\s*arbeitet\./)
     const work = page.locator('#arbeiten .work-feature')
-    assert.deepEqual(await work.locator('h3').allTextContents(), ['L.U.K.A.S.', 'Taxi B&B Essen', 'TENSA'])
-    assert.equal(await work.first().locator('[data-track-id="home-lukas-demo"]').getAttribute('href'), '/lukas/#demo')
+    assert.deepEqual(await work.locator('h3').allTextContents(), ['Taxi B&B Essen', 'TENSA'])
+    // Vier Leistungen, L.U.K.A.S. steht vorn.
+    const services = page.locator('#leistungen h3')
+    assert.equal(await services.count(), 4)
+    assert.match(await services.first().innerText(), /L\.U\.K\.A\.S\./)
+    assert.equal(await page.locator('[data-track-id="hero-lukas-demo"]').getAttribute('href'), '#demo')
     const jump = sel => page.locator(sel).evaluate(el =>
       window.scrollBy({ top: el.getBoundingClientRect().top - 100, behavior: 'instant' }))
     if (width === 390) {
-      // The canvas doubles as the pause control. Starting a swipe must not shrink or pause it.
-      const field = work.first().locator('[data-lukas-field]')
-      await field.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
-      await field.locator('canvas').waitFor()
-      await work.first().locator('[data-lukas-field][data-ready="true"]').waitFor()
-      const box = await field.boundingBox()
+      // Wer beim Wischen auf einem Gegenstand landet, scrollt. Nur Antippen gibt ihn ab.
+      const toy = page.locator('[data-track-id="hero-toy-mail"]')
+      const box = await toy.boundingBox()
       const y = await page.evaluate(() => window.scrollY)
       const session = await page.context().newCDPSession(page)
       const touch = (type, dy = 0) => session.send('Input.dispatchTouchEvent', {
         type, touchPoints: type === 'touchEnd' ? [] : [{ x: box.x + box.width / 2, y: box.y + box.height / 2 - dy }],
       })
       await touch('touchStart')
-      await page.waitForTimeout(280)
-      assert.equal((await field.boundingBox()).width, box.width)
-      for (const dy of [12, 32, 54, 80]) await touch('touchMove', dy)
+      for (const dy of [12, 32, 54, 80, 120]) await touch('touchMove', dy)
       await touch('touchEnd')
       await page.waitForFunction(top => window.scrollY > top + 10, y)
-      assert.equal((await field.boundingBox()).width, box.width)
-      assert.equal(await field.getAttribute('aria-label'), 'Animation pausieren')
+      assert.equal(await page.locator('#demo').getAttribute('data-task'), 'none')
       await session.detach()
     }
     await jump('.work-taxi')

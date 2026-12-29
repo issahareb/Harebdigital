@@ -1,37 +1,23 @@
-import { CalendarDays, ChartColumn, CodeXml, FileSearch, GitFork, History, Mail, Megaphone, Phone, ShieldCheck, Users } from 'lucide-react'
 import type { HdLang } from '@/lib/hd-texte'
 import { Disclosure } from '../disclosure'
 import { VoiceStage } from '../voice-stage'
+import { CapabilityArt } from '../play/capability-art'
 import s from './capabilities.module.css'
 
-const capabilities = [
-  { id: 'lukas-social', icon: Megaphone },
-  { id: 'lukas-vertrieb', icon: Users },
-  { id: 'lukas-nachrichten', icon: Mail },
-  { id: 'lukas', icon: Phone },
-  { id: 'lukas-werbung', icon: ChartColumn },
-  { id: 'lukas-recherche', icon: FileSearch },
-  { id: 'lukas-buero', icon: CalendarDays },
-  { id: 'lukas-technik', icon: CodeXml },
-  { id: 'lukas-aufgaben', icon: GitFork },
-  { id: 'lukas-gedaechtnis', icon: History },
-  { id: 'lukas-freigaben', icon: ShieldCheck },
-] as const
+const capabilities = ['lukas-social', 'lukas-vertrieb', 'lukas-nachrichten', 'lukas', 'lukas-werbung', 'lukas-recherche', 'lukas-buero', 'lukas-technik', 'lukas-aufgaben', 'lukas-gedaechtnis', 'lukas-freigaben'] as const
 
 type Row = [title: string, summary: string, example: string]
 type Copy = {
-  label: string
   title: string
   intro: string
   more: string
   less: string
   listen: string
-  rows: Record<(typeof capabilities)[number]['id'], Row>
+  rows: Record<(typeof capabilities)[number], Row>
 }
 
 const copy: Record<HdLang, Copy> = {
   de: {
-    label: 'L.U.K.A.S. im Einsatz',
     title: 'Was übernimmt L.U.K.A.S.?',
     intro:
       'Du willst eine neue Filiale eröffnen. L.U.K.A.S. kann die Konkurrenz vor Ort prüfen, Beiträge für die Eröffnung vorbereiten und später Kundenfragen beantworten. Du legst fest, welche Dienste er nutzen darf und wann er nachfragen muss.',
@@ -97,7 +83,6 @@ const copy: Record<HdLang, Copy> = {
     },
   },
   en: {
-    label: 'L.U.K.A.S. at work',
     title: 'What can L.U.K.A.S. do?',
     intro:
       'Opening a new location? L.U.K.A.S. can research local competitors, prepare launch posts and answer customer questions once you open. You decide which services he can use and when he needs to ask.',
@@ -163,7 +148,6 @@ const copy: Record<HdLang, Copy> = {
     },
   },
   es: {
-    label: 'L.U.K.A.S. en acción',
     title: '¿Qué hace L.U.K.A.S.?',
     intro:
       '¿Abres un nuevo local? L.U.K.A.S. puede estudiar a la competencia, preparar publicaciones para la apertura y atender consultas después. Tú decides qué servicios puede usar y cuándo debe pedir permiso.',
@@ -235,31 +219,28 @@ export function Capabilities({ lang }: { lang: HdLang }) {
   return (
     <section className={`wrap ${s.section}`} id="funktionen" aria-labelledby="functions-title">
       <header className={s.intro} data-motion="fade">
-        <div>
-          <span className={`eyebrow ${s.label}`}>{t.label}</span>
-          <h2 id="functions-title">{t.title}</h2>
-        </div>
+        <h2 id="functions-title">{t.title}</h2>
         <p>{t.intro}</p>
       </header>
-      <div className={s.list}>
-        {capabilities.map(({ id, icon: Icon }) => {
+      <div className={s.grid}>
+        {capabilities.map((id) => {
           const [title, summary, example] = t.rows[id]
           const phone = id === 'lukas'
           return (
             <Disclosure
               id={id}
               key={id}
-              className={s.row}
+              className={`${s.card} ${phone || id === 'lukas-freigaben' ? s.wide : ''}`}
               title={
                 <>
-                  <span className={s.icon} aria-hidden><Icon size={22} strokeWidth={1.6} /></span>
-                  <span>{title}</span>
+                  <span className={s.art}><CapabilityArt id={id} /></span>
+                  <span className={s.name}>{title}</span>
                 </>
               }
               summary={summary}
               moreLabel={phone ? t.listen : t.more}
               lessLabel={t.less}
-              motion="rule fade"
+              motion="fade"
               lazy={phone ? <VoiceStage lang={lang} /> : undefined}
             >
               <p className={s.example}>{example}</p>

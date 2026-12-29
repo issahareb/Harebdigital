@@ -16,8 +16,8 @@ npm run check:seo
 npx playwright install chromium
 npm run check:browser
 npm run check:motion
-# Deterministische Prüfung der Scrollfilm-Wiedergabe ohne Browser:
-node scripts/check-scroll-film.mjs
+# Lukas-Demo in drei Sprachen, alle Entscheidungen, ohne Außenwirkung:
+npm run check:lukas
 # Separater Check der tatsächlichen Veröffentlichungsbereitschaft:
 npm run pruefen
 ```
@@ -38,25 +38,23 @@ Die Sitemap enthält die 21 mehrsprachigen Seiten und die fünf ausschließlich 
 
 ## Gestaltung und Animation
 
-Warmer Papierton, Anthrazit, Glas, Aluminium und limettengrüne Verbindungen bilden die Bildsprache. Die Homepage besteht größtenteils aus Server-Komponenten. Navigation, Scrollfilm, dezente Abschnittsübergänge und Anfrageformular benötigen Client-JavaScript. Alte Motion-/GSAP-Komponenten sind nicht im neuen Seitenbaum eingebunden.
+Hareb Digital verkauft vier Leistungen, und L.U.K.A.S. führt sie an. Er ist Gastgeber der Website: im Startbild nimmt er Aufträge entgegen, in der Demo arbeitet er sie ab, im Fußbereich schaut er über den Schriftzug. Farben, Schrift und Flächen stehen in `app/auftritt.css`, das nach allen anderen globalen Styles geladen wird. Überschriften laufen in Anybody, Text in Manrope; beide Schriften liefert die eigene Domain aus.
 
-`components/cinematic-hero.tsx` und `components/scroll-film.tsx` koppeln eine räumliche Kamerafahrt an den nativen Scrollfortschritt. Die zuvor verwendete Higgsfield-Bildfolge ist durch eine feste Architekturszene ersetzt. Die ursprünglichen Mediendateien bleiben als Quellen erhalten.
+`components/play/` enthält alles Spielerische. `robot.tsx` zeichnet L.U.K.A.S. als SVG mit Gesichtsausdrücken und Blick zum Zeiger. `hero.tsx` ist das Startbild: Mail, Angebote, Anruf und Foto lassen sich antippen oder mit der Maus zu ihm ziehen und starten dann den passenden Auftrag. `shift-demo.tsx` spielt ihn durch. Die Ablauflogik steht getrennt von den Texten in `shift-flow.ts`, die Texte in `shift-copy.ts`. Jeder Auftrag hält mindestens einmal an und wartet auf eine Entscheidung. Alle Daten sind erfunden, die Demo sendet nichts. Solange sie nicht im Bild ist, steht sie still.
 
-Die Hero-Kamerafahrt wird seit dem 02.11.2026 direkt mit WebGL gerendert (`lib/hero-scene.ts`). Architektur, Boden und Lime-Lichtleisten bestehen aus unveränderlicher Geometrie; nur die Kamera bewegt sich. Der Renderer verwendet Kantenglättung und bis zu doppelte CSS-Auflösung mit einem Limit von fünf Millionen Pixeln. Es werden keine Einzelbilder mehr geladen oder überblendet. Scroll-Dämpfung ist zeitbasiert, vorwärts und rückwärts. Eine kleine begrenzte Kamerabewegung hält die Szene auch beim Scrollstopp lebendig. Der Render-Loop pausiert außerhalb des Heros und in versteckten Tabs. Ausschalter, reduzierte Bewegung und Datensparmodus zeigen das statische Poster; bei fehlendem WebGL oder Kontextverlust fällt der Hero ebenfalls darauf zurück.
+Die Grafiken der Leistungen und Einsatzgebiete sind gezeichnete SVGs (`service-art.tsx`, `capability-art.tsx`), es werden dafür keine Bilder geladen. Unterseiten bekommen über `components/page-head.tsx` einen farbigen Kopf mit derselben Bildwelt.
 
-`node scripts/check-scroll-film.mjs` prüft unveränderliche Geometrie, Auflösung, Pixelbudget, Kamerarückkehr, begrenzte Ruhebewegung, Pause und Bereinigung. Die tatsächliche Bildrate hängt vom Gerät und seiner Displayfrequenz ab.
+Der Pauseknopf im Startbild hält dessen Bewegung an. Bei `prefers-reduced-motion` erscheinen Auftrag und Ergebnis ohne Flug und Zeitablauf, die Demo startet dann auch nicht von selbst. `check:motion` prüft Startbild, Pause, Menü und reduzierte Bewegung, `check:lukas` alle Wege durch die Demo. Der frühere Scrollfilm ist entfernt; seine Mediendateien liegen als Quellen weiter in `public/studio/impulse/`.
 
 Sieben zusätzliche Motive begleiten Leistungen, Studio, Social Media und Kontakt. Reale Projekt- und Instagram-Nachweise bleiben erhalten. Quellen, Prompts, Job-IDs und Dateigrößen stehen in `docs/asset-provenance.json`. Responsive AVIF-/WebP-Dateien und der Film liegen versioniert in `public/studio/impulse/`. Schriften und eigene Medien werden über die eigene Domain ausgeliefert.
 
-Die Startseite ist seit dem 03.12.2026 bewusst knapp: Hero, Anspruch, drei Leistungsbereiche (Websites, Abläufe & Anwendungen, Content & Motion), Arbeiten, Zusammenarbeit und Projektkonfigurator. Jeder Bereich öffnet sich unter „Mehr erfahren“ an Ort und Stelle (`components/disclosure.tsx`). Der Inhalt steht weiter im HTML (`hidden="until-found"`), Google liest ihn und die Seitensuche des Browsers klappt ihn von selbst auf. Ein Anker wie `/#preise` öffnet den passenden Bereich. Die interaktiven Demos laden erst beim Öffnen (`components/home-demos.tsx`). Texte stehen in `lib/home-copy.ts`.
+Die Startseite ist seit dem 03.12.2026 bewusst knapp: Startbild, vier Leistungen (L.U.K.A.S. & Automatisierung, Websites & Shops, Webanwendungen, Content & Motion), Demo, Einsatzgebiete, Projekte, Zahlen, Zusammenarbeit und Projektkonfigurator. Jeder Bereich öffnet sich über das Plus an Ort und Stelle (`components/disclosure.tsx`). Der Inhalt steht weiter im HTML (`hidden="until-found"`), Google liest ihn und die Seitensuche des Browsers klappt ihn von selbst auf. Ein Anker wie `/#preise` öffnet den passenden Bereich. Die interaktiven Demos laden erst beim Öffnen (`components/home-demos.tsx`). Texte stehen in `lib/home-copy.ts`.
 
 Seitenwechsel und Aufklappen laufen über Reacts `<ViewTransition>` (`experimental.viewTransition` in `next.config.mjs`, Regeln in `app/transitions.css`). Links nach innen gleiten vorwärts, Brotkrumen und Rücklinks zurück. Leistungstitel und Projektbilder morphen von der Startseite in ihre Unterseite. Das Menü öffnet sich als Kreis aus dem Menüknopf. Bei reduzierter Bewegung bleiben nur Überblendungen. Die frühere Pinterest-Werkschau ist entfernt.
 
-Beim ersten Scrollen öffnet sich der eingerahmte Hero über einen weich interpolierten Ausschnitt auf die gesamte Bildschirmfläche. Zurückscrollen stellt denselben Ausschnitt wieder her. Die Navigation fährt mit dem oberen Rand aus dem Bild, kehrt nach dem Hero zurück und bleibt per Tastatur erreichbar. Die Filmtexte erläutern SEO/AEO und automatisierte Anfragen. `check:motion` prüft den kontinuierlichen Übergang, alle vier Vollbildecken, die Umkehr und die Rückkehr der Navigation zusätzlich zur Kamerafahrt.
+Das animierte Vollbildmenü nutzt ein natives modales Dialogelement mit Fokusbegrenzung, Escape und Wiederherstellung des Fokus. Für einen vorhandenen Chromium-Browser kann `PLAYWRIGHT_CHROMIUM_EXECUTABLE` gesetzt werden.
 
-Ein sichtbarer Schalter deaktiviert den Hero-Film. Bei `prefers-reduced-motion` und Datensparmodus werden keine Filmbilder geladen. Ohne JavaScript bleiben Poster und Inhalte nutzbar. Das animierte Vollbildmenü nutzt ein natives modales Dialogelement mit Fokusbegrenzung, Escape und Wiederherstellung des Fokus. `check:motion` prüft auch Menü und Fallbacks. Für einen vorhandenen Chromium-Browser kann `PLAYWRIGHT_CHROMIUM_EXECUTABLE` gesetzt werden.
-
-In „Der Anspruch“ färbt `components/scroll-accent.tsx` die zweite Überschriftszeile beim Scrollen Wort für Wort von Grau zum grünen Textakzent. Der Scrollstand bestimmt die Farbe auch beim Zurückscrollen. Die vollständige Überschrift bleibt im HTML; bei reduzierter Bewegung erscheint die zweite Zeile statisch grün. Das dekorative Sternsymbol entfällt. Vorschau: `docs/preview-approach.webp`.
+`components/scroll-accent.tsx` färbt die zweite Zeile von „Was kann er? Wo hakt es?“ beim Scrollen Buchstabe für Buchstabe ein. Die vollständige Überschrift bleibt im HTML; bei reduzierter Bewegung steht sie sofort in voller Farbe.
 
 ## Inhalte und Kontakt
 

@@ -28,7 +28,7 @@
 .request strong { display:block; font-size:12px; font-weight:400; line-height:1.5; }
 .request small { display:block; color:var(--muted); margin-top:5px; font-size:8px; }
 .status { color:#526b2c; font-size:10px; white-space:nowrap; }
-.status[data-state='1'] { color:#776b3c; }
+.status[data-state='1'] { color:#5c5228; }
 .status[data-state='2'] { color:var(--muted); }
 .previewLabel { font-size:9px; color:var(--muted); margin:0; padding:8px 0 0; }
 .email { padding:16px 0; display:flex; gap:12px; align-items:center; margin-top:4px; animation:appear .3s ease; }
@@ -65,10 +65,10 @@
 .dashboard { padding-top:20px; border-top:1px solid #c8ceba; }
 .channelChoice { gap:5px; padding:4px; background:#dcded2; border-radius:7px; margin-bottom:12px; }
 .channelChoice button { text-align:center; border-radius:4px; padding:10px 8px; font-size:11px; }
-.channelChoice button[aria-pressed=true] { background:#faf9f5; box-shadow:0 2px 5px #20211e10; }
+.channelChoice button[aria-pressed=true] { background:#ffffff; box-shadow:0 2px 5px #12180f10; }
 .channelChoice button[aria-pressed=true]::after { display:none; }
 .request { width:100%; border:0; border-bottom:1px solid #cdd2c1; background:transparent; text-align:left; padding:13px 8px; border-radius:3px; }
-.request:hover,.request[aria-pressed=true] { background:#d4ed8a65; }
+.request:hover,.request[aria-pressed=true] { background:#c9f15865; }
 .requestDetail { padding:16px; background:#f7f6f0; border-left:2px solid #7b9550; font-size:12px; margin:10px 0; }
 .requestDetail p { line-height:1.7; margin-block:8px; color:var(--muted); }
 .requestDetail small { font-size:9px; color:var(--muted); }
@@ -76,3 +76,26 @@
 @media(max-width:850px) { .experience { display:flex; } .features { grid-template-columns:1fr; } .features li { display:flex; } }
 @media(max-width:600px) { .shell { padding:23px 18px; } .demo { padding:17px; } .copy h2 { font-size:36px; } .demoTitle h3 { font-size:19px; } }
 .section[data-embedded] .shell { background:none; padding:0; border-radius:0; }
+
+/* Lesbare Größen und die runden Flächen der übrigen Website. */
+.shell { background:#e6ecd8; border-radius:clamp(26px,3vw,46px); }
+.eyebrow { font:700 15px/1.4 var(--font-sans); letter-spacing:0; text-transform:none; color:var(--ink); }
+.intro, .demo > p { font-size:16px; line-height:1.6; }
+.features :is(h3,h5) { font-size:19px; }
+.features p { font-size:15px; }
+.features svg, .cta, .phoneIcon, .dashboardTop > svg, .email > svg, .requestIcon { color:var(--ink); }
+.cta { border-radius:40px; padding:0 26px; min-height:56px; font-size:17px; font-weight:700; background:var(--ink); color:var(--accent); }
+.more { font-size:16px; font-weight:650; }
+.demo { padding:clamp(18px,2.2vw,32px); background:#fff; border-radius:28px; }
+.demoTitle h3 { font-size:24px; line-height:1.15; }
+.call { border-radius:22px; font-size:18px; font-weight:700; }
+.call small { font-size:15px; font-weight:500; }
+.costs, .scope, .dashboardTop > small, .request small, .status, .previewLabel, .requestDetail small, .email p { font-size:13px; }
+.dashboardTop { font-size:17px; font-weight:650; }
+.channelChoice { background:#d2dbbf; border-radius:30px; }
+.channelChoice button { border-radius:26px; font-size:14px; font-weight:600; color:var(--ink); }
+.request { border-radius:14px; border-bottom-color:#c5cfb0; }
+.request strong, .requestDetail, .email strong { font-size:15px; }
+.requestDetail { background:#fff; border-left:0; border-radius:18px; }
+.section[data-embedded] .shell { background:none; border-radius:0; }
+@media(max-width:600px) { .shell { padding:26px 18px; } .copy h2 { font-size:38px; } .demoTitle h3 { font-size:22px; } .dashboardTop { flex-wrap:wrap; } }

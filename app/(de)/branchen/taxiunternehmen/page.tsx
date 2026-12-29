@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { HdUnterseite } from '@/components/hd-unterseite'
+import { PageHead } from '@/components/page-head'
 import { JsonLd, ORGANIZATION_ID } from '@/components/studio-schema'
 import { DOMAIN } from '@/lib/marke'
 import { ONE_PAGER_PRICE, WEBSITE_PRICE, HOSTING_MONTHLY_PRICE, WEBSITE_PACKAGE } from '@/lib/pricing'
@@ -28,13 +29,13 @@ export default function TaxiWebsitePage() {
     <nav className="breadcrumbs" aria-label="Brotkrumennavigation">
       <Link href="/">Startseite</Link><span aria-hidden="true">/</span><span aria-current="page">Websites für Taxiunternehmen</span>
     </nav>
-    <span className="eyebrow">FÜR TAXIUNTERNEHMEN</span>
+    <PageHead tone="#ffcf24"><span className="eyebrow">Für Taxiunternehmen</span>
     <h1 className="mt-5">Dein Taxibetrieb.<br />Ein klarer Weg zur Fahrtanfrage.</h1>
     <p className="service-detail-lead">Eine Website für dein Taxiunternehmen zeigt Fahrgästen, welche Leistungen du anbietest und wie sie dich erreichen. Ich bin Issa Hareb und verbinde deinen Auftritt mit einem Anfrageweg, der zu deinem Betrieb passt.</p>
     <div className="mt-8 flex flex-wrap items-center gap-6">
       <Link className="button button-dark" href={enquiry} data-track-id="taxi-industry-enquire">Taxi-Website besprechen <ArrowUpRight size={17} aria-hidden /></Link>
       <Link className="text-link" href="/projekte/taxi-bb-essen/" data-track-id="taxi-industry-proof">Kundenprojekt ansehen <ArrowUpRight size={17} aria-hidden /></Link>
-    </div>
+    </div></PageHead>
 
     <div className="service-detail-grid mt-12">
       <section data-track-section="taxi-industry-website">
@@ -54,7 +55,6 @@ export default function TaxiWebsitePage() {
     </div>
 
     <section className="mt-12" data-track-section="taxi-industry-case" aria-labelledby="taxi-case-title">
-      <span className="eyebrow">VERÖFFENTLICHTES KUNDENPROJEKT</span>
       <h2 id="taxi-case-title">So wurde es für Taxi B&amp;B Essen umgesetzt.</h2>
       <p>Für Taxi B&amp;B Essen habe ich eine responsive Website mit Online-Fahrtanfragen, einem geschützten Verwaltungsbereich und automatischen E-Mail-Benachrichtigungen entwickelt. Die Fallstudie zeigt die Funktionen und datierte technische Messungen.</p>
       <figure className="service-detail-art">

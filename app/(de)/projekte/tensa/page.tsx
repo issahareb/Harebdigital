@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { HdUnterseite } from '@/components/hd-unterseite'
+import { PageHead } from '@/components/page-head'
 import { developer, JsonLd, ORGANIZATION_ID } from '@/components/studio-schema'
 import { TENSA_GATE_URL, TensaVideo } from '@/components/tensa-case'
 
@@ -29,10 +30,10 @@ export default function Page() {
       about: { '@type': 'WebSite', name: 'TENSA', url: TENSA_GATE_URL },
     }} />
     <nav className="breadcrumbs" aria-label="Brotkrumennavigation"><Link href="/" transitionTypes={['nav-back']}>Startseite</Link><span>/</span><span aria-current="page">TENSA</span></nav>
-    <span className="eyebrow">KUNDENPROJEKT · MODE · IN BEARBEITUNG</span>
+    <PageHead tone="#0d0d0f"><span className="eyebrow">Kundenprojekt · Mode · in Bearbeitung</span>
     <h1 className="mt-5">TENSA. Vorfreude auf den ersten Drop.</h1>
     <p className="service-detail-lead">TENSA ist ein Kundenprojekt von <a className="text-link" href="https://issahareb.me/portfolio#tensa">Issa Hareb</a> (Hareb Digital). Er hat die Gate-Seite für den ersten Drop gestaltet und entwickelt. Sie ist live; der Onlineshop ist im Aufbau. Ein leuchtender 3D-Ring setzt den Zip-Hoodie in Szene.</p>
-    <a className="text-link" href={TENSA_GATE_URL}>TENSA-Gate-Seite besuchen <ArrowUpRight size={17} aria-hidden /></a>
+    <a className="text-link" href={TENSA_GATE_URL}>TENSA-Gate-Seite besuchen <ArrowUpRight size={17} aria-hidden /></a></PageHead>
     <ViewTransition name="project-tensa" share="morph" default="none"><div><TensaVideo /></div></ViewTransition>
     <div className="service-detail-grid">
       <section><h2>Der Launch beginnt vor dem Verkauf.</h2><p>Die Gate-Seite kündigt den ersten Drop an und macht aus dem Warten ein Markenerlebnis. Das TENSA-Logo, das Produkt und eine bewegte Lichtinszenierung stehen im Mittelpunkt. Im Video ist zu sehen, wie die Beleuchtung auf die Bewegung des Mauszeigers reagiert.</p><p>So bekommt die Marke schon vor der Shopöffnung einen eigenen Auftritt. Dahinter entsteht aktuell der eigentliche Shop.</p></section>

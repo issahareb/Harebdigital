@@ -1,7 +1,7 @@
 import type { HdLang } from './hd-texte'
 import { HOSTING_MONTHLY_PRICE, ONE_PAGER_PRICE, SHOP_PRICE, WEBSITE_PRICE } from './pricing'
 
-/* Texte der Startseite. Drei Kernleistungen plus Content, Arbeiten, Zusammenarbeit.
+/* Texte der Startseite. Vier Leistungen, L.U.K.A.S. zuerst, dann Arbeiten und Zusammenarbeit.
    Formulierungen stammen weitgehend aus den bisherigen Texten. */
 
 export type HomeItem = { label: string; text: string; href?: string }
@@ -25,9 +25,22 @@ export function homeCopy(lang: HdLang) {
   if (lang === 'de') return {
     more: 'Mehr erfahren',
     less: 'Weniger anzeigen',
-    servicesIntro: 'verbinde ich mit deinen internen Abläufen. So landen Anfragen direkt dort, wo dein Team sie bearbeitet.',
-    servicesLink: 'Webdesign und Webentwicklung',
+    servicesTitle: ['Vier Leistungen.', 'L.U.K.A.S. vorneweg.'],
+    servicesIntro: 'Er nimmt deinem Betrieb die Routine ab. Dazu baue ich Websites, Software und Videos. Du kannst alles einzeln beauftragen oder zusammen.',
+    tryLukas: 'L.U.K.A.S. ausprobieren',
     categories: [
+      {
+        id: 'ablaeufe',
+        title: 'L.U.K.A.S. & Automatisierung',
+        summary: 'Er liest Mails, vergleicht Angebote und geht ans Telefon. Du bestimmst, was er ohne Rückfrage darf.',
+        items: [
+          { label: 'L.U.K.A.S.', text: 'KI-Assistent für dein Team', href: '/lukas/' },
+          { label: 'Automatisierung', text: 'Weniger Routine. Mehr Freiraum.', href: '/leistungen/automatisierung/' },
+          { label: 'KI-Telefonie', text: 'Deine KI nimmt ab, während du arbeitest', href: '/leistungen/ki-telefonie/' },
+        ],
+        lead: 'Wir legen fest, welche Informationen L.U.K.A.S. nutzen darf, welche Aufgaben er übernimmt und wann er nachfragt.',
+        demos: ['automation', 'booking', 'voice'],
+      },
       {
         id: 'websites',
         title: 'Websites & Shops',
@@ -56,18 +69,6 @@ export function homeCopy(lang: HdLang) {
         ],
         lead: 'Wer darf welche Anfrage sehen und bearbeiten? Daran richte ich Formulare, Benutzerrollen und die Anbindung an deine bestehende Software aus.',
         demos: [],
-      },
-      {
-        id: 'ablaeufe',
-        title: 'Automatisierung & KI',
-        summary: 'L.U.K.A.S. übernimmt Aufgaben nach deinen Regeln.',
-        items: [
-          { label: 'L.U.K.A.S.', text: 'KI-Assistent für dein Team', href: '/lukas/' },
-          { label: 'Automatisierung', text: 'Weniger Routine. Mehr Freiraum.', href: '/leistungen/automatisierung/' },
-          { label: 'KI-Telefonie', text: 'Deine KI nimmt ab, während du arbeitest', href: '/leistungen/ki-telefonie/' },
-        ],
-        lead: 'Wir legen fest, welche Informationen L.U.K.A.S. nutzen darf, welche Aufgaben er übernimmt und wann er nachfragt.',
-        demos: ['automation', 'booking', 'voice'],
       },
       {
         id: 'content',
@@ -107,9 +108,22 @@ export function homeCopy(lang: HdLang) {
   if (lang === 'en') return {
     more: 'Learn more',
     less: 'Show less',
-    servicesIntro: 'work hand in hand with your existing software, so enquiries go straight to the people handling them.',
-    servicesLink: 'Web design and development',
+    servicesTitle: ['Four services.', 'L.U.K.A.S. leads.'],
+    servicesIntro: 'He takes the routine off your hands. I also build websites, software and videos. Pick one, or combine them.',
+    tryLukas: 'Try L.U.K.A.S.',
     categories: [
+      {
+        id: 'ablaeufe',
+        title: 'L.U.K.A.S. & automation',
+        summary: 'He reads emails, compares quotes and answers the phone. You decide what he may do without asking.',
+        items: [
+          { label: 'L.U.K.A.S.', text: 'AI assistant for your team', href: '/en/lukas/' },
+          { label: 'Automation', text: 'Less routine. More room to grow.', href: '/en/leistungen/automatisierung/' },
+          { label: 'AI phone assistant', text: 'AI call handling · In German', href: '/leistungen/ki-telefonie/' },
+        ],
+        lead: 'We define which information L.U.K.A.S. can use, which tasks it takes on and when it needs to ask you.',
+        demos: ['voice'],
+      },
       {
         id: 'websites',
         title: 'Websites & Shops',
@@ -138,18 +152,6 @@ export function homeCopy(lang: HdLang) {
         ],
         lead: 'I design forms, access rights and integrations around the people who actually handle each request.',
         demos: [],
-      },
-      {
-        id: 'ablaeufe',
-        title: 'Automation & AI',
-        summary: 'L.U.K.A.S. handles tasks according to your rules.',
-        items: [
-          { label: 'L.U.K.A.S.', text: 'AI assistant for your team', href: '/en/lukas/' },
-          { label: 'Automation', text: 'Less routine. More room to grow.', href: '/en/leistungen/automatisierung/' },
-          { label: 'AI phone assistant', text: 'AI call handling · In German', href: '/leistungen/ki-telefonie/' },
-        ],
-        lead: 'We define which information L.U.K.A.S. can use, which tasks it takes on and when it needs to ask you.',
-        demos: ['voice'],
       },
       {
         id: 'content',
@@ -188,9 +190,22 @@ export function homeCopy(lang: HdLang) {
   return {
     more: 'Saber más',
     less: 'Mostrar menos',
-    servicesIntro: 'integrados con tus herramientas para que cada consulta llegue al equipo que la gestiona.',
-    servicesLink: 'Diseño y desarrollo web',
+    servicesTitle: ['Cuatro servicios.', 'L.U.K.A.S. al frente.'],
+    servicesIntro: 'Él se ocupa de la rutina de tu empresa. También creo webs, software y vídeos. Elige uno o combínalos.',
+    tryLukas: 'Probar L.U.K.A.S.',
     categories: [
+      {
+        id: 'ablaeufe',
+        title: 'L.U.K.A.S. y automatización',
+        summary: 'Lee correos, compara ofertas y atiende el teléfono. Tú decides qué puede hacer sin preguntar.',
+        items: [
+          { label: 'L.U.K.A.S.', text: 'Asistente de IA para tu equipo', href: '/es/lukas/' },
+          { label: 'Automatización', text: 'Menos rutina. Más libertad.', href: '/es/leistungen/automatisierung/' },
+          { label: 'Telefonía con IA', text: 'Atención telefónica · En alemán', href: '/leistungen/ki-telefonie/' },
+        ],
+        lead: 'Definimos qué información puede usar L.U.K.A.S., qué tareas asume y cuándo debe consultarte.',
+        demos: ['voice'],
+      },
       {
         id: 'websites',
         title: 'Webs y tiendas',
@@ -219,18 +234,6 @@ export function homeCopy(lang: HdLang) {
         ],
         lead: 'Diseño los formularios, permisos e integraciones en función de quién puede consultar y tramitar cada solicitud.',
         demos: [],
-      },
-      {
-        id: 'ablaeufe',
-        title: 'Automatización e IA',
-        summary: 'L.U.K.A.S. gestiona tareas según tus reglas.',
-        items: [
-          { label: 'L.U.K.A.S.', text: 'Asistente de IA para tu equipo', href: '/es/lukas/' },
-          { label: 'Automatización', text: 'Menos rutina. Más libertad.', href: '/es/leistungen/automatisierung/' },
-          { label: 'Telefonía con IA', text: 'Atención telefónica · En alemán', href: '/leistungen/ki-telefonie/' },
-        ],
-        lead: 'Definimos qué información puede usar L.U.K.A.S., qué tareas asume y cuándo debe consultarte.',
-        demos: ['voice'],
       },
       {
         id: 'content',

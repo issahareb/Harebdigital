@@ -10,6 +10,7 @@ import { localizedPath } from '@/lib/locale'
 import { profiles } from '@/lib/profiles'
 import { marke, PORTFOLIO } from '@/lib/marke'
 import { PrivacySettingsLink } from './privacy-settings-link'
+import { Robot } from './play/robot'
 
 export function SiteFooter({ lang, compact = false }: { lang: HdLang; compact?: boolean }) {
   const t = STUDIO_COPY[lang]
@@ -48,7 +49,8 @@ export function SiteFooter({ lang, compact = false }: { lang: HdLang; compact?: 
         </div>
       )}
       {!compact && (
-        <div className="footer-wordmark" data-motion="rise" style={{ '--d': '120ms' } as React.CSSProperties}>
+        <div className="footer-wordmark" data-motion="rise">
+          <span className="footer-peek" aria-hidden><Robot face="happy" /></span>
           <span className="footer-brand-frame" data-parallax data-tilt="3">
             <Image src="/brand/hareb-digital-dark-v3.png" alt="Hareb Digital" fill sizes="94vw" className="brand-image" />
           </span>
