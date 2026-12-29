@@ -28,7 +28,7 @@
 .home > .wrap, .home .page-glide > .wrap { width: min(1360px, calc(100% - clamp(32px, 7vw, 112px))); }
 
 /* Kopfzeile */
-.site-header .desktop-nav > a, .site-header .desktop-nav > .service-menu > summary { font-size: 15px; font-weight: 650; }
+.site-header .desktop-nav > a { font-size: 15px; font-weight: 650; }
 .site-header .header-actions > .language-nav a { font-size: 13px; min-width: 30px; }
 .site-header .header-cta[data-fill] { min-height: 48px; font-size: 15px; font-weight: 700; border-radius: 40px; background: var(--ink); color: var(--accent); }
 .site-header .nav-lukas::before { background: var(--tomato); box-shadow: none; }

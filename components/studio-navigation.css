@@ -1,20 +1,11 @@
 /* One rhythm for links and the service disclosure, including the floating header. */
 .site-header .desktop-nav { align-items: center; }
-.site-header .desktop-nav > a,
-.site-header .desktop-nav > .service-menu > summary {
+.site-header .desktop-nav > a {
   font-size: 13px;
   line-height: 1.25;
   font-weight: 550;
   white-space: nowrap;
 }
-.site-header .desktop-nav > .service-menu > summary {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  gap: 7px;
-  list-style: none;
-}
-.site-header .desktop-nav > .service-menu > summary::-webkit-details-marker { display: none; }
 .site-header .desktop-nav .nav-lukas { font-weight: 700; }
 .site-header .nav-lukas::before {
   content: '';
@@ -79,7 +70,6 @@ body:has(main):has(.site-header[data-floating]) button[aria-controls="lukas-chat
   .site-header .header-actions { gap: 10px; }
   .site-header .desktop-nav { gap: 17px; }
   .site-header .header-cta[data-fill] { font-size: 12px; padding-left: 14px; gap: 8px; }
-  .site-header .desktop-nav .service-menu > div.service-menu-groups { left: -140px; }
 }
 @media (max-width: 800px) {
   body:has(main) { --studio-bar: 72px; --studio-dock: 44px; --studio-edge: 18px; }
