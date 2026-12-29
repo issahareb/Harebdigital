@@ -36,6 +36,22 @@ for (const [name, viewport] of [
   const after = await boxes(landing + 160)
   assert(Math.abs(after.head.y - after.slot.y) < 8 && Math.abs(after.head.x - after.slot.x) < 8, `${name}: after landing it moves with the card`)
   assert(Math.abs(after.head.width - after.slot.width) < 14, `${name}: it fits the slot`)
+  // Nach der Landung darf keine zweite Bewegung den Kopf aus der Karte schieben.
+  await boxes(landing - 200)
+  await page.waitForTimeout(500)
+  const drift = await page.evaluate(async (to) => {
+    scrollTo({ top: to, behavior: 'instant' })
+    const head = document.querySelector('[data-play-hero] .robot')
+    const slot = document.querySelector('[data-robot-slot]')
+    const middle = (el) => { const box = el.getBoundingClientRect(); return box.top + box.height / 2 }
+    let worst = 0
+    for (const start = performance.now(); performance.now() - start < 2600;) {
+      await new Promise(requestAnimationFrame)
+      worst = Math.max(worst, Math.abs(middle(head) - middle(slot)))
+    }
+    return worst
+  }, landing + 120)
+  assert(drift < start.head.height * 0.2, `${name}: the head stays in the card after landing, moved ${Math.round(drift)}px`)
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name}: no sideways scrolling`)
   results.push({ name: `journey-${name}`, start: Math.round(start.head.y), landing })
   await page.close()

@@ -125,7 +125,6 @@ body:has([data-play-hero], [data-lime-hero]) .site-header:not([data-floating]) :
 .service-page .service-overview .service-detail-art { border: 0; background: var(--paper); box-shadow: none; }
 .service-page .service-detail-grid h2 { font-size: clamp(27px, 3vw, 44px); }
 .service-page .service-detail-grid li::before { border-color: var(--hd-accent); border-width: 0 0 3px 3px; }
-.service-page .service-buying-questions summary { font-weight: 650; }
 .enquiry-form { background: var(--accent); }
 .enquiry-form .hd-feld { background: #fff; border-color: #12180f59; }
 .enquiry-form :is(p, small), .enquiry-form .hd-feld-label span { color: #2b3521; }
@@ -172,3 +171,34 @@ body:has([data-play-hero], [data-lime-hero]) .site-header:not([data-floating]) :
   .site-footer .footer-services a { font-size: 15px; }
   .footer-peek { margin-left: 6%; }
 }
+
+/* Aufklappbare Zeilen. Das Dreieck des Browsers ist ein Schriftzeichen, das iPhones
+   als Emoji zeichnen. Überall steht deshalb ein eigenes Plus, das sich zum Minus dreht. */
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::marker { content: none; }
+summary:not(:has(svg, [aria-hidden])) { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+summary:not(:has(svg, [aria-hidden]))::after {
+  content: '';
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(currentColor, currentColor) 50% 50% / 13px 2px no-repeat, linear-gradient(currentColor, currentColor) 50% 50% / 2px 13px no-repeat, color-mix(in srgb, currentColor 9%, transparent);
+  transition: background-size .3s var(--ease-morph);
+}
+details[open] > summary:not(:has(svg, [aria-hidden]))::after { background-size: 13px 2px, 2px 0, auto; }
+
+/* Fragen auf den Leistungsseiten */
+.service-page .service-buying-questions { display: grid; gap: 10px; margin-top: clamp(56px, 7vw, 104px); }
+.service-page .service-buying-questions h2 { margin-bottom: 14px; }
+.service-page .service-buying-questions details { padding: 0 clamp(18px, 2.4vw, 34px); border: 0; border-radius: clamp(20px, 2vw, 30px); background: #e6ecd8; }
+.service-page .service-buying-questions details[open] { background: var(--accent); }
+.service-page .service-buying-questions summary { min-height: 76px; padding: 16px 0; font-size: clamp(18px, 1.5vw, 22px); font-weight: 700; line-height: 1.3; }
+.service-page .service-buying-questions details p { margin: 0; padding-bottom: 24px; font-size: 17px; line-height: 1.6; color: inherit; }
+
+
+.service-page .service-lukas { display: grid; grid-template-columns: clamp(84px, 11vw, 150px) 1fr auto; align-items: center; gap: clamp(16px, 2.4vw, 36px); margin-top: 18px; padding: clamp(16px, 2vw, 28px) clamp(18px, 2.6vw, 40px); border-radius: clamp(26px, 3vw, 44px); background: var(--accent); color: var(--ink); font-size: clamp(15px, 1.2vw, 18px); line-height: 1.4; }
+.service-page .service-lukas b { display: block; margin-bottom: 4px; font: 780 clamp(22px, 2.6vw, 38px)/1.05 var(--font-display); font-stretch: 88%; }
+.service-page .service-lukas > svg { transition: transform .3s var(--ease-morph); }
+@media (hover: hover) { .service-page .service-lukas:hover > svg { transform: translate(4px, -4px); } }

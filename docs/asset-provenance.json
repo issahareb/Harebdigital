@@ -154,5 +154,94 @@
       }
     ]
   },
-  "retainedEvidence": "Taxi B&B, GuardianGrid and Instagram proof use the existing real screenshots. Generated artwork is not presented as a customer result or a photograph of the actual studio."
+  "retainedEvidence": "Taxi B&B, GuardianGrid and Instagram proof use the existing real screenshots. Generated artwork is not presented as a customer result or a photograph of the actual studio.",
+  "websiteExamples": {
+    "addedAt": "2026-12-29",
+    "use": "Fotos in den vier erfundenen Beispiel-Websites (Backstube Morgenrot, Linde Innenausbau, Grünwerk, Ton & Glasur). Die Betriebe sind erfunden und auf der Seite so beschriftet.",
+    "source": "Unsplash",
+    "license": "https://unsplash.com/license",
+    "path": "public/studio/beispiele",
+    "images": [
+      {
+        "name": "brot",
+        "sourceUrl": "https://images.unsplash.com/photo-1509440159596-0249088772ff"
+      },
+      {
+        "name": "laib",
+        "sourceUrl": "https://images.unsplash.com/photo-1549931319-a545dcf3bc73"
+      },
+      {
+        "name": "croissant",
+        "sourceUrl": "https://images.unsplash.com/photo-1555507036-ab1f4038808a"
+      },
+      {
+        "name": "theke",
+        "sourceUrl": "https://images.unsplash.com/photo-1517433670267-08bbd4be890f"
+      },
+      {
+        "name": "scheiben",
+        "sourceUrl": "https://images.unsplash.com/photo-1534620808146-d33bb39128b2"
+      },
+      {
+        "name": "wohnraum",
+        "sourceUrl": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0"
+      },
+      {
+        "name": "kueche",
+        "sourceUrl": "https://images.unsplash.com/photo-1556911220-bff31c812dba"
+      },
+      {
+        "name": "halle",
+        "sourceUrl": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d"
+      },
+      {
+        "name": "arbeitsplatz",
+        "sourceUrl": "https://images.unsplash.com/photo-1611269154421-4e27233ac5c7"
+      },
+      {
+        "name": "sideboard",
+        "sourceUrl": "https://images.unsplash.com/photo-1618220179428-22790b461013"
+      },
+      {
+        "name": "garten",
+        "sourceUrl": "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae"
+      },
+      {
+        "name": "erde",
+        "sourceUrl": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b"
+      },
+      {
+        "name": "setzlinge",
+        "sourceUrl": "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2"
+      },
+      {
+        "name": "rasen",
+        "sourceUrl": "https://images.unsplash.com/photo-1558904541-efa843a96f01"
+      },
+      {
+        "name": "vasen",
+        "sourceUrl": "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261"
+      },
+      {
+        "name": "geschirr",
+        "sourceUrl": "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61"
+      },
+      {
+        "name": "becher",
+        "sourceUrl": "https://images.unsplash.com/photo-1610701596007-11502861dcfa"
+      },
+      {
+        "name": "tasse",
+        "sourceUrl": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d"
+      },
+      {
+        "name": "vase",
+        "sourceUrl": "https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c"
+      },
+      {
+        "name": "drehen",
+        "sourceUrl": "https://images.unsplash.com/photo-1493106641515-6b5631de4bb9"
+      }
+    ]
+  }
 }

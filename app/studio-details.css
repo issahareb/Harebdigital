@@ -163,8 +163,6 @@
 }
 .service-page .service-detail-grid :is(li,p) { font-size:16px; line-height:1.6; }
 .service-page .service-detail-grid .text-link { font-size:15px; margin-top:8px; }
-.service-page .service-buying-questions summary { line-height:1.35; }
-.service-page .service-buying-questions summary::marker { color:#647b38; }
 .website-landing-page #angebote { padding-top:clamp(32px,5vw,80px); }
 .website-landing-page #angebote h1 { font-size:clamp(11px,1.2vw,14px); font-weight:650; letter-spacing:.09em; line-height:1.5; }
 .website-landing-page .website-landing-more { padding-block: 0 66px; }
