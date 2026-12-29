@@ -22,17 +22,25 @@ export function additionalServiceMetadata(service: Service): Metadata {
 }
 export function AdditionalServicePage({service:s}: {service:Service}) {
   const url = `${DOMAIN}/leistungen/${s.slug}/`
-  return <HdUnterseite lang="de" motiv>
+  return <HdUnterseite lang="de" motiv className="service-page">
     <nav className="breadcrumbs" aria-label="Brotkrumennavigation"><Link data-track-id="additional-service-page-link-1" href="/" transitionTypes={['nav-back']}>Startseite</Link><span>/</span><Link data-track-id="additional-service-page-link-2" href="/#leistungen" transitionTypes={['nav-back']}>Leistungen</Link><span>/</span><span aria-current="page">{s.title}</span></nav>
-    <span className="eyebrow">HAREB DIGITAL · LEISTUNGEN</span>
-    <ViewTransition name={`service--leistungen-${s.slug.replace(/[^a-z]+/g, '-')}-`} share="text-morph" default="none"><h1 className="mt-5">{s.title}</h1></ViewTransition>
-    <p className="service-detail-lead">{s.lead}</p>
+    <div className="service-intro">
+      <span className="eyebrow">Hareb Digital · Leistungen</span>
+      <ViewTransition name={`service--leistungen-${s.slug.replace(/[^a-z]+/g, '-')}-`} share="text-morph" default="none"><h1 className="mt-5">{s.title}</h1></ViewTransition>
+      <p className="service-detail-lead">{s.lead}</p>
+      <Link data-track-id="service-intro-enquire" className="button button-dark" href={`/kontakt/?leistung=${s.slug}`}>
+        Projekt anfragen <InlineArrow size={18} aria-hidden />
+      </Link>
+    </div>
     <div className="service-detail-grid">
       <section data-track-section="additional-service-page-section-3"><h2>Was wir umsetzen können</h2><ul>{s.items.map(item=><li key={item}>{item}</li>)}</ul></section>
       <div><section data-track-section="additional-service-page-section-4"><h2>So läuft die Zusammenarbeit</h2><p>{s.process}</p></section><section data-track-section="additional-service-page-section-5"><h2>{s.proofTitle}</h2><p>{s.proof}</p><Link data-track-id="additional-service-page-link-6" className="text-link" href={s.proofHref}>{s.proofLabel} <InlineArrow size={16} aria-hidden /></Link></section></div>
     </div>
     {(s.slug === 'motion-design' || s.slug === 'social-media-marketing') && <><MotionFeature lang="de" /><TikTokCaseStudy lang="de" /></>}
-    {s.slug === 'ki-telefonie' && <VoiceOffer lang="de" />}
+    {s.slug === 'ki-telefonie' && <>
+      <VoiceOffer lang="de" />
+      <Link className="text-link" href="/lukas/" data-track-id="phone-lukas">Was L.U.K.A.S. noch kann</Link>
+    </>}
     <section className="service-buying-questions" aria-label="Fragen zur Zusammenarbeit"><h2>Vor dem Projektstart</h2>{SERVICE_QUESTIONS[s.slug]?.map(item => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>
     <LocalServices currentPath={`/leistungen/${s.slug}/`} />
     <div className="mt-12 flex flex-wrap items-center gap-6"><Link data-track-id="additional-service-page-link-7" className="button button-dark" href={`/kontakt/?leistung=${s.slug}`}>Projekt anfragen <InlineArrow size={16} aria-hidden /></Link><Link data-track-id="additional-service-page-link-8" className="text-link" href="/#leistungen">Alle Leistungen</Link></div>

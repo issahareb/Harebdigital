@@ -59,7 +59,7 @@ export function ServicePage({ lang, slug }: { lang: HdLang; slug: string }) {
   const service = original.leistungen.punkte[i]
   const url = `${DOMAIN}${localizedPath(lang, `/leistungen/${slug}/`)}`
   return (
-    <HdUnterseite lang={lang} motiv className={lang === 'de' && i === 0 ? 'website-landing-page' : ''}>
+    <HdUnterseite lang={lang} motiv className={lang === 'de' && i === 0 ? 'website-landing-page' : 'service-page'}>
       {lang === 'de' && i === 0 ? <WebsiteLanding /> : <>
       <nav className="breadcrumbs" aria-label={t.breadcrumb}>
         <Link data-track-id="service-page-link-1" href={localizedPath(lang)} transitionTypes={['nav-back']}>{t.home}</Link>
@@ -68,22 +68,21 @@ export function ServicePage({ lang, slug }: { lang: HdLang; slug: string }) {
         <span aria-hidden="true">/</span>
         <span aria-current="page">{t.serviceNames[i]}</span>
       </nav>
-      <span className="eyebrow">
-        {service.n} / {t.nav[1]}
-      </span>
-      <ViewTransition name={`service--leistungen-${slug.replace(/[^a-z]+/g, '-')}-`} share="text-morph" default="none"><h1 className="mt-5">{lang === 'de' && i === 0 ? 'Website erstellen lassen in Essen' : t.serviceNames[i]}</h1></ViewTransition>
-      <p className="service-detail-lead">{lang === 'de' && i === 0
-        ? 'Du möchtest eine Website erstellen lassen und suchst einen direkten Ansprechpartner? Ich bin Issa Hareb, Webdesigner und Entwickler aus Essen. Ich plane und entwickle deinen Auftritt persönlich, von der Seitenstruktur bis zur Veröffentlichung. In Essen ansässig, betreue ich Projekte in Essen, Bonn und bundesweit.'
-        : service.detail.vorspann}</p>
-      <figure className="service-detail-art" data-reveal>
-        <ServiceVisual index={i} lang={lang} />
-        <figcaption>
-          <span>
-            0{i + 1} / {t.serviceNames[i]}
-          </span>
-          <span>HAREB DIGITAL</span>
-        </figcaption>
-      </figure>
+      <div className="service-overview">
+        <div className="service-intro">
+          <span className="eyebrow">{service.n} / {t.nav[1]}</span>
+          <ViewTransition name={`service--leistungen-${slug.replace(/[^a-z]+/g, '-')}-`} share="text-morph" default="none">
+            <h1>{t.serviceNames[i]}</h1>
+          </ViewTransition>
+          <p className="service-detail-lead">{service.detail.vorspann}</p>
+          <Link className="button button-dark" data-track-id="service-intro-enquire" href={`${localizedPath(lang, '/kontakt/')}?leistung=${service.slug}`}>
+            {t.project}<ArrowUpRight size={18} aria-hidden />
+          </Link>
+        </div>
+        <figure className="service-detail-art" data-reveal>
+          <ServiceVisual index={i} lang={lang} />
+        </figure>
+      </div>
       <div className="service-detail-grid" data-reveal>
         <section data-track-section="service-page-section-3">
           <h2>{service.detail.dabei.titel}</h2>
@@ -110,6 +109,11 @@ export function ServicePage({ lang, slug }: { lang: HdLang; slug: string }) {
       {lang === 'de' && (i === 1 || i === 2) && <ServiceDecisionDetails service={i === 1 ? 'relaunch' : 'automation'} />}
       {i === 3 && <SeoProof lang={lang} />}
       {i === 3 && <AiDiscovery lang={lang} />}
+      {slug === 'automatisierung' && (
+        <Link className="text-link" href={localizedPath(lang, '/lukas/')} data-track-id="automation-lukas">
+          {{de: 'Aufgaben an L.U.K.A.S. abgeben', en: 'Delegate tasks to L.U.K.A.S.', es: 'Delegar tareas en L.U.K.A.S.'}[lang]}
+        </Link>
+      )}
       {lang === 'de' && <LocalServices currentPath={`/leistungen/${slug}/`} />}
       <div className="mt-12 flex flex-wrap items-center gap-6">
         <Link

@@ -2,8 +2,8 @@ export const widgetCopy = {
   de: {
     open: 'Mit L.U.K.A.S. chatten', close: 'Chat schließen', role: 'KI-Assistent von Hareb Digital',
     greeting: 'Hi, ich bin L.U.K.A.S.',
-    intro: 'Was hast du vor? Frag mich nach Websites, Automatisierung oder KI-Telefonie.',
-    website: 'Welche Website passt zu mir?', automation: 'Was kann ich automatisieren?',
+    intro: 'Welche Aufgabe kostet dein Team Zeit?',
+    website: 'Was kannst du übernehmen?', automation: 'Wie prüfst du Ergebnisse?',
     phone: 'Wie funktioniert KI-Telefonie?', call: 'Live anrufen', contact: 'Projekt anfragen',
     input: 'Deine Nachricht', placeholder: 'Frag mich etwas …', send: 'Nachricht senden',
     waiting: 'L.U.K.A.S. denkt nach …', answering: 'L.U.K.A.S. antwortet …',
@@ -19,8 +19,8 @@ export const widgetCopy = {
   en: {
     open: 'Chat with L.U.K.A.S.', close: 'Close chat', role: 'AI assistant at Hareb Digital',
     greeting: 'Hi, I’m L.U.K.A.S.',
-    intro: 'What are you working on? Ask me about websites, automation or AI phone assistants.',
-    website: 'What kind of website do I need?', automation: 'What can I automate?',
+    intro: 'Which task takes up your team’s time?',
+    website: 'What can I delegate to you?', automation: 'How do you check results?',
     phone: 'How does AI phone assistance work?', call: 'Call the demo', contact: 'Start a project',
     input: 'Your message', placeholder: 'Ask me something …', send: 'Send message',
     waiting: 'L.U.K.A.S. is thinking …', answering: 'L.U.K.A.S. is replying …',
@@ -36,8 +36,8 @@ export const widgetCopy = {
   es: {
     open: 'Chatear con L.U.K.A.S.', close: 'Cerrar chat', role: 'Asistente de IA de Hareb Digital',
     greeting: 'Hola, soy L.U.K.A.S.',
-    intro: '¿Qué tienes en mente? Pregúntame por webs, automatización o asistencia telefónica con IA.',
-    website: '¿Qué tipo de web necesito?', automation: '¿Qué puedo automatizar?',
+    intro: '¿Qué tarea le quita tiempo a tu equipo?',
+    website: '¿Qué puedo delegarte?', automation: '¿Cómo verificas los resultados?',
     phone: '¿Cómo funciona la telefonía con IA?', call: 'Llamar a la demo', contact: 'Consultar un proyecto',
     input: 'Tu mensaje', placeholder: 'Hazme una pregunta …', send: 'Enviar mensaje',
     waiting: 'L.U.K.A.S. está pensando …', answering: 'L.U.K.A.S. está respondiendo …',

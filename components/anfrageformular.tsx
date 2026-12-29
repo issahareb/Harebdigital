@@ -6,6 +6,7 @@ import { usePathname, useSearchParams } from 'next/navigation'
 import { ArrowRight } from 'lucide-react'
 import type { HdTexte } from '@/lib/hd-texte'
 import { readProjectBrief } from '@/lib/project-brief'
+import { GlassSelect } from './glass/glass-select'
 
 /** Sends through our own API. A success message requires provider acceptance. */
 export function Anfrageformular({
@@ -15,7 +16,7 @@ export function Anfrageformular({
   privacyPath,
 }: {
   f: HdTexte['kontakt']['formular']
-  services: { slug: string; titel: string }[]
+  services: { slug: string; titel: string; hinweis?: string }[]
   epost: string
   privacyPath: string
 }) {
@@ -43,7 +44,8 @@ export function Anfrageformular({
   const inFlight = useRef(false)
   const submission = useRef<{ body: string; id: string } | null>(null)
   const gewaehlt = services.find((l) => l.slug === leistung)
-  const fallback = `mailto:${epost}?subject=${encodeURIComponent(f.titel)}&body=${encodeURIComponent(
+  const subject = gewaehlt ? `${f.titel} · ${gewaehlt.titel}` : f.titel
+  const fallback = `mailto:${epost}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
     `${f.name}: ${name}\n${f.epost}: ${absender}\n${f.leistung} ${gewaehlt?.titel ?? ''}\n\n${nachricht}`,
   )}`
 
@@ -83,40 +85,32 @@ export function Anfrageformular({
 
   if (status === 'sent') return (
     <div className="hd-surface mt-12 max-w-xl p-6" role="status" aria-live="polite">
-      <h2 className="font-display text-xl font-bold">{f.erfolgTitel}</h2>
+      <h2 data-motion="rise" className="font-display text-xl font-bold">{f.erfolgTitel}</h2>
       <p className="mt-3">{f.erfolgText}</p>
     </div>
   )
 
   return (
-    <form data-track-id="project-enquiry" onSubmit={absenden} className="mt-12 max-w-xl space-y-6" aria-busy={status === 'sending'}>
-      <h2 className="font-display text-xl font-bold tracking-tight">{f.titel}</h2>
-
+    <form method="post" data-track-id="project-enquiry" onSubmit={absenden} aria-label={f.titel} className="enquiry-form" aria-busy={status === 'sending'}>
       <div hidden aria-hidden="true">
         <label htmlFor="website">Website</label>
         <input id="website" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
       </div>
       <div>
         <label htmlFor="leistung" className="hd-feld-label">
-          {f.leistung}
+          {f.leistung} <span>({pathname.startsWith('/es') ? 'opcional' : 'optional'})</span>
         </label>
-        <select
+        <GlassSelect
           id="leistung"
           name="leistung"
           value={leistung}
-          onChange={(e) => setLeistung(e.target.value)}
+          onChange={setLeistung}
+          options={[{ value: '', label: f.leistungLeer }, ...services.map((l) => ({ value: l.slug, label: l.titel }))]}
           className="hd-feld"
-        >
-          <option value="">{f.leistungLeer}</option>
-          {services.map((l) => (
-            <option key={l.slug} value={l.slug}>
-              {l.titel}
-            </option>
-          ))}
-        </select>
+        />
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="hd-feld-label">
             {f.name} *
@@ -163,15 +157,20 @@ export function Anfrageformular({
         <textarea
           id="nachricht"
           name="nachricht"
-          rows={5}
+          rows={4}
           required
           minLength={10}
           maxLength={5000}
-          placeholder={f.nachrichtHinweis}
+          placeholder={gewaehlt?.hinweis ?? f.nachrichtHinweis}
+          aria-describedby="message-length"
           value={nachricht}
           onChange={(e) => setNachricht(e.target.value)}
           className="hd-feld"
         />
+        <small id="message-length">
+          {pathname.startsWith('/en') ? 'At least 10 characters' : pathname.startsWith('/es') ? 'Mínimo 10 caracteres' : 'Mindestens 10 Zeichen'}
+          <span>{nachricht.length} / 5000</span>
+        </small>
       </div>
 
       <p className="text-sm leading-relaxed text-[color:var(--hd-ink-soft)]">
@@ -183,14 +182,11 @@ export function Anfrageformular({
           <a data-track-id="anfrageformular-a-2" href={fallback} className="mt-2 inline-block underline underline-offset-4">{f.alternativ}</a>
         </div>
       )}
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+      <div>
         <button data-track-id="anfrageformular-button-3" type="submit" disabled={status === 'sending'} className="hd-cta px-7 py-3.5 text-[17px] disabled:opacity-60 disabled:cursor-wait">
           {status === 'sending' ? f.sendet : f.senden}
           <ArrowRight className="h-5 w-5" aria-hidden />
         </button>
-        <p className="max-w-[34ch] text-[14px] leading-snug text-[color:var(--hd-ink-soft)]">
-          {f.hinweis}
-        </p>
       </div>
     </form>
   )

@@ -56,7 +56,7 @@ function SitePreview({ goal, design = 0, device = 'desktop', accent = true, name
 export function GoalExperience({ embedded = false }: { embedded?: boolean }) {
   const [goal, setGoal] = useState<Goal>('anfragen')
   const Title = embedded ? 'h4' : 'h2'
-  return <section id="website-erleben" className={`${s.section} wrap section-space`} aria-labelledby="experience-title" data-track-section="website-erleben" data-thread-stop>
+  return <section id={embedded ? 'website-demo' : 'website-erleben'} className={`${s.section} wrap section-space`} aria-labelledby="experience-title" data-track-section="website-erleben" data-thread-stop>
     <div className={s.sectionTop}>{!embedded && <span className="eyebrow">Deine Website kann mehr.</span>}<span className={s.liveLabel}><i />Antippen & ausprobieren</span></div>
     <div className={s.experienceGrid}>
       <div className={s.experienceCopy}><Title id="experience-title" className={embedded ? 'demo-title' : undefined}>Was soll deine Website<br />{' '}für dich erledigen<span>?</span></Title><p>Du wählst das Ziel. Dein Auftritt nimmt Form an.</p>
@@ -65,7 +65,7 @@ export function GoalExperience({ embedded = false }: { embedded?: boolean }) {
       </div>
       <div className={s.previewStage}><SitePreview goal={goal} /><span className={s.stageCaption} aria-live="polite"><Check size={14} />{goals.find(item => item.value === goal)?.label}<span>Deine Auswahl verändert die Vorschau.</span></span></div>
     </div>
-    {!embedded && <a className={s.nextChapter} href="#handwerker-demo">Und was passiert nach dem Klick?<ArrowDown size={17} /></a>}
+    {!embedded && <a className={s.nextChapter} href="#handwerker-demo">Terminbuchung ausprobieren<ArrowDown size={17} /></a>}
   </section>
 }
 

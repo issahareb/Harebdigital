@@ -8,7 +8,7 @@ import { chromium } from 'playwright'
 
 const site = process.env.WIDGET_BASE_URL || 'http://localhost:3000/'
 const shot = process.env.WIDGET_SCREENSHOT
-const browser = await chromium.launch()
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE || undefined })
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
   const karte = { name: 'Max Muster', email: '', telefon: '', leistung: 'Onlineshop', zusammenfassung: 'Fahrradladen in Essen, will Räder online verkaufen. Start im März.', naechster_schritt: 'Angebot' }

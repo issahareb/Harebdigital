@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     '/',
     ...HD_TEXTE.de.leistungen.punkte.map((l) => `/leistungen/${l.slug}/`),
+    '/lukas/',
     '/kontakt/',
     '/zusammenarbeit/',
   ]

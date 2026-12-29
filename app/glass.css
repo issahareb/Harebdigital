@@ -1,0 +1,26 @@
+/* Liquid Glass (components/glass). Hosts keep their own plain surface until the
+   WebGL glass has drawn, and wherever it is not loaded (no WebGL2, Save-Data);
+   once ready the glass layer clears their background and border. */
+[data-glass-host] { -webkit-tap-highlight-color: transparent; }
+.site-header .menu-toggle[data-glass-host] { position: relative; isolation: isolate; }
+.service-menu > .service-menu-groups[data-glass-host] { isolation: isolate; border-radius: 14px; box-shadow: 0 22px 48px #20211e1f; }
+.lg-press { cursor: pointer; }
+.lg-press:not([data-glass-ready]) { transition: transform .18s ease; }
+.lg-press:not([data-glass-ready]):active { transform: scale(.95); }
+.lg-press:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* Enquiry select (components/glass/glass-select.tsx) */
+.lg-select { position: relative; }
+.lg-select .lg-select-trigger { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; text-align: left; cursor: pointer; }
+.lg-select-trigger > svg { flex-shrink: 0; transition: transform .25s ease; }
+.lg-select-trigger[aria-expanded='true'] > svg { transform: rotate(180deg); }
+.lg-select-list { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 40; isolation: isolate; padding: 6px; border-radius: 14px; }
+.lg-select-list > ul { position: relative; max-height: min(340px, 60vh); overflow-y: auto; overscroll-behavior: contain; list-style: none; margin: 0; padding: 0; }
+.lg-select-list:not([data-glass-ready]) { background: #f8f7f2f2; border: 1px solid var(--line); box-shadow: 0 22px 48px #20211e24; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.lg-select-option { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 10px 12px; border-radius: 9px; font-size: 15px; color: var(--ink); cursor: pointer; }
+.lg-select-option[data-active='true'] { background: #20211e12; }
+.lg-select-option[aria-selected='true'] { font-weight: 600; }
+.lg-select-option > svg { flex-shrink: 0; color: var(--hd-accent); }
+@media (prefers-reduced-motion: reduce) {
+  .lg-press:not([data-glass-ready]), .lg-select-trigger > svg { transition: none; }
+}

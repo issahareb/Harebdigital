@@ -1,6 +1,16 @@
 # Hareb Digital
 
-> Hareb Digital entwickelt individuelle Websites, Webanwendungen, KI-Agenten und Software. Weitere Leistungen sind SEO und Automatisierung. Kontakt: kontakt@hareb.digital.
+> Hareb Digital entwickelt digitale Lösungen für Unternehmen. Im Mittelpunkt steht L.U.K.A.S., der KI-Assistent von Issa Hareb in Essen. Weitere Leistungen sind individuelle Software, Automatisierung, Webdesign und Onlineshops.
+
+## L.U.K.A.S.
+
+- [L.U.K.A.S.](https://hareb.digital/lukas/) plant und verteilt Aufgaben, recherchiert, nutzt gespeichertes Wissen und prüft Ergebnisse. Unternehmen legen fest, wann eine Freigabe nötig ist. Telefonie ist eine mögliche Anwendung.
+- [Angebote vergleichen](https://hareb.digital/lukas/#demo) ist eine interaktive Simulation mit fiktiven Daten.
+- [Vier eigene Tests](https://hareb.digital/lukas/#benchmarks) mit Messmethode, Grenzen und Originalberichten. Eine unabhängige Bestätigung steht noch aus.
+- [Pilotprojekt besprechen](https://hareb.digital/kontakt/?leistung=lukas-pilot)
+- [Technische Zusammenarbeit](https://hareb.digital/kontakt/?leistung=technologie)
+- [L.U.K.A.S. in English](https://hareb.digital/en/lukas/)
+- [L.U.K.A.S. en español](https://hareb.digital/es/lukas/)
 
 ## Preise
 
@@ -23,11 +33,11 @@ Weitere Korrekturrunden, Buchungsfunktionen, Verwaltungsbereiche, Schnittstellen
 ## Projekte
 
 - [Taxi B&B Essen](https://hareb.digital/projekte/taxi-bb-essen/): Kundenwebsite mit Online-Fahrtanfragen und Verwaltung.
-- [TENSA](https://hareb.digital/projekte/tensa/): Einblick in die laufende Entwicklung einer Launch-Seite und eines Onlineshops.
+- [TENSA](https://hareb.digital/projekte/tensa/): Die Launch-Seite ist veröffentlicht. Der Onlineshop ist im Aufbau.
 
 ## Unternehmen und Kontakt
 
-- [Startseite](https://hareb.digital/): Leistungen, ausgewählte Projekte und Website-Angebote.
+- [Startseite](https://hareb.digital/): L.U.K.A.S., Leistungen und ausgewählte Projekte.
 - [Zusammenarbeit](https://hareb.digital/zusammenarbeit/): Ablauf, Leistungsumfang und Betreuung.
 - [Kontakt](https://hareb.digital/kontakt/): Projektanfragen an kontakt@hareb.digital.
 - [E-Mail](mailto:kontakt@hareb.digital): Direkter Kontakt zu Hareb Digital.

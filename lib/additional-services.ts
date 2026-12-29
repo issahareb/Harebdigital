@@ -43,8 +43,8 @@ export const ADDITIONAL_SERVICES = [
     items: ['Begrüßung, Ton und Wissen passend zu deinem Unternehmen', 'Antworten auf häufige Fragen zu deinen Leistungen und Abläufen', 'Rückrufwünsche mit Name, Nummer und Anliegen erfassen', 'Neue Anfragen per E-Mail, im eigenen Dashboard oder beides', 'Klarer Hinweis im Gespräch, dass eine KI spricht'],
     process: 'Wir klären, welche Anrufe der Assistent übernehmen soll und welches Wissen er dafür braucht. Danach richte ich Stimme, Gesprächsablauf und die Weitergabe der Anfragen ein. Du testest den Assistenten selbst am Telefon, bevor er live geht. Für die Telefonverbindung setze ich Telnyx ein; die Datenschutzhinweise erklären, welche Daten dabei verarbeitet werden.',
     proofTitle: 'Selbst ausprobieren',
-    proof: 'Ruf LUKAS an, meinen eigenen KI-Telefonassistenten. Frag ihn zum Beispiel, was Hareb Digital für dein Unternehmen tun kann. Es gelten die Telefonkosten deines Tarifs.',
+    proof: 'Teste die Telefonfunktion von L.U.K.A.S. Frag meinen KI-Assistenten, welche Aufgaben er für dein Team übernehmen kann. Es gilt dein Telefontarif.',
     proofHref: '/leistungen/ki-telefonie/#ki-telefonie',
-    proofLabel: 'Zur Live-Demo mit LUKAS',
+    proofLabel: 'L.U.K.A.S. am Telefon testen',
   },
 ] as const
