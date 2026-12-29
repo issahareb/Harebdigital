@@ -31,9 +31,9 @@ export const ADDITIONAL_SERVICES = [
     items: ['Idee, Einstieg und Storyboard passend zu deiner Zielgruppe', 'Animierte Typografie, Logo-Animationen und bewegte Grafiken', 'Schnitt, Übergänge und Sound passend zur Geschichte', 'Ausgabe für Website, Hochformat und vereinbarte Werbeformate', 'Abstimmung von Materialrechten, Korrekturrunden und Lieferdateien'],
     process: 'Wir klären Botschaft, Zielgruppe und Einsatzort. Du siehst zuerst das Konzept und die visuelle Richtung. Danach folgen Animation, Schnitt und die vereinbarten Korrekturen. Ich arbeite unter anderem mit After Effects, Photoshop und Blender. Die Werkzeuge richten sich nach dem Projekt.',
     proofTitle: 'Eine eigene Produktion ansehen',
-    proof: 'Hier siehst du den Werbefilm für Hareb Digital und die eigene TikTok-Kreativkampagne. Die Markenproduktion verbindet Website-Präsentation, Motion Design und einen Wechsel der Perspektive.',
+    proof: 'Hier siehst du eigene Filme für Hareb Digital und L.U.K.A.S. Skript, Animation und Schnitt hat L.U.K.A.S. übernommen.',
     proofHref: '/leistungen/motion-design/#motion-design',
-    proofLabel: 'Werbefilm für Hareb Digital ansehen',
+    proofLabel: 'Filme ansehen',
   },
   {
     slug: 'ki-telefonie',

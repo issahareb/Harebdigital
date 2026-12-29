@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { TinyFace } from './robot'
 
-/* Dreizehn kleine Bühnen, eine je Einsatzbereich. In jeder steckt L.U.K.A.S. mit
+/* Vierzehn kleine Bühnen, eine je Einsatzbereich. In jeder steckt L.U.K.A.S. mit
    seinem Gesicht im Werkzeug. Bewegte Teile tragen data-a, die Bewegung selbst
    steht in capabilities.module.css. Keine Schrift, die übersetzt werden müsste. */
 const INK = '#12180f', LIME = '#c9f158', WHITE = '#fff'
@@ -39,6 +39,15 @@ const ART: Record<string, ReactNode> = {
     <rect x="102" y="56" width="118" height="120" rx="10" fill="#ff6a3d" /><TinyFace x={121} y={72} w={80} face="happy" />
     <path d="M145 176v-22a16 16 0 0 1 32 0v22Z" fill={INK} /><path d="M112 146h18M192 146h18" stroke="#ffd9c9" strokeWidth="13" strokeLinecap="round" />
     {[[61, 72], [161, 32], [261, 56]].map(([x, y], i) => <g key={x} data-a="drop" style={{ animationDelay: `${i * 160}ms` }}><path d={`M${x} ${y + 22}c-22-22-20-46 0-46s22 24 0 46Z`} fill="#7c5cff" /><circle cx={x} cy={y - 4} r="7" fill={WHITE} /></g>)}
+  </>,
+  // Aus einer Website wird ein Film: Seite, Klappe mit Gesicht, fertiges Hochformat
+  'lukas-video': <>
+    <path d="M22 178h276" stroke={INK} strokeWidth="7" strokeLinecap="round" />
+    <g data-a="float"><rect x="8" y="52" width="104" height="82" rx="14" fill={WHITE} /><path d="M8 72v-6a14 14 0 0 1 14-14h76a14 14 0 0 1 14 14v6Z" fill="#7c5cff" /><path d="M22 62h.1M34 62h.1M46 62h.1" stroke={WHITE} strokeWidth="7" strokeLinecap="round" /><rect x="18" y="82" width="36" height="42" rx="8" fill="#ff9cc4" /><path d="M66 88h34M66 103h26M66 118h32" stroke="#cdd5bd" strokeWidth="8" strokeLinecap="round" /></g>
+    <g data-a="float-b"><rect x="232" y="30" width="80" height="138" rx="18" fill={INK} /><rect x="240" y="38" width="64" height="122" rx="12" fill="#ff6a3d" /><path d="M240 128c20-14 34 8 64-8v28a12 12 0 0 1-12 12h-40a12 12 0 0 1-12-12Z" fill="#c43c14" /><circle cx="272" cy="90" r="22" fill={WHITE} /><path d="m265 79 19 11-19 11Z" fill={INK} stroke={INK} strokeWidth="4" strokeLinejoin="round" /></g>
+    <rect x="90" y="86" width="136" height="92" rx="16" fill={INK} /><rect x="102" y="98" width="112" height="68" rx="26" fill="#f1f3ea" /><TinyFace x={118} y={104} w={80} face="happy" />
+    <path d="M92 66h132a6 6 0 0 1 6 6v18H86V72a6 6 0 0 1 6-6Z" fill={INK} /><path d="M108 68h20l-12 20H96ZM150 68h20l-12 20h-20ZM192 68h20l-12 20h-20Z" fill={LIME} />
+    <g data-a="clap"><path d="M92 40h132a6 6 0 0 1 6 6v18H86V46a6 6 0 0 1 6-6Z" fill={INK} /><path d="M96 42h20l12 20h-20ZM138 42h20l12 20h-20ZM180 42h20l12 20h-20Z" fill={LIME} /></g>
   </>,
   // Briefumschlag, aus dem jemand schaut, dazu Chatblasen
   'lukas-nachrichten': <>

@@ -1,4 +1,4 @@
-/* Dreizehn farbige Kärtchen. Jedes ist ein aufklappbarer Bereich: am Computer
+/* Vierzehn farbige Kärtchen. Jedes ist ein aufklappbarer Bereich: am Computer
    schiebt sich das Beispiel über die Grafik, am Handy klappt es darunter auf. */
 .section { padding-block: clamp(80px, 9vw, 150px); }
 .intro { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: end; gap: 20px clamp(28px, 5vw, 80px); margin-bottom: clamp(32px, 4vw, 60px); }
@@ -22,6 +22,7 @@
 .card:global(#lukas-social) { grid-column: span 5; }
 .card:global(#lukas-vertrieb) { --tone: #c9f158; }
 .card:global(#lukas-nachrichten) { --tone: #ff8a62; grid-column: span 3; }
+.card:global(#lukas-video) { --tone: #ffd34f; }
 .card:global(#lukas-ablaeufe) { --tone: #8fd3ff; grid-column: span 6; }
 .card:global(#lukas-website) { --tone: #b8ecc9; grid-column: span 6; }
 .card:global(#lukas) { --tone: #a694ff; }
@@ -63,6 +64,9 @@
 .wide .art { grid-column: 2; grid-row: 1 / -1; align-self: center; margin: 0 auto; padding: 0; }
 .wide :global(.disclosure-panel) { padding: 0 clamp(24px, 3.4vw, 56px); }
 .wide .example { max-width: 66ch; padding-bottom: clamp(24px, 3vw, 44px); font-size: clamp(17px, 1.35vw, 21px); font-weight: 500; }
+.films { padding-bottom: clamp(24px, 3vw, 44px); font-size: clamp(17px, 1.35vw, 21px); }
+.films a { padding-block: 10px; font-size: inherit; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.wide:has(.films) .example { padding-bottom: 14px; }
 .wide :global(.voice-stage) { padding: 0 0 clamp(28px, 3.4vw, 56px); }
 
 @media (min-width: 901px) {
@@ -71,8 +75,8 @@
   .card:not(.wide) .example { padding: clamp(18px, 1.6vw, 26px); }
 }
 @media (min-width: 901px) and (max-width: 1160px) {
-  .card:not(.wide):not(.wide) { grid-column: span 6; }
-  .card:global(#lukas-gedaechtnis):not(.wide) { grid-column: 1 / -1; }
+  .card:not(.wide) { grid-column: span 6 !important; }
+  .card:global(#lukas-nachrichten) { grid-column: 1 / -1 !important; }
 }
 @media (max-width: 900px) {
   .intro { grid-template-columns: 1fr; }
@@ -108,6 +112,7 @@
   .art :global([data-a='nod']) { animation-name: nod; }
   .art :global([data-a='nod-b']) { animation-name: nod; animation-direction: reverse; }
   .art :global([data-a='write']) { animation-name: write; animation-delay: -1.6s; transform-origin: 0 50%; }
+  .art :global([data-a='clap']) { animation-name: clap; transform-origin: 3% 100%; }
   .art :global([data-a='card']) { animation-name: lift; }
   .art :global([data-a='card-b']) { animation-name: lift; animation-delay: -1.2s; }
   .art :global([data-a='gate']) { animation-name: gate; transform-origin: 6% 50%; animation-duration: 3s; }
@@ -127,6 +132,7 @@
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes crawl { 50% { transform: translate(-22px, -8px) rotate(-14deg); } }
 @keyframes nod { 50% { transform: rotate(6deg) translateY(-5px); } }
+@keyframes clap { 0%, 30%, 100% { transform: rotate(0); } 14%, 80% { transform: rotate(-17deg); } }
 @keyframes write { 0% { transform: scaleX(.2); } 60%, 100% { transform: none; } }
 @keyframes lift { 50% { transform: translateY(-16px); } }
 @keyframes gate { 0%, 25%, 100% { transform: none; } 45%, 75% { transform: rotate(-32deg); } }
