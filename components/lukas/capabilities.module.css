@@ -44,7 +44,13 @@
 .card :global(.disclosure-toggle-label) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .card :global(.disclosure-toggle) svg { width: 48px; height: 48px; padding: 13px; border-radius: 50%; background: #ffffff70; stroke-width: 2.4; }
 .card:global(#lukas-technik) :global(.disclosure-toggle) svg { background: #323d29; }
-.card :global(.disclosure-heading) > button:hover :global(.disclosure-toggle) svg, .card[data-open='true'] :global(.disclosure-toggle) svg { background: var(--drawer); color: var(--drawer-text); }
+.card :global(.disclosure-toggle) svg { transition: background-color .25s, color .25s, transform .45s var(--ease-morph); }
+.card[data-open='true'] :global(.disclosure-toggle) svg { background: var(--drawer); color: var(--drawer-text); }
+/* Beim Antippen bleibt die Karte ruhig, Hover gibt es nur mit Maus. */
+.card :global(.disclosure-heading) > button:active { scale: none; }
+@media (hover: hover) {
+  .card :global(.disclosure-heading) > button:hover :global(.disclosure-toggle) svg { background: var(--drawer); color: var(--drawer-text); }
+}
 
 .example { font-size: clamp(16px, 1.12vw, 18px); line-height: 1.5; text-wrap: pretty; }
 

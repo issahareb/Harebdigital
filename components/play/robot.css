@@ -10,6 +10,12 @@
 .robot-mouth { transition: d .28s cubic-bezier(.2, .8, .2, 1); }
 .robot-talk { display: none; transform-box: fill-box; transform-origin: center; }
 .robot[data-mood='speaking'] .robot-talk { display: block; }
+/* Unterwegs durch den dunklen Abschnitt, siehe journey.ts */
+.robot-ear { transition: stop-color .25s; }
+.robot-antenna { transition: stroke .25s; }
+.robot[data-dark-ears] .robot-ear { stop-color: #93a27b; }
+.robot[data-dark-ears] .robot-ear + .robot-ear { stop-color: #5d6a4b; }
+.robot[data-dark-antenna] .robot-antenna { stroke: #93a27b; }
 @media (prefers-reduced-motion: no-preference) {
   .robot-head { transform-origin: 40px 66px; animation: robot-bob 6s ease-in-out infinite; }
   .robot-eye { transform-box: fill-box; transform-origin: center; animation: robot-blink 5.6s infinite; }

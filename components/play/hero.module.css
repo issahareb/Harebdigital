@@ -2,6 +2,8 @@
 .hero {
   --out: cubic-bezier(.16, 1, .3, 1);
   --edge: 64px;
+  --sink: -40px;
+  --cut: 40px;
   position: relative;
   isolation: isolate;
   display: flex;
@@ -9,7 +11,9 @@
   min-height: max(660px, min(1040px, calc(100svh - 86px)));
   background: var(--accent);
   color: var(--ink);
-  overflow: clip;
+  /* Der Kopf verlässt das Startbild nach unten und liegt dabei über den Leistungen. */
+  z-index: 1;
+  overflow-x: clip;
 }
 .inner { position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); width: min(1560px, calc(100% - clamp(40px, 7vw, 120px))); margin-inline: auto; gap: 2vw; }
 .copy { position: relative; z-index: 2; align-self: center; padding-block: clamp(20px, 4svh, 60px) clamp(60px, 9svh, 110px); }
@@ -29,7 +33,12 @@
 .secondary:hover { background: #fff; }
 
 .counter { position: relative; align-self: stretch; }
-.head { position: absolute; left: 50%; bottom: -7%; width: min(100%, 78svh); translate: -50% 0; padding: 0; border: 0; background: none; border-radius: 38%; cursor: grab; transition: transform .4s var(--out); transform-origin: 50% 90%; }
+.track { position: absolute; z-index: 1; left: 50%; bottom: calc(var(--sink) - var(--travel, 0px)); width: min(100%, 78svh); translate: -50% 0; pointer-events: none; }
+.track::after { content: ''; display: block; height: var(--travel, 0px); }
+/* Solange er hinter dem Tresen steht, schneidet dessen Kante ihn ab. */
+.stick { position: sticky; top: max(92px, min(var(--rest, 92px), 100svh - var(--size, 0px) - 8px)); }
+.hero:not([data-away]) .stick { clip-path: inset(-60% -60% var(--cut) -60%); }
+.head { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 38%; cursor: grab; pointer-events: auto; transition: transform .4s var(--out); transform-origin: 50% 90%; }
 .head:active { transform: scale(1.04, .94); }
 .bubble { position: absolute; z-index: 3; right: 62%; top: clamp(20px, 19svh, 200px); max-width: 13ch; padding: 14px 20px 16px; border-radius: 26px 26px 6px 26px; background: var(--ink); color: #f7f9f1; font-size: clamp(17px, 1.5vw, 23px); font-weight: 700; line-height: 1.2; text-wrap: balance; transform-origin: 100% 100%; }
 .hand { position: absolute; z-index: 2; bottom: -16px; width: clamp(58px, 6.4vw, 104px); display: flex; gap: 4%; filter: drop-shadow(0 5px 4px #12180f40); }
@@ -37,13 +46,17 @@
 .hand[data-side='right'] { right: 7%; }
 .hand i { flex: 1; aspect-ratio: .62; border-radius: 40px; background: linear-gradient(#fff, #d4dac6); }
 .hand i:nth-child(2) { translate: 0 6%; }
+.hand, .bubble { transition: opacity .25s, scale .35s var(--out); }
+.hand { transform-origin: 50% 0; }
+.hero[data-away] .hand { opacity: 0; scale: 1 0; }
+.hero[data-away] .bubble { opacity: 0; scale: .8; }
 .toys { position: absolute; z-index: 4; left: 43%; bottom: calc(var(--edge) * -.36); display: flex; gap: clamp(2px, .5vw, 10px); translate: -50% 0; }
 .toy { width: clamp(68px, 6.6vw, 112px); padding: 0; border: 0; background: none; cursor: grab; border-radius: 24px; filter: drop-shadow(0 9px 6px #12180f45); transition: translate .6s var(--out), transform .45s var(--out), opacity .2s; }
 .toy svg { display: block; width: 100%; overflow: visible; }
 .toy:is(:hover, :focus-visible) { transform: translateY(-14px) rotate(-5deg) scale(1.08); }
 .toy:nth-child(even):is(:hover, :focus-visible) { transform: translateY(-14px) rotate(6deg) scale(1.08); }
 .toy[data-dragging] { cursor: grabbing; transform: scale(1.12) rotate(-6deg); transition: transform .3s var(--out); z-index: 5; }
-.edge { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 14px; min-height: var(--edge); padding: 14px max(calc((100% - 1560px) / 2), 3.5vw) 0 48%; background: var(--ink); color: #d3dbc2; font-size: 15px; font-weight: 600; }
+.edge { position: relative; z-index: 0; display: flex; align-items: center; justify-content: center; gap: 14px; min-height: var(--edge); padding: 14px max(calc((100% - 1560px) / 2), 3.5vw) 0 48%; background: var(--ink); color: #d3dbc2; font-size: 15px; font-weight: 600; }
 .pause { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #2a3323; color: var(--accent); }
 .pause:hover { background: #3a4631; }
 .hero :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
@@ -52,6 +65,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .word > span { animation: up .9s calc(var(--w) * 80ms) var(--out) backwards; }
   .head { animation: arrive 1s .15s var(--out) backwards; }
+  .head[data-landing] { animation: hop .6s var(--out); }
   .hand { animation: grip .6s .75s var(--out) backwards; }
   .bubble { animation: say .5s var(--out) backwards; }
   .toy { animation: drop .8s calc(.8s + var(--i) * 90ms) var(--out) backwards; }
@@ -59,13 +73,14 @@
 }
 @keyframes up { from { translate: 0 115%; } }
 @keyframes arrive { from { transform: translateY(70%); } }
+@keyframes hop { 25% { transform: scale(1.05, .92); } 55% { transform: translateY(-5%) scale(.98, 1.03); } }
 @keyframes grip { from { transform: translateY(90%); } }
 @keyframes say { from { opacity: 0; transform: scale(.7); } }
 @keyframes drop { from { opacity: 0; transform: translateY(-160px) rotate(22deg); } }
 @keyframes fly { 0% { transform: none; } 45% { transform: translate(calc(var(--tx) * .5), calc(var(--ty) * 1.35)) scale(1) rotate(-40deg); opacity: 1; } 99% { opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(.12) rotate(-150deg); opacity: 0; } }
 
 @media (max-width: 900px) {
-  .hero { min-height: max(690px, calc(100svh - 70px)); }
+  .hero { --sink: -15px; --cut: 15px; min-height: max(690px, calc(100svh - 70px)); }
   .inner { display: flex; flex-direction: column; gap: 0; width: calc(100% - 40px); }
   .copy { align-self: stretch; padding-block: clamp(14px, 3svh, 40px) 0; }
   .hero h1 { font-size: clamp(41px, min(13.1vw, 9svh), 92px); }
@@ -74,7 +89,7 @@
   .actions { margin-top: 18px; gap: 8px; }
   .actions > a { min-height: 52px; padding: 0 clamp(12px, 3.7vw, 22px); font-size: clamp(14px, 3.9vw, 17px); gap: 7px; }
   .counter { flex: 1; min-height: 280px; margin-top: 14px; }
-  .head { width: min(82%, 44svh); bottom: -5%; }
+  .track { width: min(82%, 44svh); }
   .bubble { right: auto; left: 0; top: 0; max-width: 11ch; padding: 11px 15px 12px; border-radius: 20px 20px 5px 20px; font-size: 16px; }
   .hand { width: 50px; }
   .hand[data-side='left'] { left: 0; }

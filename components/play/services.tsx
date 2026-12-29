@@ -5,7 +5,6 @@ import type { HdLang } from '@/lib/hd-texte'
 import type { HomeCategory, homeCopy } from '@/lib/home-copy'
 import { Disclosure } from '../disclosure'
 import { HomeDemo } from '../home-demos'
-import { Robot } from './robot'
 import { ServiceArt } from './service-art'
 import s from './services.module.css'
 
@@ -23,12 +22,12 @@ function Items({ items }: { items: HomeCategory['items'] }) {
 }
 
 /* Vier Leistungen. L.U.K.A.S. bekommt die große Fläche, die drei anderen
-   stehen darunter. Aufgeklappt nimmt jede die ganze Breite ein. */
+   stehen darunter. Sein Platz bleibt frei: Dort landet der Kopf aus dem Startbild. Aufgeklappt nimmt jede die ganze Breite ein. */
 export function Services({ lang, copy: h }: { lang: HdLang; copy: ReturnType<typeof homeCopy> }) {
   return (
     <section id="leistungen" className={s.section} aria-labelledby="services-title">
       <div className={s.inner}>
-        <header className={s.head}>
+        <header className={s.head} data-robot-veil>
           <h2 id="services-title">{h.servicesTitle.map(line => <span key={line}>{line} </span>)}</h2>
           <p>{h.servicesIntro}</p>
         </header>
@@ -41,7 +40,7 @@ export function Services({ lang, copy: h }: { lang: HdLang; copy: ReturnType<typ
                 key={category.id}
                 id={category.id}
                 className={`${s.panel} ${lead ? s.lead : ''}`}
-                motion="fade"
+                motion={lead ? undefined : 'fade'}
                 title={<>{!lead && <span className={s.art}><ServiceArt id={category.id} /></span>}<span className={s.name}>{category.title}</span></>}
                 summary={category.summary}
                 moreLabel={h.more}
@@ -49,7 +48,7 @@ export function Services({ lang, copy: h }: { lang: HdLang; copy: ReturnType<typ
                 aside={<>
                   <Items items={category.items} />
                   {lead && <a className={s.try} href="#demo" data-track-id="home-lukas-demo">{h.tryLukas}<ArrowDown size={20} aria-hidden /></a>}
-                  {lead && <span className={s.robot} aria-hidden><Robot face="happy" /></span>}
+                  {lead && <span className={s.robot} data-robot-slot aria-hidden />}
                 </>}
                 lazy={demos.length ? <>{demos.map(demo => <HomeDemo key={demo} name={demo} lang={lang} />)}</> : undefined}
               >

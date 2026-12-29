@@ -96,3 +96,9 @@ body:has(main):has(.site-header[data-floating]) button[aria-controls="lukas-chat
 @media (max-width: 360px) {
   .site-header .header-actions > .language-nav a { min-width: 23px; }
 }
+/* Im mobilen Startbild steht L.U.K.A.S. selbst groß da. Der Chat-Knopf würde dort
+   seine Sachen verdecken und kommt deshalb erst mit der schwebenden Kopfzeile. */
+@media (max-width: 900px) {
+  [data-chat-flight] { transition: transform .84s cubic-bezier(.4, 0, .3, 1), opacity .3s, visibility .3s; }
+  body:has([data-play-hero]):not(:has(.site-header[data-floating])) [data-chat-flight] { opacity: 0; visibility: hidden; }
+}
