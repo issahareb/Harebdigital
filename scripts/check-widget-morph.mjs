@@ -21,6 +21,12 @@ try {
     await page.getByRole('button', { name: 'Alle ablehnen', exact: true }).click()
     const launcher = page.getByRole('button', { name: 'Mit L.U.K.A.S. chatten' })
     const panel = page.getByRole('dialog', { name: 'L.U.K.A.S.' })
+    if (mobile) {
+      // Im mobilen Startbild steht L.U.K.A.S. selbst, der Chat-Knopf kommt mit der schwebenden Kopfzeile.
+      assert.equal(await page.locator('[data-chat-flight]').isVisible(), false)
+      await page.evaluate(() => scrollTo({ top: innerHeight * 1.4, behavior: 'instant' }))
+      await page.locator('.site-header[data-floating]').waitFor()
+    }
     await launcher.click()
 
     const frame = await panel.evaluate(async el => {
