@@ -11,6 +11,8 @@
 .robot-talk { display: none; transform-box: fill-box; transform-origin: center; }
 .robot[data-mood='speaking'] .robot-talk { display: block; }
 /* Unterwegs durch den dunklen Abschnitt, siehe journey.ts */
+/* Farbe auch hier: Eine Animation sieht das Attribut im SVG nicht und begänne bei Schwarz. */
+.robot-lamp { fill: var(--robot-lamp, #ff6a3d); }
 .robot-ear { transition: stop-color .25s; }
 .robot-antenna { transition: stroke .25s; }
 .robot[data-dark-ears] .robot-ear { stop-color: #93a27b; }
@@ -28,7 +30,7 @@
 [data-still] .robot * { animation-play-state: paused; }
 @keyframes robot-bob { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg) translateY(-.8px); } }
 @keyframes robot-blink { 0%, 44%, 48%, 100% { transform: scaleY(1); } 46% { transform: scaleY(.1); } }
-@keyframes robot-lamp { 50% { fill: color-mix(in srgb, var(--robot-lamp, #ff6a3d), #fff 34%); } }
+@keyframes robot-lamp { 0%, 100% { fill: var(--robot-lamp, #ff6a3d); } 50% { fill: color-mix(in srgb, var(--robot-lamp, #ff6a3d), #fff 34%); } }
 @keyframes robot-talk { from { transform: scale(1.05, .3); } to { transform: scale(.8, 1.15); } }
 @keyframes robot-scan { from { transform: translate(-5px, 2px); } to { transform: translate(5px, 2px); } }
 @keyframes robot-chew { from { transform: scale(1, 1); } to { transform: scale(1.025, .965); } }
