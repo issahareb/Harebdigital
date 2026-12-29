@@ -15,6 +15,8 @@ import { HD_TEXTE, type HdLang } from '@/lib/hd-texte'
 import { STUDIO_COPY } from '@/lib/studio-copy'
 import { localizedPath } from '@/lib/locale'
 import { PORTFOLIO } from '@/lib/marke'
+import { PageHead } from './page-head'
+import { Robot } from './play/robot'
 import { SiteHeader } from './site-header'
 import { SiteFooter } from './site-footer'
 import { PageTransition } from './page-transition'
@@ -27,7 +29,7 @@ export function CollaborationDetails({ lang }: { lang: HdLang }) {
  const t = STUDIO_COPY[lang]
  const original = HD_TEXTE[lang]
  return <><SiteHeader lang={lang} /><PageTransition><main id="main" className="collaboration-details">
- <header className="wrap section-space details-heading"><Link className="text-link" href={localizedPath(lang)} transitionTypes={['nav-back']}>{t.home} <InlineArrow size={16} aria-hidden /></Link><p className="eyebrow">HAREB DIGITAL</p><h1>{lang === 'de' ? 'Was hinter deinem Projekt steckt.' : lang === 'en' ? 'What goes into your project.' : 'Lo que hay detrás de tu proyecto.'}</h1><p>{lang === 'de' ? 'Leistungen, Arbeitsweise und Betreuung. Hier findest du die Details, wenn du tiefer einsteigen möchtest.' : lang === 'en' ? 'Services, process and support. Explore the details behind your project.' : 'Servicios, proceso y soporte. Descubre los detalles de tu proyecto.'}</p></header>
+ <header className="wrap details-heading"><PageHead tone="var(--sky)" art={<Robot face="happy" />}><Link className="text-link" href={localizedPath(lang)} transitionTypes={['nav-back']}>{t.home} <InlineArrow size={16} aria-hidden /></Link><h1>{lang === 'de' ? 'Was hinter deinem Projekt steckt.' : lang === 'en' ? 'What goes into your project.' : 'Lo que hay detrás de tu proyecto.'}</h1><p>{lang === 'de' ? 'Leistungen, Arbeitsweise und Betreuung. Hier findest du die Details, wenn du tiefer einsteigen möchtest.' : lang === 'en' ? 'Services, process and support. Explore the details behind your project.' : 'Servicios, proceso y soporte. Descubre los detalles de tu proyecto.'}</p></PageHead></header>
  <section className="wrap section-space"><h2>{t.approachLabel}</h2><p className="service-detail-lead">{t.approachText}</p></section>
  <VoiceOffer lang={lang} /><PricingSummary lang={lang} />
         <MotionFeature lang={lang} />

@@ -14,7 +14,7 @@ const PANEL: GlassOptics = {
   borderColor: '#ffffff',
   borderAlpha: 0.7,
   borderWidth: 0.95,
-  outlineColor: '#20211e',
+  outlineColor: '#12180f',
   outlineAlpha: 0.12,
   outlineWidth: 0.1,
   frostMix: 1,
@@ -28,7 +28,7 @@ const PANEL: GlassOptics = {
   light: 0,
   cursorLight: false,
   shadow: 0,
-  tintColor: '#f3f1eb',
+  tintColor: '#f7f9f1',
 }
 
 export type GlassKind = 'button' | 'popup'

@@ -54,11 +54,11 @@ export function SiteNavigation({ lang, copy: t }: {
   useEffect(() => {
     const node = header.current
     if (!node) return
-    const stage = document.querySelector('.cinematic-stage')
+    const stage = document.querySelector('[data-play-hero]')
     if (stage) {
       const observer = new IntersectionObserver(([entry]) => {
-        node.toggleAttribute('data-floating', entry.boundingClientRect.bottom <= 0)
-      })
+        node.toggleAttribute('data-floating', entry.boundingClientRect.bottom <= 90)
+      }, { rootMargin: '-90px 0px 0px' })
       observer.observe(stage)
       return () => observer.disconnect()
     }
@@ -69,9 +69,9 @@ export function SiteNavigation({ lang, copy: t }: {
   }, [pathname])
 
   const links = [
-    { href: `${home}#arbeiten`, label: t.nav[0] },
-    { href: `${home}#leistungen`, label: t.nav[1], services: true },
     { href: localizedPath(lang, '/lukas/'), label: 'L.U.K.A.S.', product: true },
+    { href: `${home}#leistungen`, label: t.nav[1], services: true },
+    { href: `${home}#arbeiten`, label: t.nav[0] },
     { href: `${home}#zusammenarbeit`, label: lang === 'de' ? 'Zusammenarbeit' : lang === 'en' ? 'How we work' : 'Colaboración' },
   ]
   const contact = { href: localizedPath(lang, '/kontakt/'), label: t.project }

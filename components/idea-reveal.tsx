@@ -55,8 +55,8 @@ export function IdeaReveal({ text }: { text: string }) {
       preference.removeEventListener('change', setup)
     }
   }, [text])
-  return <span ref={root} className="idea-reveal" aria-label={text.replace(/\n/g, ' ')}>
-    {text.split('\n').map((line, lineIndex) => <span className="idea-line" key={lineIndex} aria-hidden="true">
+  return <span ref={root} className="idea-reveal">
+    {text.split('\n').map((line, lineIndex) => <span className="idea-line" key={lineIndex}>
       {line.split(' ').map((word, index) => <Fragment key={index}>{index > 0 && ' '}<span className="idea-word-mask"><span className="idea-word">{word}</span></span></Fragment>)}
       {lineIndex === 1 && <span className="idea-underline" />}
     </span>)}

@@ -1,181 +1,125 @@
-.section {
-  --side: clamp(42px, 4vw, 58px);
-  --gap: clamp(14px, 1.65vw, 28px);
-  padding-block: clamp(66px, 8vw, 126px);
+/* Elf farbige Kärtchen. Jedes ist ein aufklappbarer Bereich: am Computer
+   schiebt sich das Beispiel über die Grafik, am Handy klappt es darunter auf. */
+.section { padding-block: clamp(80px, 9vw, 150px); }
+.intro { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: end; gap: 20px clamp(28px, 5vw, 80px); margin-bottom: clamp(32px, 4vw, 60px); }
+.intro h2 { font-size: clamp(40px, 6vw, 96px); line-height: .94; text-wrap: balance; }
+.intro p { max-width: 50ch; color: var(--muted); font-size: clamp(17px, 1.25vw, 20px); line-height: 1.55; text-wrap: pretty; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(12px, 1.2vw, 20px); }
+
+.card {
+  --tone: #ff9cc4;
+  --drawer: var(--ink);
+  --drawer-text: #f7f9f1;
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(440px, 33vw, 500px);
+  border-radius: clamp(26px, 2.4vw, 38px);
+  background: var(--tone);
+  color: var(--ink);
+  overflow: clip;
+}
+.card:global(#lukas-social) { grid-column: span 5; }
+.card:global(#lukas-vertrieb) { --tone: #c9f158; }
+.card:global(#lukas-nachrichten) { --tone: #ff8a62; grid-column: span 3; }
+.card:global(#lukas) { --tone: #a694ff; }
+.card:global(#lukas-werbung) { --tone: #ffd34f; grid-column: span 3; }
+.card:global(#lukas-recherche) { --tone: #8fd3ff; grid-column: span 5; }
+.card:global(#lukas-buero) { --tone: #b8ecc9; }
+.card:global(#lukas-technik) { --tone: #12180f; --drawer: #f7f9f1; --drawer-text: #12180f; grid-column: span 5; color: #f7f9f1; }
+.card:global(#lukas-aufgaben) { --tone: #c9f158; }
+.card:global(#lukas-gedaechtnis) { --tone: #ffd34f; grid-column: span 3; }
+.card:global(#lukas-freigaben) { --tone: #ffb59a; }
+
+.card :global(.disclosure-heading) { flex: 1; display: flex; }
+.card :global(.disclosure-heading) > button { position: relative; flex: 1; display: flex; flex-direction: column; padding: clamp(20px, 1.8vw, 30px); border-radius: inherit; }
+.card :global(.disclosure-heading) > button:focus-visible { outline: 3px solid currentColor; outline-offset: -8px; }
+.card :global(.disclosure-title) { display: contents; }
+.card:is(:global(#lukas-nachrichten), :global(#lukas-werbung), :global(#lukas-gedaechtnis)) .name { font-size: clamp(22px, 1.72vw, 30px); padding-right: 54px; }
+.name { order: 1; padding-right: 60px; font: 800 clamp(25px, 2.1vw, 36px)/1.02 var(--font-display); font-stretch: 88%; letter-spacing: -.012em; text-wrap: balance; }
+.card :global(.disclosure-summary) { order: 2; margin-top: 12px; max-width: 34ch; font-size: clamp(16px, 1.1vw, 18px); font-weight: 550; line-height: 1.42; text-wrap: pretty; }
+.art { order: 3; display: block; width: 100%; max-width: 440px; margin: auto auto 0; padding-top: 18px; transition: transform .7s var(--ease-morph); }
+.art svg { display: block; width: 100%; overflow: visible; }
+.card :global(.disclosure-toggle) { position: absolute; z-index: 3; top: clamp(16px, 1.4vw, 24px); right: clamp(16px, 1.4vw, 24px); }
+.card :global(.disclosure-toggle-label) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.card :global(.disclosure-toggle) svg { width: 48px; height: 48px; padding: 13px; border-radius: 50%; background: #ffffff70; stroke-width: 2.4; }
+.card:global(#lukas-technik) :global(.disclosure-toggle) svg { background: #323d29; }
+.card :global(.disclosure-heading) > button:hover :global(.disclosure-toggle) svg, .card[data-open='true'] :global(.disclosure-toggle) svg { background: var(--drawer); color: var(--drawer-text); }
+
+.example { font-size: clamp(16px, 1.12vw, 18px); line-height: 1.5; text-wrap: pretty; }
+
+.wide { grid-column: 1 / -1 !important; min-height: 0; }
+.wide :global(.disclosure-heading) > button { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 5vw; min-height: clamp(300px, 24vw, 370px); padding-inline: clamp(24px, 3.4vw, 56px); }
+.wide .name { grid-column: 1; grid-row: 2; font-size: clamp(32px, 3.9vw, 62px); padding: 0; }
+.wide :global(.disclosure-summary) { grid-column: 1; grid-row: 3; font-size: clamp(17px, 1.35vw, 21px); }
+.wide .art { grid-column: 2; grid-row: 1 / -1; align-self: center; margin: 0 auto; padding: 0; }
+.wide :global(.disclosure-panel) { padding: 0 clamp(24px, 3.4vw, 56px); }
+.wide .example { max-width: 66ch; padding-bottom: clamp(24px, 3vw, 44px); font-size: clamp(17px, 1.35vw, 21px); font-weight: 500; }
+.wide :global(.voice-stage) { padding: 0 0 clamp(28px, 3.4vw, 56px); }
+
+@media (min-width: 901px) {
+  .card:not(.wide) :global(.disclosure-body) { position: absolute; z-index: 2; inset: auto 8px 8px; max-height: calc(100% - 92px); border-radius: clamp(20px, 1.9vw, 31px); background: var(--drawer); color: var(--drawer-text); overflow: clip auto; }
+  .card:not(.wide) :global(.disclosure-panel) { padding: 0; }
+  .card:not(.wide) .example { padding: clamp(18px, 1.6vw, 26px); }
+}
+@media (min-width: 901px) and (max-width: 1160px) {
+  .card:not(.wide):not(.wide) { grid-column: span 6; }
+  .card:global(#lukas-gedaechtnis):not(.wide) { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .intro { grid-template-columns: 1fr; }
+  .grid { gap: 10px; grid-template-columns: minmax(0, 1fr); }
+  .card.card.card, .card:global([id]) { grid-column: auto !important; min-height: 0; border-radius: 26px; }
+  .card :global(.disclosure-heading) > button, .wide :global(.disclosure-heading) > button { display: grid; grid-template-columns: 42% minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 16px; align-content: center; min-height: 168px; padding: 18px 16px 18px 14px; }
+  .art, .wide .art { grid-column: 1; grid-row: 1 / 3; align-self: center; margin: 0; padding: 0; }
+  .name, .wide .name { grid-column: 2; grid-row: 1; align-self: end; padding-right: 0; font-size: clamp(22px, 6.2vw, 34px); hyphens: auto; }
+  .card :global(.disclosure-summary), .wide :global(.disclosure-summary) { grid-column: 2; grid-row: 2; align-self: start; margin-top: 7px; font-size: 15px; line-height: 1.36; }
+  .card :global(.disclosure-toggle) { top: auto; bottom: 10px; left: 10px; right: auto; }
+  .card :global(.disclosure-toggle) svg { width: 34px; height: 34px; padding: 8px; }
+  .card :global(.disclosure-panel) { padding: 4px 20px 0; }
+  .example, .wide .example { padding-bottom: 24px; font-size: 17px; font-weight: 500; }
 }
 
-.intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  align-items: end;
-  gap: var(--gap);
-  margin-bottom: clamp(36px, 4.5vw, 70px);
-}
-.label {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-}
-.label::before {
-  content: '';
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #597429;
-  box-shadow: 0 0 0 4px #d4ed8a8c;
-  margin-left: 4px;
-}
-.intro h2 {
-  margin-top: 20px;
-  max-width: 13ch;
-  font-size: clamp(44px, 6.2vw, 94px);
-  letter-spacing: -0.062em;
-  font-weight: 630;
-  line-height: 1.03;
-  text-wrap: balance;
-}
-.intro p {
-  max-width: 44ch;
-  color: #51554b;
-  font-size: clamp(17px, 1.4vw, 22px);
-  line-height: 1.56;
-  text-wrap: pretty;
-}
-.list {
-  border-bottom: 1px solid var(--line);
-}
-.row {
-  border-top: 1px solid var(--line);
-}
-.row :global(.disclosure-heading) > button {
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 11rem;
-  align-items: center;
-  gap: var(--gap);
-  padding-block: clamp(20px, 2.4vw, 36px);
-}
-.row :global(.disclosure-title) {
-  display: flex;
-  gap: var(--gap);
-  align-items: center;
-  font-size: clamp(25px, 2.45vw, 38px);
-  letter-spacing: -0.045em;
-  line-height: 1.1;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-.icon {
-  display: grid;
-  flex: 0 0 var(--side);
-  aspect-ratio: 1;
-  place-items: center;
-  border-radius: 50%;
-  color: #384228;
-  background: #e4e6d9;
-}
-.row :global(.disclosure-summary) {
-  max-width: 37ch;
-  color: #55594f;
-  font-size: clamp(15px, 1.18vw, 18px);
-  line-height: 1.5;
-}
-.row :global(.disclosure-toggle) {
-  justify-self: end;
-}
-.row :global(.disclosure-toggle) svg {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  padding: 9px;
-  border: 1px solid #bec3b4;
-}
-.row[data-open='true'] .icon,
-.row :global(.disclosure-heading) button:is(:hover, :focus-visible) .icon {
-  background: var(--accent);
-  color: var(--ink);
-}
-.row[data-open='true'] :global(.disclosure-toggle) svg {
-  color: var(--paper);
-  background: var(--ink);
-  border-color: var(--ink);
-}
-.row :global(.disclosure-panel) {
-  padding-top: 0;
-}
-.example {
-  max-width: 64ch;
-  margin-left: calc(var(--side) + var(--gap));
-  padding-bottom: clamp(26px, 3.2vw, 48px);
-  font-size: clamp(18px, 1.55vw, 24px);
-  line-height: 1.55;
-  letter-spacing: -0.015em;
-  text-wrap: pretty;
-}
-.row :global(.voice-stage) {
-  padding: 0 0 clamp(32px, 5vw, 70px);
-}
+/* Bewegung: am Computer beim Überfahren, am Handy leise von selbst. */
 @media (prefers-reduced-motion: no-preference) {
-  .icon {
-    transition:
-      background 0.35s ease,
-      transform 0.55s var(--ease-morph);
-  }
-  .row[data-open='true'] .icon {
-    transform: rotate(-8deg);
-  }
+  .art :global([data-a]) { transform-box: fill-box; transform-origin: center; animation-duration: 2.4s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-play-state: paused; }
+  .card:is(:hover, :focus-within) .art { transform: scale(1.045); }
+  .card:is(:hover, :focus-within) .art :global([data-a]) { animation-play-state: running; }
+  .art :global([data-a='float']) { animation-name: float; }
+  .art :global([data-a='float-b']) { animation-name: float; animation-delay: -1.2s; }
+  .art :global([data-a='pop']) { animation-name: beat; animation-duration: 1.1s; }
+  .art :global([data-a='drop']) { animation-name: hop; animation-duration: 1.3s; }
+  .art :global([data-a='peek']) { animation-name: peek; }
+  .art :global([data-a='ring']) { animation-name: shake; animation-duration: 1.4s; }
+  .art :global([data-a='waves']) { animation-name: waves; animation-duration: 1.1s; }
+  .art :global([data-a='tilt']) { animation-name: weigh; transform-origin: 50% 0; }
+  .art :global([data-a='search']) { animation-name: search; animation-duration: 3s; }
+  .art :global([data-a='rise']) { animation-name: rise; animation-duration: 3s; }
+  .art :global([data-a='spin']) { animation-name: spin; animation-duration: 14s; animation-timing-function: linear; }
+  .art :global([data-a='bug']) { animation-name: crawl; animation-duration: 2.8s; }
+  .art :global([data-a='nod']) { animation-name: nod; }
+  .art :global([data-a='nod-b']) { animation-name: nod; animation-direction: reverse; }
+  .art :global([data-a='write']) { animation-name: write; transform-origin: 0 50%; }
+  .art :global([data-a='card']) { animation-name: lift; }
+  .art :global([data-a='card-b']) { animation-name: lift; animation-delay: -1.2s; }
+  .art :global([data-a='gate']) { animation-name: gate; transform-origin: 6% 50%; animation-duration: 3s; }
+  .art :global([data-a='wait']) { animation-name: pass; animation-duration: 3s; }
+  .art :global([data-a='meter']) { animation-name: write; transform-origin: 0 50%; }
 }
-@media (max-width: 1100px) {
-  .row :global(.disclosure-heading) > button {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto;
-  }
-  .row :global(.disclosure-toggle-label) {
-    display: none;
-  }
-}
-@media (max-width: 800px) {
-  .section {
-    --side: 38px;
-    --gap: 12px;
-  }
-  .intro {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .intro h2 {
-    font-size: clamp(38px, 11vw, 66px);
-  }
-  .row :global(.disclosure-heading) > button {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 10px var(--gap);
-  }
-  .row :global(.disclosure-title) {
-    font-size: clamp(21px, 5.9vw, 29px);
-  }
-  .row :global(.disclosure-toggle) {
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .row :global(.disclosure-summary) {
-    grid-column: 1 / -1;
-    margin-left: calc(var(--side) + var(--gap));
-    max-width: 43ch;
-  }
-  .icon svg {
-    width: 19px;
-  }
-  .example {
-    margin-left: 0;
-    line-height: 1.5;
-  }
-}
-.row[data-open='true'] {
-  border-top-color: #748956;
-}
-.row[data-open='true'] .example {
-  border-left: 2px solid #9db84c;
-  padding-left: clamp(14px, 2vw, 24px);
-  margin-bottom: 24px;
-  padding-bottom: 0;
-}
-.row[data-open='true'] .icon {
-  box-shadow: 0 4px 18px #6b84261a;
-}
+@media (prefers-reduced-motion: no-preference) and (hover: none) { .card :is(.art) :global([data-a]) { animation-play-state: running; } }
+@keyframes float { 50% { transform: translateY(-9px); } }
+@keyframes beat { 30% { transform: scale(1.22); } }
+@keyframes hop { 40% { transform: translateY(-14px); } }
+@keyframes peek { 50% { transform: translateY(-13px); } }
+@keyframes shake { 0%, 40%, 100% { transform: rotate(0); } 8%, 24% { transform: rotate(-5deg); } 16%, 32% { transform: rotate(5deg); } }
+@keyframes waves { 50% { opacity: .25; } }
+@keyframes weigh { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
+@keyframes search { 0%, 100% { transform: none; } 30% { transform: translate(-44px, -10px); } 65% { transform: translate(42px, 6px); } }
+@keyframes rise { 0% { transform: translateY(34px); } 60%, 100% { transform: none; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes crawl { 50% { transform: translate(-22px, -8px) rotate(-14deg); } }
+@keyframes nod { 50% { transform: rotate(6deg) translateY(-5px); } }
+@keyframes write { 0% { transform: scaleX(.2); } 60%, 100% { transform: none; } }
+@keyframes lift { 50% { transform: translateY(-16px); } }
+@keyframes gate { 0%, 25%, 100% { transform: none; } 45%, 75% { transform: rotate(-32deg); } }
+@keyframes pass { 0%, 40% { transform: none; opacity: 1; } 68% { transform: translateX(46px); opacity: 1; } 78% { transform: translateX(60px); opacity: 0; } 79% { transform: translateX(-30px); opacity: 0; } 100% { transform: none; opacity: 1; } }

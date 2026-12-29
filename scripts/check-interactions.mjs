@@ -14,12 +14,16 @@ for (const width of [320, 390, 768, 1920]) {
     const check = await p.evaluate(() => ({
       width: innerWidth,
       scroll: document.documentElement.scrollWidth,
-      heroHeight: document.querySelector('.cinematic-frame').clientHeight,
-      actionsBottom: document.querySelector('.hero-actions').getBoundingClientRect().bottom,
-      heroBottom: document.querySelector('.hero-bottomline').getBoundingClientRect().top,
+      collisions: [...document.querySelectorAll('[data-track-id="hero-project"], [data-track-id="hero-lukas-demo"], #hero-title')].flatMap((el) => {
+        const a = el.getBoundingClientRect()
+        return [...document.querySelectorAll('[data-track-id^="hero-toy-"]')].filter((toy) => {
+          const b = toy.getBoundingClientRect()
+          return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
+        })
+      }).length,
     }))
     assert(check.scroll <= check.width, `${locale} ${width}: horizontal overflow`)
-    assert(check.actionsBottom < check.heroBottom, `${locale} ${width}: hero actions collide`)
+    assert.equal(check.collisions, 0, `${locale} ${width}: hero actions collide`)
     results.push({ locale: locale || 'de', width, passed: true })
     await ctx.close()
   }
@@ -60,12 +64,12 @@ await p.waitForURL('**/en/kontakt/?leistung=automatisierung')
 assert.equal(await p.locator('input[name="leistung"]').inputValue(), 'automatisierung')
 await p.goto(base + '/')
 await p.getByRole('button', { name: 'Animation ausschalten' }).click()
-assert.equal(await p.locator('.cinematic-stage').getAttribute('data-motion'), 'false')
-await p.evaluate(() => scrollTo(0, 350))
-await p.waitForTimeout(100)
+const hero = p.locator('[data-play-hero]')
+assert.equal(await hero.getAttribute('data-still'), 'true')
 assert.equal(
-  await p.locator('.hero-artwork').evaluate((el) => getComputedStyle(el).transform),
-  'none',
+  await hero.evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === 'running' && a.effect.getTiming().iterations === Infinity).length),
+  0,
+  'Pause stops every endless animation in the opening',
 )
 await ctx.close()
 await fs.writeFile(

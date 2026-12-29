@@ -17,8 +17,6 @@ export type StudioCopy = {
   scroll: string
   motionOff: string
   motionOn: string
-  heroAlt: string
-  heroChapters: { label: string; title: string; description: string }[]
   strip: [string, string, string]
   approachLabel: string
   approach: [string, string]
@@ -64,22 +62,16 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
     skip: 'Zum Inhalt springen',
     menu: 'Menü öffnen',
     close: 'Menü schließen',
-    nav: ['Arbeiten', 'Leistungen', 'Über Hareb Digital'],
+    nav: ['Projekte', 'Leistungen', 'Über Hareb Digital'],
     project: 'Projekt anfragen',
     language: 'Sprache wählen',
-    kicker: 'Webdesign & KI aus Essen',
-    headline: ['Digitale Lösungen.', 'Mit L.U.K.A.S.'],
+    kicker: 'KI, Software & Webdesign aus Essen',
+    headline: ['Ich baue.', 'L.U.K.A.S. arbeitet.'],
     intro:
-      'Ich entwickle Websites und Software für Unternehmen. Mein KI-Agent vergleicht Angebote, prüft Quellen und holt deine Freigabe ein.',
+      'Hareb Digital entwickelt Websites, Software und Videos für Betriebe. L.U.K.A.S., mein KI-Agent, nimmt dir Routinearbeit ab. Du bestimmst, was er ohne Rückfrage darf.',
     scroll: 'Projekte ansehen',
     motionOff: 'Animation ausschalten',
     motionOn: 'Animation einschalten',
-    heroAlt:
-      'Ein Lichtfaden führt durch eine räumliche Landschaft aus Glas und gebürstetem Metall.',
-    heroChapters: [
-      { label: '01 / Digitale Lösungen', title: 'Alles greift\nineinander.', description: 'Ich verbinde deine Website mit den Systemen, die dein Team täglich nutzt. So entfällt doppelte Arbeit.' },
-      { label: '02 / L.U.K.A.S.', title: 'Aufgaben abgeben.\nKontrolle behalten.', description: 'Mein KI-Assistent arbeitet selbstständig weiter. Du legst fest, wann er deine Freigabe braucht.' },
-    ],
     strip: ['Strategie & Design', 'Entwicklung & Automatisierung', 'SEO, AEO & GEO'],
     approachLabel: 'L.U.K.A.S. im Test',
     approach: ['Was kann er?', 'Wo hakt es?'],
@@ -176,18 +168,13 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
     nav: ['Work', 'Services', 'About Hareb Digital'],
     project: 'Start a project',
     language: 'Choose language',
-    kicker: 'Web design & AI from Essen',
-    headline: ['Digital solutions.', 'With L.U.K.A.S.'],
+    kicker: 'AI, software & web design from Essen',
+    headline: ['I build.', 'L.U.K.A.S. works.'],
     intro:
-      'I build websites and software for businesses. My AI agent compares quotes, checks sources and asks for your approval.',
+      'Hareb Digital builds websites, software and videos for businesses. L.U.K.A.S., my AI agent, takes routine work off your hands. You decide what he may do without asking.',
     scroll: 'View projects',
     motionOff: 'Turn animation off',
     motionOn: 'Turn animation on',
-    heroAlt: 'A thread of light winds through a landscape of glass and brushed metal.',
-    heroChapters: [
-      { label: '01 / Digital solutions', title: 'Everything works\ntogether.', description: 'I connect your website to the tools your team uses every day, so nobody has to do the same work twice.' },
-      { label: '02 / L.U.K.A.S.', title: 'Delegate the work.\nStay in control.', description: 'My AI assistant works independently. You decide when it needs your approval.' },
-    ],
     strip: ['Strategy & design', 'Development & automation', 'SEO, AEO & GEO'],
     approachLabel: 'Testing L.U.K.A.S.',
     approach: ['What works?', 'Where does it fail?'],
@@ -283,18 +270,13 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
     nav: ['Proyectos', 'Servicios', 'Sobre Hareb Digital'],
     project: 'Iniciar un proyecto',
     language: 'Elegir idioma',
-    kicker: 'Diseño web e IA desde Essen',
-    headline: ['Soluciones digitales.', 'Con L.U.K.A.S.'],
+    kicker: 'IA, software y diseño web desde Essen',
+    headline: ['Yo construyo.', 'L.U.K.A.S. trabaja.'],
     intro:
-      'Desarrollo sitios web y software para empresas. Mi agente de IA compara ofertas, comprueba las fuentes y pide tu aprobación.',
+      'Hareb Digital crea webs, software y vídeos para empresas. L.U.K.A.S., mi agente de IA, se ocupa de la rutina. Tú decides qué puede hacer sin preguntar.',
     scroll: 'Ver proyectos',
     motionOff: 'Desactivar animación',
     motionOn: 'Activar animación',
-    heroAlt: 'Un hilo de luz recorre un paisaje de vidrio y metal cepillado.',
-    heroChapters: [
-      { label: '01 / Soluciones digitales', title: 'Todo funciona\nen conjunto.', description: 'Conecto tu web con las herramientas que tu equipo usa a diario para evitar el trabajo duplicado.' },
-      { label: '02 / L.U.K.A.S.', title: 'Delega tareas.\nMantén el control.', description: 'Mi asistente de IA trabaja de forma autónoma. Tú decides cuándo necesita tu autorización.' },
-    ],
     strip: ['Estrategia y diseño', 'Desarrollo y automatización', 'SEO, AEO y GEO'],
     approachLabel: 'L.U.K.A.S. a prueba',
     approach: ['¿Qué hace bien?', '¿En qué falla?'],

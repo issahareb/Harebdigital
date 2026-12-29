@@ -11,7 +11,9 @@ import { VISUAL_COPY } from '@/lib/service-visuals'
 import { localizedPath } from '@/lib/locale'
 import { SiteHeader } from './site-header'
 import { SiteFooter } from './site-footer'
-import { CinematicHero } from './cinematic-hero'
+import { PlayHero } from './play/hero'
+import { ShiftDemo } from './play/shift-demo'
+import { Services } from './play/services'
 import { StudioSchema } from './studio-schema'
 import { ScrollAccent } from './scroll-accent'
 import { Disclosure } from './disclosure'
@@ -23,8 +25,6 @@ import { ProofBand } from './proof-band'
 import { AutoplayVideo } from './autoplay-video'
 import { TENSA_GATE_URL } from './tensa-case'
 import { Capabilities } from './lukas/capabilities'
-import { ProductFeature } from './lukas/product'
-import { ServiceObject } from './service-object'
 import './studio-opening.css'
 
 function Lines({ text }: { text: string }) {
@@ -42,32 +42,34 @@ export function HdLanding({ lang }: { lang: HdLang }) {
       <SiteHeader lang={lang} />
       <PageTransition>
         <main id="main" className="home" style={{ position: 'relative' }}>
-          <CinematicHero
-            lang={lang}
-            copy={{
-              headline: t.headline,
-              kicker: t.kicker,
-              intro: t.intro,
-              project: t.project,
-              scroll: t.scroll,
-              motionOff: t.motionOff,
-              motionOn: t.motionOn,
-              heroAlt: t.heroAlt,
-              heroChapters: t.heroChapters,
-            }}
-          />
+          <PlayHero lang={lang} copy={{ headline: t.headline, kicker: t.kicker, intro: t.intro, project: t.project, motionOff: t.motionOff, motionOn: t.motionOn }} />
+          <Services lang={lang} copy={h} />
+          <ShiftDemo lang={lang} home />
+          <Capabilities lang={lang} />
+
+          <section id="anspruch" className="home-approach wrap" aria-labelledby="approach-title">
+            <h2 id="approach-title">
+              {t.approach[0]}
+              <br />
+              <ScrollAccent text={t.approach[1]} />
+            </h2>
+            <div className="approach-evidence" data-motion="fade">
+              <p>{t.approachText}</p>
+              <Link className="text-link" href={localizedPath(lang, '/lukas/#benchmarks')} data-track-id="home-benchmarks">
+                {{ de: 'Testergebnisse ansehen', en: 'View test results', es: 'Ver resultados de las pruebas' }[lang]}
+                <ArrowUpRight size={18} aria-hidden />
+              </Link>
+            </div>
+          </section>
+
+          <Marquee lang={lang} />
 
           <Glide>
             <section id="arbeiten" className="home-work" aria-labelledby="work-title">
               <header id={lang === 'de' ? 'website-erleben' : undefined} className="home-heading wrap">
                 <h2 id="work-title" data-motion="lines"><Lines text={t.workTitle} /></h2>
-                <div className="work-index" data-motion="fade">
-                  <Link href={localizedPath(lang, '/lukas/')}>L.U.K.A.S.<ArrowUpRight size={14} aria-hidden /></Link>
-                  <a href="#taxi-bb">Taxi B&amp;B</a>
-                  <a href="#tensa">TENSA</a>
-                </div>
+                <p>{t.workIntro}</p>
               </header>
-              <ProductFeature lang={lang} />
               <article id="taxi-bb" className="work-feature work-taxi" data-spotlight>
                 <a href="https://www.taxibbessen.de/" className="work-feature-visual" aria-label={h.work.taxiSite} data-motion="media" data-parallax data-tilt="5" data-cursor={lang === 'de' ? 'Ansehen' : lang === 'en' ? 'View' : 'Ver'}>
                   <ViewTransition name="project-taxi" share="morph" default="none">
@@ -89,8 +91,7 @@ export function HdLanding({ lang }: { lang: HdLang }) {
                     className="work-feature-mobile"
                   />
                 </a>
-                <div className="work-feature-copy" data-motion="fade" style={{ '--d': '220ms' } as React.CSSProperties}>
-                  <span className="project-index" aria-hidden>02 / 03</span>
+                <div className="work-feature-copy" data-motion="fade">
                   <h3>Taxi B&amp;B Essen</h3>
                   <p>{h.work.taxiText}</p>
                   <ul className="tag-list">{t.caseTags.map(tag => <li key={tag}>{tag}</li>)}</ul>
@@ -110,8 +111,7 @@ export function HdLanding({ lang }: { lang: HdLang }) {
                     </div>
                   </ViewTransition>
                 </Link>
-                <div className="work-feature-copy" data-motion="fade" style={{ '--d': '220ms' } as React.CSSProperties}>
-                  <span className="project-index" aria-hidden>03 / 03</span>
+                <div className="work-feature-copy" data-motion="fade">
                   <h3>TENSA</h3>
                   <p>{h.work.tensa.text}</p>
                   <ul className="tag-list">{h.work.tensa.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
@@ -124,90 +124,7 @@ export function HdLanding({ lang }: { lang: HdLang }) {
             </section>
           </Glide>
 
-          <section id="anspruch" className="home-approach wrap" aria-labelledby="approach-title">
-            <span className="approach-label">{t.approachLabel}</span>
-            <h2 id="approach-title">
-              {t.approach[0]}
-              <br />
-              <ScrollAccent text={t.approach[1]} />
-            </h2>
-            <div className="approach-evidence" data-motion="fade">
-              <p>{t.approachText}</p>
-              <Link className="text-link" href={localizedPath(lang, '/lukas/#benchmarks')} data-track-id="home-benchmarks">
-                {{ de: 'Testergebnisse ansehen', en: 'View test results', es: 'Ver resultados de las pruebas' }[lang]}
-                <ArrowUpRight size={18} aria-hidden />
-              </Link>
-            </div>
-          </section>
-
-          <Marquee lang={lang} />
-
-          <section id="leistungen" className="home-services wrap" aria-labelledby="services-title">
-            <header className="home-heading">
-              <h2 id="services-title" data-motion="lines"><Lines text={t.servicesTitle} /></h2>
-              <p>
-                <Link href={localizedPath(lang, '/leistungen/neue-website/')} transitionTypes={['nav-forward']} data-track-id="home-local-webdesign">{h.servicesLink}</Link>{' '}
-                {h.servicesIntro}
-              </p>
-            </header>
-            <div className="category-list">
-              {h.categories.map(category => (
-                <Disclosure
-                  key={category.id}
-                  id={category.id}
-                  className="category"
-                  motion="rule fade"
-                  cursor={lang === 'de' ? ['Öffnen', 'Schließen'] : lang === 'en' ? ['Open', 'Close'] : ['Abrir', 'Cerrar']}
-                  title={<><ServiceObject id={category.id} /><span>{category.title}</span></>}
-                  summary={category.summary}
-                  moreLabel={h.more}
-                  lessLabel={h.less}
-                  aside={
-                    <ul className="category-items">
-                      {category.items.map(item => (
-                        <li key={item.label}>
-                          {item.href
-                            ? <Link href={item.href} transitionTypes={['nav-forward']}>
-                                <ViewTransition name={`service-${item.href.replace(/^\/(en|es)/, '').replace(/[^a-z]+/g, '-')}`} share="text-morph" default="none">
-                                  <span className="category-item-label">{item.label}</span>
-                                </ViewTransition>
-                                <span className="category-item-text">{item.text}</span>
-                                <ArrowUpRight size={16} aria-hidden />
-                              </Link>
-                            : <span className="category-item-static"><span className="category-item-label">{item.label}</span><span className="category-item-text">{item.text}</span></span>}
-                        </li>
-                      ))}
-                    </ul>
-                  }
-                  lazy={category.demos.length > 0 && (lang === 'de' || category.demos.includes('voice'))
-                    ? <>{category.demos.filter(d => lang === 'de' || d === 'voice').map(demo => <HomeDemo key={demo} name={demo} lang={lang} />)}</>
-                    : undefined}
-                >
-                  <div className="category-body">
-                    <p className="category-lead">{category.lead}</p>
-                    {category.proof && (
-                      <div className="category-proof">
-                        <h4>{category.proofTitle}</h4>
-                        <dl>
-                          {category.proof.map(row => (
-                            <div key={row.text}><dt>{row.text}</dt><dd>{row.value}</dd></div>
-                          ))}
-                        </dl>
-                        {category.proofLink && (
-                          <Link className="text-link" href={category.proofLink.href} transitionTypes={['nav-forward']}>
-                            {category.proofLink.label}<ArrowUpRight size={16} aria-hidden />
-                          </Link>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                </Disclosure>
-              ))}
-            </div>
-          </section>
-
           <ProofBand lang={lang} />
-          <Capabilities lang={lang} />
 
           <Glide>
             <section id="zusammenarbeit" className="home-together wrap" aria-labelledby="together-title">

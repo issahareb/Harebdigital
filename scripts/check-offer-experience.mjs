@@ -100,7 +100,7 @@ try {
     assert((await page.locator('#nachricht').inputValue()).includes('Terminwidget für 190 €'))
     await page.goto(`${base}/kontakt/?leistung=automatisierung&angebot=ki-telefonie`)
     assert((await page.locator('#nachricht').inputValue()).includes('eigenem Dashboard'))
-    assert.equal(await page.locator('#leistung').inputValue(), 'automatisierung')
+    assert.equal(await page.locator('input[name="leistung"]').inputValue(), 'automatisierung')
     console.log(`PASS ${width}px: gallery, calendar, swipe, keyboard, voice routing, enquiry prefill, reversible motion and word spacing`)
     await page.close()
   }

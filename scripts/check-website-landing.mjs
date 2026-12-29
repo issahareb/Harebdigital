@@ -66,7 +66,7 @@ for (const width of [320,390,768,1440]) {
   await page.screenshot({path:`${output}/${width}-full.png`,fullPage:true})
   await page.locator('[data-track-id="offer-enquire-0"]').click()
   await page.waitForURL('**/kontakt/**')
-  assert.equal(await page.locator('select[name="leistung"]').inputValue(),'neue-website')
+  assert.equal(await page.locator('input[name="leistung"]').inputValue(),'neue-website')
   assert.match(await page.locator('textarea').inputValue(),/490/)
   await context.close()
 }

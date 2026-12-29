@@ -10,25 +10,21 @@ import { PageTransition } from '../page-transition'
 import { developer, JsonLd, ORGANIZATION_ID } from '../studio-schema'
 import { Benchmarks } from './benchmarks'
 import { Capabilities } from './capabilities'
-import { Constellation } from './constellation'
-import { OfferDemo } from './offer-demo'
+import { Robot } from '../play/robot'
+import { ShiftDemo } from '../play/shift-demo'
 import s from './product.module.css'
 
 const copy = {
   de: {
     title: 'L.U.K.A.S. – KI-Agent für Unternehmen | Hareb Digital',
-    description: 'L.U.K.A.S. unterstützt Vertrieb, Social Media und Kundenservice. Entdecke elf Einsatzbereiche und teste den Angebotsvergleich in der Demo.',
+    description: 'L.U.K.A.S. unterstützt Vertrieb, Social Media und Kundenservice. Entdecke elf Einsatzbereiche und gib ihm in der Demo vier Aufträge.',
     label: 'KI-Agent von Hareb Digital',
     lead: 'Ein KI-Team für deinen Arbeitsalltag.',
     intro: 'L.U.K.A.S. recherchiert für den Vertrieb, plant Social-Media-Beiträge und nimmt Anrufe an. Er verteilt Aufgaben an spezialisierte KI-Agenten und merkt sich deine Entscheidungen.',
     features: 'Funktionen',
     explore: 'Demo starten',
     results: 'Testergebnisse',
-    more: 'L.U.K.A.S. entdecken',
-    short:
-      'L.U.K.A.S. plant Aufgaben, verteilt die Arbeit und hält Ergebnisse fest. Dein Team kann jederzeit sehen, was erledigt ist und wo eine Entscheidung ansteht.',
     pilot: 'Pilot besprechen',
-    eyebrow: 'Pilotprojekt',
     heading: 'Welche Aufgabe kostet euch Zeit?',
     detail:
       'Wir wählen einen Ablauf und eine Anbindung. Mit Testdaten messen wir, was L.U.K.A.S. selbst erledigt, wie oft dein Team eingreift und was jeder abgeschlossene Vorgang kostet.',
@@ -49,11 +45,7 @@ const copy = {
     features: 'Features',
     explore: 'Start demo',
     results: 'Test results',
-    more: 'Explore L.U.K.A.S.',
-    short:
-      'L.U.K.A.S. plans tasks, delegates work and keeps track of results. Your team can see what’s done and where a decision is needed.',
     pilot: 'Plan a pilot',
-    eyebrow: 'Pilot project',
     heading: 'Which task takes up your team’s time?',
     detail:
       'We choose one workflow and one integration. With test data, we measure what L.U.K.A.S. completes on its own, how often your team steps in and how much each completed task costs.',
@@ -74,11 +66,7 @@ const copy = {
     features: 'Funciones',
     explore: 'Iniciar demo',
     results: 'Resultados',
-    more: 'Descubrir L.U.K.A.S.',
-    short:
-      'L.U.K.A.S. planifica tareas, reparte el trabajo y guarda los resultados. Tu equipo puede ver qué se ha hecho y qué decisiones quedan pendientes.',
     pilot: 'Planificar un piloto',
-    eyebrow: 'Proyecto piloto',
     heading: '¿Qué tarea le quita tiempo a tu equipo?',
     detail:
       'Elegimos un proceso y una integración. Con datos de prueba medimos qué completa L.U.K.A.S. por su cuenta, cuándo interviene tu equipo y cuánto cuesta cada tarea finalizada.',
@@ -96,47 +84,6 @@ export function productMetadata(lang: HdLang) {
   return pageMetadata(lang, '/lukas/', copy[lang].title, copy[lang].description)
 }
 
-export function ProductFeature({ lang }: { lang: HdLang }) {
-  const t = copy[lang]
-  return (
-    <article className={`work-feature ${s.feature}`} data-spotlight>
-      <div className={s.visual} data-parallax data-motion="media">
-        <Constellation lang={lang} />
-      </div>
-      <div className="work-feature-copy" data-motion="fade">
-        <span className="project-index" aria-hidden>
-          01 / 03
-        </span>
-        <h3>
-          L.U.K.A.S<span>.</span>
-        </h3>
-        <span className="project-status">{t.label}</span>
-        <p>{t.short}</p>
-        <div className={`work-links ${s.featureLinks}`}>
-          <Link
-            className="text-link"
-            href={localizedPath(lang, '/lukas/')}
-            data-track-id="home-lukas-explore"
-            transitionTypes={['nav-forward']}
-          >
-            {t.more}
-            <ArrowUpRight size={16} aria-hidden />
-          </Link>
-          <Link
-            className="text-link"
-            href={localizedPath(lang, '/lukas/#demo')}
-            data-track-id="home-lukas-demo"
-            transitionTypes={['nav-forward']}
-          >
-            {t.explore}
-            <ArrowUpRight size={17} aria-hidden />
-          </Link>
-        </div>
-      </div>
-    </article>
-  )
-}
-
 export function Product({ lang }: { lang: HdLang }) {
   const t = copy[lang]
   const url = DOMAIN + localizedPath(lang, '/lukas/')
@@ -146,21 +93,21 @@ export function Product({ lang }: { lang: HdLang }) {
       <SiteHeader lang={lang} />
       <PageTransition>
         <main id="main" className={s.page}>
-          <section className={s.hero} aria-labelledby="product-name">
+          <section className={s.hero} data-lime-hero aria-labelledby="product-name">
             <div className={s.intro}>
-              <span className="project-index">{t.label}</span>
+              <p className={s.label}>{t.label}</p>
               <h1 id="product-name">
                 L.U.K.A.S<span>.</span>
               </h1>
               <p className={s.lead}>{t.lead}</p>
               <p className={s.introText}>{t.intro}</p>
               <div className={s.actions}>
-                <a className="button button-accent" href="#funktionen" data-track-id="lukas-functions">
-                  <span>{t.features}</span>
+                <a className="button button-dark" href="#demo" data-track-id="lukas-demo">
+                  <span>{t.explore}</span>
                   <ArrowDown size={18} aria-hidden />
                 </a>
-                <a className="text-link" href="#demo" data-track-id="lukas-demo">
-                  <span>{t.explore}</span>
+                <a className="text-link" href="#funktionen" data-track-id="lukas-functions">
+                  <span>{t.features}</span>
                   <ArrowDown size={18} aria-hidden />
                 </a>
                 <a className="text-link" href="#benchmarks" data-track-id="lukas-benchmarks">
@@ -170,15 +117,14 @@ export function Product({ lang }: { lang: HdLang }) {
               </div>
             </div>
             <div className={s.orbit}>
-              <Constellation lang={lang} />
+              <Robot face="happy" />
             </div>
           </section>
+          <ShiftDemo lang={lang} />
           <Capabilities lang={lang} />
-          <OfferDemo lang={lang} />
           <Benchmarks lang={lang} />
           <section className={s.pilot} id="pilot">
             <div className="wrap">
-              <span className="eyebrow">{t.eyebrow}</span>
               <h2>{t.heading}</h2>
               <div className={s.pair}>
                 <p>{t.detail}</p>

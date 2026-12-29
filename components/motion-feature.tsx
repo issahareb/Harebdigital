@@ -26,20 +26,17 @@ export function MotionFeature({ lang }: { lang: HdLang }) {
     const area = section.current
     if (!area) return
     const preference = matchMedia('(prefers-reduced-motion: reduce)')
-    const hero = document.querySelector('.cinematic-stage')
-    const sync = () => setMotionAllowed(!preference.matches && hero?.getAttribute('data-motion') !== 'false')
+    const sync = () => setMotionAllowed(!preference.matches)
     const observer = new IntersectionObserver(([entry]) => {
       setVisible(entry.isIntersecting)
       if (entry.isIntersecting) setEntered(true)
     }, { threshold: 0, rootMargin: '0px 0px -40px 0px' })
-    const heroObserver = new MutationObserver(sync)
-    if (hero) heroObserver.observe(hero, { attributes: true, attributeFilter: ['data-motion'] })
     const visibility = () => { if (document.hidden) setVisible(false); else setVisible(area.getBoundingClientRect().bottom > 0 && area.getBoundingClientRect().top < innerHeight) }
     observer.observe(area)
     preference.addEventListener('change', sync)
     document.addEventListener('visibilitychange', visibility)
     sync()
-    return () => { observer.disconnect(); heroObserver.disconnect(); preference.removeEventListener('change', sync); document.removeEventListener('visibilitychange', visibility) }
+    return () => { observer.disconnect(); preference.removeEventListener('change', sync); document.removeEventListener('visibilitychange', visibility) }
   }, [])
 
   return <section data-track-section="motion-feature-section-1" ref={section} id="motion-design" className="motion-feature" aria-labelledby="motion-title" data-entered={entered} data-animate={visible && motionAllowed && !motionPaused} data-motion-allowed={motionAllowed && !motionPaused}>

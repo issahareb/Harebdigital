@@ -1,17 +1,19 @@
 import { MotionRuntime } from './motion-runtime'
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
-import { Manrope } from 'next/font/google'
+import { Anybody, Manrope } from 'next/font/google'
 import type { HdLang } from '@/lib/hd-texte'
 import { DOMAIN } from '@/lib/marke'
 import { STUDIO_COPY } from '@/lib/studio-copy'
 import '@/app/globals.css'
 import '@/app/studio-details.css'
+import '@/app/auftritt.css'
 import { LukasWidget } from './lukas-widget/lukas-widget'
 import { ActivityTracker } from './activity-tracker'
 import { TikTokEnquiryTracking } from './tiktok-enquiry-tracking'
 
-const display = Manrope({ subsets: ['latin'], variable: '--font-heading-face', display: 'swap' })
+const display = Anybody({ subsets: ['latin'], axes: ['wdth'], variable: '--font-heading-face', display: 'swap' })
+const text = Manrope({ subsets: ['latin'], variable: '--font-text-face', display: 'swap' })
 
 export const siteMetadata: Metadata = {
   metadataBase: new URL(DOMAIN),
@@ -33,14 +35,14 @@ export const siteMetadata: Metadata = {
 }
 export const siteViewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#f3f1eb',
+  themeColor: '#f7f9f1',
   width: 'device-width',
   initialScale: 1,
 }
 
 export function SiteDocument({ lang, children }: { lang: HdLang; children: React.ReactNode }) {
   return (
-    <html lang={lang} className={display.variable}>
+    <html lang={lang} className={`${display.variable} ${text.variable}`}>
       <body>
         <a data-track-id="site-document-a-1" className="skip-link" href="#main">
           {STUDIO_COPY[lang].skip}
