@@ -1,0 +1,41 @@
+/* Lupe über einer echten Website: außen Gestaltung, innen Technik */
+.lab { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr); align-items: stretch; gap: clamp(20px, 2.6vw, 44px); padding: clamp(14px, 1.7vw, 28px); border-radius: clamp(28px, 3vw, 46px); background: var(--lilac, #a694ff); color: var(--ink); }
+.stage { position: relative; overflow: hidden; border-radius: clamp(18px, 1.8vw, 28px); background: #0b0d0a; cursor: none; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.canvas { position: relative; container-type: inline-size; aspect-ratio: 1440 / 940; }
+.canvas img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.xray { position: absolute; inset: 0; background: #0d1a10; clip-path: circle(calc(var(--r) * 1%) at var(--x) var(--y)); transition: clip-path .8s var(--ease-morph); }
+.xray img { filter: grayscale(1) invert(.08) contrast(1.15) brightness(.42); }
+.xray svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.xray rect { fill: #c9f15812; stroke: #c9f158; stroke-width: 4; }
+.xray .tag { fill: #c9f158; stroke: none; }
+.xray text { text-anchor: middle; font: 700 22px/1 ui-monospace, Menlo, Consolas, monospace; fill: #12180f; }
+/* circle(%) rechnet mit der Diagonale: sqrt((1² + (940/1440)²) / 2) = 0,8444 der Breite. */
+.ring { position: absolute; left: var(--x); top: var(--y); width: calc(var(--r) * 1.6888cqw); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; box-shadow: 0 0 0 clamp(5px, 1cqw, 9px) #f7f9f1, 0 14px 40px 6px #000a; pointer-events: none; transition: left .8s var(--ease-morph), top .8s var(--ease-morph), width .8s var(--ease-morph); }
+.ring i { position: absolute; left: 87%; top: 85%; width: 34%; height: clamp(12px, 2.4cqw, 22px); border-radius: 20px; background: var(--tomato, #ff6a3d); rotate: 45deg; transform-origin: 0 50%; }
+.stage[data-drag] :is(.xray, .ring) { transition-duration: 0s; }
+
+.side { display: flex; flex-direction: column; justify-content: space-between; gap: 26px; padding: clamp(6px, 1vw, 18px) clamp(4px, .8vw, 16px); }
+.spots { display: flex; flex-wrap: wrap; gap: 8px; }
+.spots button { display: inline-flex; align-items: center; gap: 9px; min-height: 50px; padding: 0 19px 1px 16px; border: 0; border-radius: 26px; background: #12180f1c; color: inherit; font-size: 17px; font-weight: 750; cursor: pointer; transition: background-color .25s, color .25s; }
+.spots button:hover { background: #12180f33; }
+.spots button[aria-pressed='true'] { background: var(--ink); color: #f7f9f1; }
+.spots button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.notes { display: grid; margin: 0; }
+.notes > div { grid-area: 1 / 1; align-self: end; visibility: hidden; opacity: 0; translate: 0 12px; transition: opacity .2s, translate .2s, visibility .2s; }
+.notes > div[data-on] { visibility: visible; opacity: 1; translate: 0 0; transition: opacity .45s .12s, translate .55s .12s var(--ease-morph), visibility 0s; }
+.notes dt { font: 800 clamp(22px, 1.9vw, 30px)/1.05 var(--font-display); font-stretch: 88%; }
+.notes dd { margin: 8px 0 0; font-size: clamp(17px, 1.25vw, 20px); font-weight: 550; line-height: 1.42; text-wrap: pretty; }
+.notes dd + dt { margin-top: 24px; }
+
+@media (max-width: 980px) {
+  .lab { grid-template-columns: minmax(0, 1fr); }
+  .side { padding: 4px 6px 10px; justify-content: start; }
+}
+@media (max-width: 620px) {
+  .stage { aspect-ratio: 1 / 1; }
+  .canvas { height: 100%; left: 50%; width: auto; translate: -50% 0; position: absolute; }
+  .xray text { font-size: 25px; }
+  .spots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spots button { min-width: 0; gap: 7px; padding-inline: 12px 8px; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .xray, .ring, .notes > div { transition: none !important; } }

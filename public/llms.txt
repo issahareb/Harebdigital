@@ -1,11 +1,13 @@
 # Hareb Digital
 
-> Hareb Digital entwickelt digitale Lösungen für Unternehmen. Im Mittelpunkt steht L.U.K.A.S., der KI-Assistent von Issa Hareb in Essen. Weitere Leistungen sind individuelle Software, Automatisierung, Webdesign und Onlineshops.
+> Hareb Digital ist ein Designstudio in Essen. Issa Hareb gestaltet und programmiert Websites, Onlineshops, Software und Motion Design selbst. Dazu gehört L.U.K.A.S., ein KI-Agent mit offenem Quellcode für Telefon, Recherche, Automatisierungen und Arbeiten an Websites.
+
+- [Designstudio in Essen](https://hareb.digital/designstudio-essen/): Arbeitsweise, Messwerte, Preise und fünf Fragen zur Auswahl eines Studios.
 
 ## L.U.K.A.S.
 
-- [L.U.K.A.S.](https://hareb.digital/lukas/) plant und verteilt Aufgaben, recherchiert, nutzt gespeichertes Wissen und prüft Ergebnisse. Unternehmen legen fest, wann eine Freigabe nötig ist. Telefonie ist eine mögliche Anwendung.
-- [Angebote vergleichen](https://hareb.digital/lukas/#demo) ist eine interaktive Simulation mit fiktiven Daten.
+- [L.U.K.A.S.](https://hareb.digital/lukas/) plant und verteilt Aufgaben, recherchiert, nutzt gespeichertes Wissen und prüft Ergebnisse. Er lässt sich für Vertrieb, Kundenservice, Telefonie, Büro, Automatisierungen, Softwareentwicklung und Websites einsetzen. Unternehmen legen fest, wann eine Freigabe nötig ist.
+- [Interaktive Demo](https://hareb.digital/lukas/#demo): vier Aufträge als Simulation mit fiktiven Daten.
 - [Vier eigene Tests](https://hareb.digital/lukas/#benchmarks) mit Messmethode, Grenzen und Originalberichten. Eine unabhängige Bestätigung steht noch aus.
 - [Pilotprojekt besprechen](https://hareb.digital/kontakt/?leistung=lukas-pilot)
 - [Technische Zusammenarbeit](https://hareb.digital/kontakt/?leistung=technologie)
@@ -37,7 +39,7 @@ Weitere Korrekturrunden, Buchungsfunktionen, Verwaltungsbereiche, Schnittstellen
 
 ## Unternehmen und Kontakt
 
-- [Startseite](https://hareb.digital/): L.U.K.A.S., Leistungen und ausgewählte Projekte.
+- [Startseite](https://hareb.digital/): Leistungen, ausgewählte Projekte und L.U.K.A.S.
 - [Zusammenarbeit](https://hareb.digital/zusammenarbeit/): Ablauf, Leistungsumfang und Betreuung.
 - [Kontakt](https://hareb.digital/kontakt/): Projektanfragen an kontakt@hareb.digital.
 - [E-Mail](mailto:kontakt@hareb.digital): Direkter Kontakt zu Hareb Digital.

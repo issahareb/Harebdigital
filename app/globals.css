@@ -1,7 +1,6 @@
 @import 'tailwindcss';
 @import './service-visuals.css';
 @import './navigation-panel.css';
-@import './motion-feature.css';
 @import './tiktok-case-study.css';
 @import './ai-discovery.css';
 @import './hosting-care.css';
@@ -1244,12 +1243,12 @@ main:has(> [data-play-hero]) { display: flow-root; }
 }
 
 /* Shared tactile controls: the same easing and persistent shapes in every state. */
-body :is(button, .button, .header-cta, .hd-cta, .round-link, .motion-feature-cta) {
+body :is(button, .button, .header-cta, .hd-cta, .round-link) {
   transition: transform .25s, opacity .25s, scale .22s cubic-bezier(.22,1,.36,1), background-color .25s, border-color .25s, color .25s, box-shadow .25s;
   -webkit-tap-highlight-color: transparent;
 }
 /* The full-size canvas toggles playback but also receives vertical swipes. */
-:where(button, .button, .header-cta, .hd-cta, .round-link, .motion-feature-cta):not(:disabled, [data-lukas-field]):active { scale: .94; }
+:where(button, .button, .header-cta, .hd-cta, .round-link):not(:disabled, [data-lukas-field]):active { scale: .94; }
 :where(button, .button, .header-cta, .hd-cta, .round-link):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .control-playback { position: relative; display: inline-block; flex: 0 0 auto; vertical-align: middle; }
 .control-playback i { position: absolute; inset: 0; display: block; background: currentColor; transition: clip-path .38s cubic-bezier(.22,1,.36,1); }
@@ -1270,8 +1269,8 @@ body :is(button, .button, .header-cta, .hd-cta, .round-link, .motion-feature-cta
 .control-confirm[data-confirmed='true'] svg:last-child { opacity: 1; transform: rotate(0) scale(1); }
 .menu-glyph i { transition: transform .38s cubic-bezier(.22,1,.36,1), opacity .25s, width .38s; }
 @media (prefers-reduced-motion: reduce) {
-  :where(button, .button, .header-cta, .hd-cta, .round-link, .motion-feature-cta), .control-playback i, .control-sound g, .control-confirm svg, .menu-glyph i { transition: none !important; }
-  :where(button, .button, .header-cta, .hd-cta, .round-link, .motion-feature-cta):active { scale: 1; }
+  :where(button, .button, .header-cta, .hd-cta, .round-link), .control-playback i, .control-sound g, .control-confirm svg, .menu-glyph i { transition: none !important; }
+  :where(button, .button, .header-cta, .hd-cta, .round-link):active { scale: 1; }
 }
 
 /* The supplied brand artwork replaces both hand-built wordmarks. */
@@ -1331,8 +1330,7 @@ body:has(.website-landing-page) > [data-track-ignore] > button { position: stati
 .ai-proof-excerpt > img { width:100%; height:auto; display:block; }
 .ai-proof-toolbar > span:last-child { display:flex; align-items:center; gap:6px; }
 
-.subpage .motion-feature .wrap,.subpage .ttc.wrap { width:100%; }
-.subpage .motion-feature { --mf-pad:clamp(20px,4vw,56px); margin-top:70px; padding-inline:var(--mf-pad); border-radius:16px; }
+.subpage .ttc.wrap { width:100%; }
 
 /* Only the surface floats. The header's original dimensions and hero transform stay intact. */
 .site-header[data-floating] {

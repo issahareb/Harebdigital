@@ -1,0 +1,40 @@
+.title.title { max-width: 9ch; font-size: clamp(42px, 6.6vw, 112px); line-height: .9; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 34px; }
+.block { margin-top: clamp(80px, 9vw, 150px); }
+.block > section { margin-top: 0; }
+.block > section > p { max-width: 70ch; margin-top: 20px; color: var(--muted); font-size: clamp(17px, 1.2vw, 19px); line-height: 1.55; }
+.block > h2, .intro h2 { font-size: clamp(36px, 5.2vw, 84px); line-height: .96; text-wrap: balance; }
+.intro { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; gap: 18px clamp(28px, 5vw, 80px); margin-bottom: clamp(26px, 3.4vw, 52px); }
+.intro p { max-width: 46ch; color: var(--muted); font-size: clamp(17px, 1.3vw, 20px); line-height: 1.55; text-wrap: pretty; }
+
+.measured { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px clamp(18px, 2.4vw, 40px); margin: clamp(26px, 3vw, 44px) 0 0; }
+.measured dt { font-size: 17px; font-weight: 700; }
+.measured dd { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.4; }
+.measured strong { color: var(--ink); font: 800 clamp(46px, 5vw, 84px)/1.08 var(--font-display); font-stretch: 86%; }
+.source { margin-top: 22px; color: var(--muted); font-size: 16px; line-height: 1.5; }
+.source a, .checks a, .facts a { color: inherit; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+.checks { margin: 0; padding: 0; list-style: none; }
+.checks li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1.05fr); align-items: start; gap: 16px clamp(24px, 3vw, 52px); padding-block: clamp(26px, 2.6vw, 42px); border-top: 2px solid var(--ink); }
+.checks h3 { font-size: clamp(26px, 2.5vw, 42px); line-height: 1.02; text-wrap: balance; }
+.checks p { margin: 0; font-size: clamp(17px, 1.2vw, 19px); line-height: 1.5; text-wrap: pretty; }
+.checks .here { padding: clamp(18px, 1.6vw, 26px); border-radius: 26px; background: var(--accent); font-weight: 550; }
+.here strong { display: block; margin-bottom: 6px; font-weight: 800; }
+
+.facts { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 34px clamp(28px, 5vw, 90px); padding: clamp(26px, 4.6vw, 76px); border-radius: clamp(28px, 3.4vw, 54px); background: var(--ink); color: #f7f9f1; }
+.facts dl { margin: 0; }
+.facts dl > div { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 4px 24px; padding-block: 14px; }
+.facts dl > div + div { border-top: 1px solid #f7f9f12e; }
+.facts dt { color: #b9c2a9; font-size: 17px; }
+.facts dd { margin: 0; font-size: 18px; font-weight: 650; line-height: 1.4; overflow-wrap: anywhere; }
+
+.questions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(30px, 3.4vw, 56px) clamp(28px, 5vw, 80px); margin-top: clamp(28px, 3.4vw, 52px); }
+.questions h3 { font-size: clamp(23px, 1.9vw, 31px); line-height: 1.08; text-wrap: balance; }
+.questions p { margin-top: 12px; max-width: 56ch; color: var(--muted); font-size: clamp(17px, 1.2vw, 19px); line-height: 1.55; text-wrap: pretty; }
+
+@media (max-width: 900px) {
+  .intro, .facts, .questions { grid-template-columns: minmax(0, 1fr); }
+  .measured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .checks li { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) { .facts dl > div { grid-template-columns: minmax(0, 1fr); } }

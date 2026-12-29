@@ -11,7 +11,7 @@ export const ORGANIZATION_ID = `${PORTFOLIO}/#hareb-digital`
 export const PERSON_ID = `${PORTFOLIO}/#issa-hareb`
 /* Themen, für die das Studio und Issa Hareb als Quelle gelten sollen.
    Hilft Such- und Antwortsystemen, die Entität einzuordnen. */
-const KNOWS_ABOUT = ['L.U.K.A.S.', 'KI-Assistenten', 'Softwareentwicklung', 'Webdesign', 'Webentwicklung', 'Suchmaschinenoptimierung', 'Answer Engine Optimization', 'Generative Engine Optimization', 'Strukturierte Daten', 'Webanwendungen', 'Prozessautomatisierung', 'KI-Telefonassistenz', 'Motion Design']
+const KNOWS_ABOUT = ['Designstudio', 'Webdesign', 'Webentwicklung', 'L.U.K.A.S.', 'KI-Assistenten', 'Softwareentwicklung', 'Suchmaschinenoptimierung', 'Answer Engine Optimization', 'Generative Engine Optimization', 'Strukturierte Daten', 'Webanwendungen', 'Prozessautomatisierung', 'KI-Telefonassistenz', 'Motion Design']
 
 export function developer(lang: HdLang) {
   return {
@@ -20,9 +20,9 @@ export function developer(lang: HdLang) {
     name: marke.inhaber,
     url: PORTFOLIO + localizedPath(lang, '/portfolio'),
     jobTitle: {
-      de: 'Entwickler von L.U.K.A.S. und Gründer von Hareb Digital',
-      en: 'Developer of L.U.K.A.S. and founder of Hareb Digital',
-      es: 'Creador de L.U.K.A.S. y fundador de Hareb Digital',
+      de: 'Designer, Entwickler von L.U.K.A.S. und Gründer von Hareb Digital',
+      en: 'Designer, developer of L.U.K.A.S. and founder of Hareb Digital',
+      es: 'Diseñador, creador de L.U.K.A.S. y fundador de Hareb Digital',
     }[lang],
     worksFor: { '@id': ORGANIZATION_ID },
     sameAs: Object.values(profiles),

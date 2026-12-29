@@ -11,16 +11,17 @@ import { developer, JsonLd, ORGANIZATION_ID } from '../studio-schema'
 import { Benchmarks } from './benchmarks'
 import { Capabilities } from './capabilities'
 import { Robot } from '../play/robot'
+import { MotionFeature } from '../motion-feature'
 import { ShiftDemo } from '../play/shift-demo'
 import s from './product.module.css'
 
 const copy = {
   de: {
     title: 'L.U.K.A.S. – KI-Agent für Unternehmen | Hareb Digital',
-    description: 'L.U.K.A.S. unterstützt Vertrieb, Social Media und Kundenservice. Entdecke elf Einsatzbereiche und gib ihm in der Demo vier Aufträge.',
+    description: 'L.U.K.A.S. übernimmt Vertrieb, Kundenservice, Automatisierungen und Websites. Entdecke 13 Einsatzbereiche und gib ihm in der Demo vier Aufträge.',
     label: 'KI-Agent von Hareb Digital',
     lead: 'Ein KI-Team für deinen Arbeitsalltag.',
-    intro: 'L.U.K.A.S. recherchiert für den Vertrieb, plant Social-Media-Beiträge und nimmt Anrufe an. Er verteilt Aufgaben an spezialisierte KI-Agenten und merkt sich deine Entscheidungen.',
+    intro: 'L.U.K.A.S. nimmt Anrufe an, recherchiert für den Vertrieb, automatisiert Abläufe und baut an deiner Website mit. Vom Handwerksbetrieb bis zur Agentur: Er arbeitet überall dort, wo am Computer oder Telefon Routine anfällt.',
     features: 'Funktionen',
     explore: 'Demo starten',
     results: 'Testergebnisse',
@@ -38,10 +39,10 @@ const copy = {
   },
   en: {
     title: 'L.U.K.A.S. – AI agent for businesses | Hareb Digital',
-    description: 'L.U.K.A.S. researches sales prospects, plans social posts and answers calls. He delegates to specialist AI agents and remembers your decisions.',
+    description: 'L.U.K.A.S. handles sales research, customer service, automation and websites. Explore 13 use cases and give him four tasks in the demo.',
     label: 'AI agent by Hareb Digital',
     lead: 'An AI team for everyday work.',
-    intro: 'L.U.K.A.S. researches sales prospects, plans social posts and answers calls. He delegates to specialist AI agents and remembers your decisions.',
+    intro: 'L.U.K.A.S. answers calls, researches sales prospects, automates workflows and helps build your website. From trades to agencies, he works wherever routine piles up at the computer or on the phone.',
     features: 'Features',
     explore: 'Start demo',
     results: 'Test results',
@@ -59,10 +60,10 @@ const copy = {
   },
   es: {
     title: 'L.U.K.A.S. – Agente de IA para empresas | Hareb Digital',
-    description: 'L.U.K.A.S. busca posibles clientes, planifica publicaciones y atiende llamadas. Reparte tareas entre agentes especializados y recuerda tus decisiones.',
+    description: 'L.U.K.A.S. se encarga de ventas, atención al cliente, automatizaciones y webs. Descubre 13 usos y dale cuatro encargos en la demo.',
     label: 'Agente de IA de Hareb Digital',
     lead: 'Un equipo de IA para tu día a día.',
-    intro: 'L.U.K.A.S. busca posibles clientes, planifica publicaciones y atiende llamadas. Reparte tareas entre agentes especializados y recuerda tus decisiones.',
+    intro: 'L.U.K.A.S. atiende llamadas, busca posibles clientes, automatiza procesos y ayuda a crear tu web. Del taller a la agencia: trabaja donde se acumula la rutina, en el ordenador o al teléfono.',
     features: 'Funciones',
     explore: 'Iniciar demo',
     results: 'Resultados',
@@ -121,6 +122,7 @@ export function Product({ lang }: { lang: HdLang }) {
             </div>
           </section>
           <ShiftDemo lang={lang} />
+          <MotionFeature lang={lang} place="lukas" />
           <Capabilities lang={lang} />
           <Benchmarks lang={lang} />
           <section className={s.pilot} id="pilot">

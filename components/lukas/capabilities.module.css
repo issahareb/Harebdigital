@@ -1,4 +1,4 @@
-/* Elf farbige Kärtchen. Jedes ist ein aufklappbarer Bereich: am Computer
+/* Dreizehn farbige Kärtchen. Jedes ist ein aufklappbarer Bereich: am Computer
    schiebt sich das Beispiel über die Grafik, am Handy klappt es darunter auf. */
 .section { padding-block: clamp(80px, 9vw, 150px); }
 .intro { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: end; gap: 20px clamp(28px, 5vw, 80px); margin-bottom: clamp(32px, 4vw, 60px); }
@@ -22,6 +22,8 @@
 .card:global(#lukas-social) { grid-column: span 5; }
 .card:global(#lukas-vertrieb) { --tone: #c9f158; }
 .card:global(#lukas-nachrichten) { --tone: #ff8a62; grid-column: span 3; }
+.card:global(#lukas-ablaeufe) { --tone: #8fd3ff; grid-column: span 6; }
+.card:global(#lukas-website) { --tone: #b8ecc9; grid-column: span 6; }
 .card:global(#lukas) { --tone: #a694ff; }
 .card:global(#lukas-werbung) { --tone: #ffd34f; grid-column: span 3; }
 .card:global(#lukas-recherche) { --tone: #8fd3ff; grid-column: span 5; }
@@ -105,12 +107,12 @@
   .art :global([data-a='bug']) { animation-name: crawl; animation-duration: 2.8s; }
   .art :global([data-a='nod']) { animation-name: nod; }
   .art :global([data-a='nod-b']) { animation-name: nod; animation-direction: reverse; }
-  .art :global([data-a='write']) { animation-name: write; transform-origin: 0 50%; }
+  .art :global([data-a='write']) { animation-name: write; animation-delay: -1.6s; transform-origin: 0 50%; }
   .art :global([data-a='card']) { animation-name: lift; }
   .art :global([data-a='card-b']) { animation-name: lift; animation-delay: -1.2s; }
   .art :global([data-a='gate']) { animation-name: gate; transform-origin: 6% 50%; animation-duration: 3s; }
   .art :global([data-a='wait']) { animation-name: pass; animation-duration: 3s; }
-  .art :global([data-a='meter']) { animation-name: write; transform-origin: 0 50%; }
+  .art :global([data-a='meter']) { animation-name: write; animation-delay: -1.6s; transform-origin: 0 50%; }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: none) { .card :is(.art) :global([data-a]) { animation-play-state: running; } }
 @keyframes float { 50% { transform: translateY(-9px); } }

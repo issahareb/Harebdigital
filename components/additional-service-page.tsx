@@ -48,6 +48,7 @@ export function AdditionalServicePage({service:s}: {service:Service}) {
     </div>
     {(s.slug === 'motion-design' || s.slug === 'social-media-marketing') && <><MotionFeature lang="de" /><TikTokCaseStudy lang="de" /></>}
     {s.slug === 'ki-telefonie' && <>
+      <MotionFeature lang="de" place="telefon" />
       <VoiceOffer lang="de" />
       <Link className="service-lukas" href="/lukas/" data-track-id="phone-lukas"><Robot face="happy" gaze={false} /><span><b>Was L.U.K.A.S. noch kann</b>Mails beantworten, Angebote vergleichen, Termine eintragen</span><InlineArrow size={26} aria-hidden /></Link>
     </>}

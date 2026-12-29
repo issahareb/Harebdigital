@@ -202,3 +202,13 @@ details[open] > summary:not(:has(svg, [aria-hidden]))::after { background-size: 
 .service-page .service-lukas b { display: block; margin-bottom: 4px; font: 780 clamp(22px, 2.6vw, 38px)/1.05 var(--font-display); font-stretch: 88%; }
 .service-page .service-lukas > svg { transition: transform .3s var(--ease-morph); }
 @media (hover: hover) { .service-page .service-lukas:hover > svg { transform: translate(4px, -4px); } }
+
+/* Förderturm: Farbkreis und Zahnrad drehen gegenläufig, L.U.K.A.S. pendelt im Korb. */
+.tower-art { max-width: 520px; margin-inline: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .tower-art [data-a='wheel'], .tower-art [data-a='gear'] { transform-box: fill-box; transform-origin: center; animation: tower-turn 16s linear infinite; }
+  .tower-art [data-a='gear'] { animation-direction: reverse; }
+  .tower-art [data-a='cage'] { animation: tower-lift 6s var(--ease-morph) infinite alternate; }
+}
+@keyframes tower-turn { to { transform: rotate(360deg); } }
+@keyframes tower-lift { 0%, 20% { transform: translateY(14px); } 80%, 100% { transform: translateY(-8px); } }

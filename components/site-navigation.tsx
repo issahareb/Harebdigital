@@ -50,7 +50,7 @@ export function SiteNavigation({ lang, copy: t, services }: {
   const scrollLocked = useRef(false)
   const path = pathname.replace(/^\/(en|es)(?=\/|$)/, '') || '/'
   const isLegal = /^\/(impressum|datenschutz)/.test(path)
-  const germanOnly = /^\/(leistungen\/(social-media-marketing|webanwendungen|motion-design|ki-telefonie)|projekte\/(taxi-bb-essen|tensa)|branchen\/taxiunternehmen)\/?$/.test(path)
+  const germanOnly = /^\/(designstudio-essen|leistungen\/(social-media-marketing|webanwendungen|motion-design|ki-telefonie)|projekte\/(taxi-bb-essen|tensa)|branchen\/taxiunternehmen)\/?$/.test(path)
   const home = localizedPath(lang)
   // The hero owns its header until it has completely left the viewport.
   const header = useRef<HTMLElement>(null)

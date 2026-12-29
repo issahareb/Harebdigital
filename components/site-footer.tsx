@@ -60,6 +60,7 @@ export function SiteFooter({ lang, compact = false }: { lang: HdLang; compact?: 
         <span className="eyebrow">{t.nav[1]}</span>
         <div>
           {services.map(service => <Link key={service.href} href={service.href}>{service.label}<ArrowUpRight size={14} aria-hidden /></Link>)}
+          {lang === 'de' && <Link href="/designstudio-essen/" data-track-id="site-footer-designstudio">Designstudio in Essen<ArrowUpRight size={14} aria-hidden /></Link>}
           <Link href={localizedPath(lang, '/lukas/')} data-track-id="site-footer-lukas">L.U.K.A.S.<ArrowUpRight size={14} aria-hidden /></Link>
         </div>
       </nav>
