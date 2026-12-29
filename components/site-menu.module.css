@@ -14,6 +14,7 @@
 .top { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 10px 10px 8px 20px; }
 .dialog .top > button { width: 50px; height: 50px; border: 0; border-radius: 50%; background: #2a3323; color: var(--accent); }
 .body { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 0 10px 14px; }
+.main { flex: 1; display: flex; flex-direction: column; gap: 6px; }
 
 .tiles { --gap: 8px; flex: 1 1 auto; display: grid; grid-template: minmax(0, 1fr) minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); min-height: 300px; max-height: 440px; margin: 0; padding: 0; list-style: none; transition: grid-template-columns .5s var(--ease-morph), grid-template-rows .5s var(--ease-morph), gap .5s var(--ease-morph); }
 .tiles[data-column] { gap: 0; }
@@ -52,15 +53,14 @@
 .pagesMain a[aria-current='page'] { color: var(--accent); }
 .go { flex: none; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; border-radius: 30px; background: var(--accent); color: var(--ink); font-size: 18px; font-weight: 750; }
 .go:active { background: #fff; }
-.languages { flex: none; }
-.languages nav { display: flex; justify-content: center; gap: 4px; }
-.languages a { display: grid; place-items: center; min-height: 44px; padding: 0 14px; border-radius: 22px; color: #c6cfb4; font-size: 15px; font-weight: 600; text-decoration: none; }
-.languages a[aria-current='page'] { background: #2a3323; color: var(--accent); }
+.dialog .languages { flex: none; display: flex; justify-content: center; gap: 4px; }
+.dialog nav.languages a:is(a, #x) { display: grid; place-items: center; min-height: 44px; padding: 0 14px; border-radius: 22px; color: #c6cfb4; font-size: 15px; font-weight: 600; text-decoration: none; }
+.dialog nav.languages a[aria-current='page']:is(a, #x) { background: #2a3323; color: var(--accent); }
 
 @media (max-width: 800px) and (max-height: 660px) {
   .top { padding-block: 6px 4px; }
-  .body { gap: 4px; padding-bottom: 6px; }
-  .tiles { min-height: 226px; }
+  .body, .main { gap: 4px; } .body { padding-bottom: 6px; }
+  .tiles { min-height: 204px; }
   .pagesMain { padding-block: 0 6px; }
   .pagesMain a { min-height: 46px; }
   .go { min-height: 50px; }
@@ -79,6 +79,7 @@
 @media (min-width: 801px) {
   .dialog { inset: 18px 18px auto auto; width: min(1080px, calc(100vw - 36px)); height: min(640px, calc(100svh - 36px)); }
   .body { display: grid; grid-template: 1fr auto auto / minmax(0, 1.5fr) minmax(0, 1fr); gap: 14px 34px; padding: 0 22px 24px; }
+  .main { display: contents; } .dialog .languages { grid-column: 2; }
   .tiles { grid-row: 1 / -1; min-height: 0; max-height: none; --gap: 12px; }
   .top { padding: 14px 18px 12px 30px; }
   .face { padding: 20px 24px 22px; } .face .art { margin-bottom: 14px; }

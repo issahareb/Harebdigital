@@ -142,7 +142,7 @@ export function SiteNavigation({ lang, copy: t, services }: {
   }, [])
 
   const languages = (panel = false) => (
-    <nav className={panel ? undefined : 'language-nav'} aria-label={t.language}>
+    <nav className={`language-nav${panel ? ` ${m.languages}` : ''}`} aria-label={t.language}>
       {(['de', 'en', 'es'] as const).map(l => (
         <a data-track-id="site-navigation-a-1" key={l} href={`${localizedPath(l, isLegal || (germanOnly && l !== 'de') ? '/' : path)}${isLegal ? '' : query}`}
           lang={l} hrefLang={l} aria-current={lang === l ? 'page' : undefined}
@@ -180,7 +180,8 @@ export function SiteNavigation({ lang, copy: t, services }: {
           <Wordmark light />
           <button data-track-id="site-navigation-button-8" type="button" className="menu-toggle" aria-label={t.close} aria-expanded={open} onClick={() => closeMenu()} autoFocus><MenuGlyph /></button>
         </div>
-        <nav id="mobile-navigation" className={m.body} aria-label={t.menu}>
+        <div className={m.body}>
+        <nav id="mobile-navigation" className={`mobile-nav ${m.main}`} aria-label={t.menu}>
           <ServiceTiles key={visit} services={services} back={t.back} onNavigate={() => closeMenu(true)} />
           <div className={m.pagesMain}>
             {links.filter(link => !link.product && !link.services).map(link => (
@@ -188,8 +189,9 @@ export function SiteNavigation({ lang, copy: t, services }: {
             ))}
           </div>
           <Link data-track-id="site-navigation-link-9" className={m.go} href={contact.href} prefetch={false} onClick={() => closeMenu(true)}>{contact.label}<ArrowUpRight size={20} aria-hidden /></Link>
-          <div className={m.languages}>{languages(true)}</div>
         </nav>
+        {languages(true)}
+        </div>
       </dialog>
     </header>
   )
