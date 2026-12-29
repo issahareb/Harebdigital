@@ -1,16 +1,9 @@
-import Image from 'next/image'
 import type { HdLang } from '@/lib/hd-texte'
 import { VISUAL_COPY } from '@/lib/service-visuals'
 import { IdeaReveal } from './idea-reveal'
-import { ServiceExperience } from './service-experience'
+import { FlowLab, SearchLab } from './service-labs'
+import { TaxiSiteComparison } from './taxi-site-comparison'
 import { DevelopmentPreview } from './development-preview'
-
-const SERVICE_IMAGES = [
-  { src: '/studio/services-20261010/web-development-1200.webp', width: 1200, height: 900 },
-  { src: '/studio/services-20261015/webdesign-redesign-v2-1200.webp', width: 1200, height: 900 },
-  { src: '/studio/services-20261010/automation-1200.webp', width: 1200, height: 900 },
-  { src: '/studio/services-20261010/search-answers-1200.webp', width: 1200, height: 900 },
-] as const
 
 /** Each service gets its own motif; client screenshots appear only in the work section. */
 export function ServiceVisual({
@@ -21,7 +14,8 @@ export function ServiceVisual({
   lang: HdLang
 }) {
   const t = VISUAL_COPY[lang]
-  const source = SERVICE_IMAGES[index]
+  if (index === 2) return <FlowLab lang={lang} />
+  if (index === 3) return <SearchLab lang={lang} />
   return (
     <div className={`service-visual service-visual--${index}`}>
       <div className="service-visual-inner">
@@ -29,7 +23,7 @@ export function ServiceVisual({
           <span>0{index + 1}</span>
           <span>{t.labels[index]}</span>
         </div>
-        {index > 0 ? <ServiceExperience index={index} lang={lang} /> : <DevelopmentPreview lang={lang} />}
+        {index > 0 ? <TaxiSiteComparison lang={lang} /> : <DevelopmentPreview lang={lang} />}
         <div className="visual-caption">{t.captions[index]}</div>
       </div>
     </div>

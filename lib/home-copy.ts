@@ -32,7 +32,7 @@ export function homeCopy(lang: HdLang) {
       {
         id: 'ablaeufe',
         title: 'L.U.K.A.S. & Automatisierung',
-        summary: 'Er liest Mails, vergleicht Angebote und geht ans Telefon. Du bestimmst, was er ohne Rückfrage darf.',
+        summary: 'Er geht ans Telefon, vergleicht Angebote, automatisiert Abläufe und pflegt Websites. Du bestimmst, was er ohne Rückfrage darf.',
         items: [
           { label: 'L.U.K.A.S.', text: 'KI-Assistent für dein Team', href: '/lukas/' },
           { label: 'Automatisierung', text: 'Weniger Routine. Mehr Freiraum.', href: '/leistungen/automatisierung/' },
@@ -115,7 +115,7 @@ export function homeCopy(lang: HdLang) {
       {
         id: 'ablaeufe',
         title: 'L.U.K.A.S. & automation',
-        summary: 'He reads emails, compares quotes and answers the phone. You decide what he may do without asking.',
+        summary: 'He answers the phone, compares quotes, automates workflows and maintains websites. You decide what he may do without asking.',
         items: [
           { label: 'L.U.K.A.S.', text: 'AI assistant for your team', href: '/en/lukas/' },
           { label: 'Automation', text: 'Less routine. More room to grow.', href: '/en/leistungen/automatisierung/' },
@@ -197,7 +197,7 @@ export function homeCopy(lang: HdLang) {
       {
         id: 'ablaeufe',
         title: 'L.U.K.A.S. y automatización',
-        summary: 'Lee correos, compara ofertas y atiende el teléfono. Tú decides qué puede hacer sin preguntar.',
+        summary: 'Atiende el teléfono, compara ofertas, automatiza procesos y mantiene webs. Tú decides qué puede hacer sin preguntar.',
         items: [
           { label: 'L.U.K.A.S.', text: 'Asistente de IA para tu equipo', href: '/es/lukas/' },
           { label: 'Automatización', text: 'Menos rutina. Más libertad.', href: '/es/leistungen/automatisierung/' },

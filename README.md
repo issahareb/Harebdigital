@@ -1,6 +1,6 @@
 # Hareb Digital | hareb.digital
 
-Individuelles Digitalstudio von Issa Hareb in Essen. Next.js 16, React 19 und Tailwind 4. Alle Inhaltsseiten werden beim Build als HTML vorgerendert; `next start` übernimmt die Auslieferung und Bildoptimierung.
+Website des Designstudios Hareb Digital von Issa Hareb in Essen: Webdesign, Software, Motion Design und der KI-Agent L.U.K.A.S. Next.js 16, React 19 und Tailwind 4. Alle Inhaltsseiten werden beim Build als HTML vorgerendert; `next start` übernimmt die Auslieferung und Bildoptimierung.
 
 ## Entwicklung und Prüfung
 
@@ -22,7 +22,7 @@ npm run check:lukas
 npm run pruefen
 ```
 
-`SEO_BASE_URL` kann für `check:seo` einen anderen Testserver setzen. Der Test prüft die tatsächlich ausgelieferte HTML-Ausgabe der 21 mehrsprachigen Seiten: Status, Sprache, genau eine H1, individuelle Titel, Beschreibungen, Canonicals, wechselseitige hreflang-Links, Open Graph, sichtbare FAQ-Inhalte und JSON-LD. Auf den fünf ausschließlich deutschen Leistungs- und Projektseiten prüft er zusätzlich Status, Sprache, Canonical und die Sprachschalter: EN und ES führen auf vorhandene Startseiten. Sitemap, Robots, interne Links, Fehlerseiten und Asset-Caching werden ebenfalls geprüft.
+`SEO_BASE_URL` kann für `check:seo` einen anderen Testserver setzen. Der Test prüft die tatsächlich ausgelieferte HTML-Ausgabe der 24 mehrsprachigen Seiten (acht Adressen in drei Sprachen): Status, Sprache, genau eine H1, individuelle Titel, Beschreibungen, Canonicals, wechselseitige hreflang-Links, Open Graph, sichtbare FAQ-Inhalte und JSON-LD. Auf den acht ausschließlich deutschen Seiten (`germanOnlyPaths` im Test) prüft er zusätzlich Status, Sprache, Canonical und die Sprachschalter: EN und ES führen auf vorhandene Startseiten. Sitemap, Robots, interne Links, Fehlerseiten und Asset-Caching werden ebenfalls geprüft.
 
 ## Adressen und Sprachen
 
@@ -34,13 +34,21 @@ npm run pruefen
 
 `app/(de)` und `app/[lang]` haben eigene Root-Layouts mit korrektem HTML-Sprachattribut. Die Adresse legt die Sprache fest; Cookies, Geolocation und Accept-Language ändern den Seiteninhalt nicht. Alte deutsche Leistungsadressen bleiben erhalten. Impressum und Datenschutz bleiben deutsch und tragen `noindex, follow`; sie sind crawlbar, damit dieses Signal gelesen werden kann.
 
-Die Sitemap enthält die 21 mehrsprachigen Seiten und die fünf ausschließlich deutschen Leistungs- und Projektseiten. Kein künstliches `lastmod` bei jedem Build. `public/llms.txt` ist eine zusätzliche Navigationshilfe, kein Ranking-Signal und keine AEO-Garantie.
+Die Sitemap enthält die 24 mehrsprachigen und die acht ausschließlich deutschen Seiten. Eine neue deutsche Seite braucht einen Eintrag in `app/sitemap.ts`, in `germanOnlyPaths` und mindestens einen Link von einer bestehenden Seite. Kein künstliches `lastmod` bei jedem Build. `public/llms.txt` ist eine zusätzliche Navigationshilfe, kein Ranking-Signal und keine AEO-Garantie.
+
+## Auffindbarkeit in Essen
+
+`/designstudio-essen/` beantwortet die Suche nach einem Designstudio in Essen: Arbeitsweise, Messwerte eines Kundenprojekts, Preise, Eckdaten und fünf Fragen, mit denen sich jedes Studio prüfen lässt. Die Lupe (`components/studio-lens.tsx`) zeigt an der echten Website von Taxi B&B Essen, welche Technik hinter der Gestaltung steckt. Messwerte kommen aus `data/performance-20261016.json`, Preise aus `lib/pricing.ts`. Superlative, Bewertungen und Kundenzahlen ohne Beleg gehören nicht auf die Seite.
+
+Welche Vorgaben von Google erfüllt sind und was nur außerhalb des Codes geht, steht in [docs/seo-abgleich-2026-12-29.md](docs/seo-abgleich-2026-12-29.md).
 
 ## Gestaltung und Animation
 
 Hareb Digital verkauft vier Leistungen, und L.U.K.A.S. führt sie an. Er ist Gastgeber der Website: im Startbild nimmt er Aufträge entgegen, in der Demo arbeitet er sie ab, im Fußbereich schaut er über den Schriftzug. Farben, Schrift und Flächen stehen in `app/auftritt.css`, das nach allen anderen globalen Styles geladen wird. Überschriften laufen in Anybody, Text in Manrope; beide Schriften liefert die eigene Domain aus.
 
 `components/play/` enthält alles Spielerische. `robot.tsx` zeichnet L.U.K.A.S. als SVG mit Gesichtsausdrücken und Blick zum Zeiger. `hero.tsx` ist das Startbild: Mail, Angebote, Anruf und Foto lassen sich antippen oder mit der Maus zu ihm ziehen und starten dann den passenden Auftrag. `shift-demo.tsx` spielt ihn durch. Die Ablauflogik steht getrennt von den Texten in `shift-flow.ts`, die Texte in `shift-copy.ts`. Jeder Auftrag hält mindestens einmal an und wartet auf eine Entscheidung. Alle Daten sind erfunden, die Demo sendet nichts. Solange sie nicht im Bild ist, steht sie still.
+
+L.U.K.A.S. ist auf der ganzen Website vielseitig beschrieben: 13 Einsatzbereiche in `components/lukas/capabilities.tsx`, darunter Automatisierungen und Arbeiten an Websites. Ein neuer Bereich braucht Texte in drei Sprachen, eine Zeichnung in `capability-art.tsx` und eine Farbe in `capabilities.module.css`.
 
 Die Grafiken der Leistungen und Einsatzgebiete sind gezeichnete SVGs (`service-art.tsx`, `capability-art.tsx`), es werden dafür keine Bilder geladen. Unterseiten bekommen über `components/page-head.tsx` einen farbigen Kopf mit derselben Bildwelt.
 
@@ -74,4 +82,10 @@ Die bestehende Railway-Konfiguration deployt `npm run build` aus `main`.
 
 Die Telefonie-Sektion verwendet eine offene Gestaltung auf dem Seitenhintergrund, ohne äußere Karte, verschachtelte Rahmen oder Status-Kacheln. Angebotsgalerie, Navigation und Datenschutzschalter verzichten ebenfalls auf zusätzliche dekorative Umrandungen; Fokusmarkierungen bleiben erhalten.
 
-Das mobile Menü öffnet als kompaktes cremefarbenes Dialogfeld mit begrenzter Höhe. `components/service-experience.tsx` zeigt einen bedienbaren Vorher-Nachher-Vergleich im AREAL-Beispielkonzept, einen animierten Ablauf mit manueller Schrittauswahl sowie umschaltbare Suche-/KI-Antwort-Darstellungen. Animationen respektieren reduzierte Bewegung, Sichtbarkeit und Hintergrund-Tabs. Die Designgalerie ist wieder an vertikales Scrollen gekoppelt; auf kurzen Bildschirmen und bei reduzierter Bewegung bleibt sie direkt wischbar. Nur der aktive sichtbare Clip spielt. Der ChatGPT-Beleg zeigt einen als Auszug markierten Ausschnitt bis vor dem separaten Einordnung-Absatz; die unveränderte Originalaufnahme bleibt verlinkt. Unicode-Pfeile in sichtbaren Verweisen sind durch SVG-Symbole ersetzt.
+Das Menü (`components/site-menu.tsx`) zeigt die vier Leistungen als farbige Kacheln mit denselben Grafiken wie die Startseite: auf dem Handy im ganzen Dialogfeld, am Rechner im Feld unter „Leistungen“. Eine Kachel mit Plus öffnet ihre Unterseiten.
+
+`components/service-labs.tsx` enthält die beiden Beispiele zum Ausprobieren auf den Seiten SEO und Automatisierung. Suche und KI-Antwort zeigen genau die Angaben, die auf der erfundenen Website eingeschaltet sind. Der Automatisierungsablauf wartet auf die Freigabe des Besuchers.
+
+`components/film-gallery.tsx` zeigt eigene Filme im Hochformat auf den Seiten Motion Design, Social Media, KI-Telefonie, Zusammenarbeit und L.U.K.A.S. Ein weiterer Film braucht einen Eintrag in `lib/films.ts` und drei Dateien in `public/videos/filme`: Film (H.264, 720 × 1280, crf 27, AAC, faststart), Standbild und Szenenstreifen. Vor dem Abspielen lädt nur der Szenenstreifen, der Film erst beim Antippen.
+
+Animationen respektieren reduzierte Bewegung, Sichtbarkeit und Hintergrund-Tabs. Die Designgalerie ist wieder an vertikales Scrollen gekoppelt; auf kurzen Bildschirmen und bei reduzierter Bewegung bleibt sie direkt wischbar. Nur der aktive sichtbare Clip spielt. Der ChatGPT-Beleg zeigt einen als Auszug markierten Ausschnitt bis vor dem separaten Einordnung-Absatz; die unveränderte Originalaufnahme bleibt verlinkt. Unicode-Pfeile in sichtbaren Verweisen sind durch SVG-Symbole ersetzt.

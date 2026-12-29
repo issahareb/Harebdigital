@@ -3,7 +3,6 @@
    once ready the glass layer clears their background and border. */
 [data-glass-host] { -webkit-tap-highlight-color: transparent; }
 .site-header .menu-toggle[data-glass-host] { position: relative; isolation: isolate; }
-.service-menu > .service-menu-groups[data-glass-host] { isolation: isolate; border-radius: 14px; box-shadow: 0 22px 48px #12180f1f; }
 .lg-press { cursor: pointer; }
 .lg-press:not([data-glass-ready]) { transition: transform .18s ease; }
 .lg-press:not([data-glass-ready]):active { transform: scale(.95); }

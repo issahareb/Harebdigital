@@ -21,5 +21,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ),
       },
     })),
-  ), ...['/leistungen/social-media-marketing/', '/leistungen/webanwendungen/', '/leistungen/motion-design/', '/leistungen/ki-telefonie/', '/projekte/taxi-bb-essen/', '/projekte/tensa/', '/branchen/taxiunternehmen/'].map(path => ({url:`${DOMAIN}${path}`}))]
+  ), ...['/designstudio-essen/', '/leistungen/social-media-marketing/', '/leistungen/webanwendungen/', '/leistungen/motion-design/', '/leistungen/ki-telefonie/', '/projekte/taxi-bb-essen/', '/projekte/tensa/', '/branchen/taxiunternehmen/'].map(path => ({url:`${DOMAIN}${path}`}))]
 }

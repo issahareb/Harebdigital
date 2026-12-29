@@ -4,7 +4,7 @@ import { VoiceStage } from '../voice-stage'
 import { CapabilityArt } from '../play/capability-art'
 import s from './capabilities.module.css'
 
-const capabilities = ['lukas-social', 'lukas-vertrieb', 'lukas-nachrichten', 'lukas', 'lukas-werbung', 'lukas-recherche', 'lukas-buero', 'lukas-technik', 'lukas-aufgaben', 'lukas-gedaechtnis', 'lukas-freigaben'] as const
+const capabilities = ['lukas-social', 'lukas-vertrieb', 'lukas-nachrichten', 'lukas-ablaeufe', 'lukas-website', 'lukas', 'lukas-werbung', 'lukas-recherche', 'lukas-buero', 'lukas-technik', 'lukas-aufgaben', 'lukas-gedaechtnis', 'lukas-freigaben'] as const
 
 type Row = [title: string, summary: string, example: string]
 type Copy = {
@@ -39,6 +39,16 @@ const copy: Record<HdLang, Copy> = {
         'Kundenservice',
         'Anfragen aus Website-Chat, WhatsApp und E-Mail mit deinen Unterlagen beantworten.',
         'Eine Kundin fragt, ob die Montage im Preis steckt. L.U.K.A.S. prüft die freigegebene Leistungsbeschreibung. Fehlt darin der Preis, kann er eine Rückfrage für dein Team vorbereiten. Im Website-Chat kann eine zusätzliche Prüfung unbelegte Preisangaben vor der Antwort abfangen.',
+      ],
+      'lukas-ablaeufe': [
+        'Automatisierungen',
+        'Wiederkehrende Abläufe übernehmen und deine Programme miteinander verbinden.',
+        'Jeden Montag um acht sammelt L.U.K.A.S. die offenen Angebote, vergleicht sie mit deiner Auftragsliste und legt dir die Erinnerungen an deine Kunden zur Freigabe vor. Welche Programme er dafür nutzen darf, bestimmst du. Angebunden wird über Plugins oder eine eigene Schnittstelle.',
+      ],
+      'lukas-website': [
+        'Websites',
+        'Texte schreiben, Seiten bauen und Änderungen testen.',
+        'Dein Restaurant bekommt eine Mittagskarte. Mit Zugriff auf den Code und einer eingerichteten Testumgebung schreibt L.U.K.A.S. die neue Seite, testet sie und legt dir die Änderung vor. Online geht sie nach deiner Freigabe. Die Gestaltung deines Auftritts entwickle ich mit dir.',
       ],
       'lukas': [
         'Telefon & Rückrufe',
@@ -105,6 +115,16 @@ const copy: Record<HdLang, Copy> = {
         'Use your documents to answer website chats, WhatsApp messages and emails.',
         'A customer asks if installation is included. L.U.K.A.S. checks the service description you shared. If pricing is missing, he can prepare a question for your team. In website chat, an extra check can catch unsupported prices before a reply goes out.',
       ],
+      'lukas-ablaeufe': [
+        'Automation',
+        'Take over recurring workflows and connect the programs you use.',
+        'Every Monday at eight, L.U.K.A.S. collects your open quotes, compares them with your order list and puts the customer reminders up for approval. You decide which programs he may use. They are connected through plugins or a custom interface.',
+      ],
+      'lukas-website': [
+        'Websites',
+        'Write copy, build pages and test changes.',
+        'Your restaurant needs a lunch menu page. With access to the code and a configured test environment, L.U.K.A.S. writes the page, tests it and presents the change. It goes live once you approve it. I design your overall look together with you.',
+      ],
       'lukas': [
         'Calls & callbacks',
         'Answer calls, capture the request and schedule a callback.',
@@ -169,6 +189,16 @@ const copy: Record<HdLang, Copy> = {
         'Atención al cliente',
         'Responder por chat web, WhatsApp y correo con la información de tus documentos.',
         'Una clienta pregunta si el montaje está incluido. L.U.K.A.S. consulta la descripción del servicio y puede preparar una pregunta para tu equipo si falta el precio. En el chat web, una comprobación adicional puede detectar precios sin respaldo antes de responder.',
+      ],
+      'lukas-ablaeufe': [
+        'Automatizaciones',
+        'Encargarse de procesos repetitivos y conectar tus programas.',
+        'Cada lunes a las ocho, L.U.K.A.S. reúne los presupuestos abiertos, los compara con tu lista de pedidos y te presenta los recordatorios para tus clientes. Tú decides qué programas puede usar. Se conectan mediante plugins o una interfaz propia.',
+      ],
+      'lukas-website': [
+        'Sitios web',
+        'Redactar textos, crear páginas y probar cambios.',
+        'Tu restaurante necesita una página con el menú del día. Con acceso al código y un entorno de pruebas configurado, L.U.K.A.S. escribe la página, la prueba y te presenta el cambio. Se publica cuando lo apruebas. El diseño general lo desarrollo contigo.',
       ],
       'lukas': [
         'Llamadas',

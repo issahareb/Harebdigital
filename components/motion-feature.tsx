@@ -1,54 +1,43 @@
-'use client'
-
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
-import { PlaybackIcon } from './control-icons'
+import { FILMS, type FilmId } from '@/lib/films'
 import type { HdLang } from '@/lib/hd-texte'
+import { DOMAIN } from '@/lib/marke'
+import { FilmGallery } from './film-gallery'
+import { JsonLd, ORGANIZATION_ID } from './studio-schema'
 
-const COPY = {
-  de: { label: 'Motion Design & Werbevideos', title: 'Deine Marke.', accent: 'In Bewegung.', text: 'Ich produziere Motion-Videos für Websites, Social Media und Werbekampagnen. Von der Idee über Animation und Schnitt bis zum fertigen Video.', cta: 'Dein Video anfragen', tags: ['Motion Design', 'Social Ads', 'Markenvideos'] },
-  en: { label: 'Motion design & advertising videos', title: 'Your brand.', accent: 'In motion.', text: 'I produce motion videos for websites, social media and advertising campaigns. From the idea through animation and editing to the finished video.', cta: 'Enquire about your video', tags: ['Motion design', 'Social ads', 'Brand videos'] },
-  es: { label: 'Motion design y videos publicitarios', title: 'Tu marca.', accent: 'En movimiento.', text: 'Produzco videos animados para sitios web, redes sociales y campañas publicitarias. Desde la idea y la animación hasta la edición del video final.', cta: 'Hablemos de tu video', tags: ['Motion design', 'Anuncios sociales', 'Videos de marca'] },
-}
+const PLACES = {
+  motion: {
+    id: 'motion-design', order: ['telefon', 'team'] as FilmId[],
+    de: ['Deine Marke.\nIn Bewegung.', 'Ich produziere Motion-Videos für Websites, Social Media und Werbekampagnen. Von der Idee über Animation und Schnitt bis zum fertigen Video.', 'Dein Video anfragen'],
+    en: ['Your brand.\nIn motion.', 'I produce motion videos for websites, social media and advertising campaigns. From the idea through animation and editing to the finished video.', 'Enquire about your video'],
+    es: ['Tu marca.\nEn movimiento.', 'Produzco videos animados para sitios web, redes sociales y campañas publicitarias. Desde la idea y la animación hasta la edición del video final.', 'Hablemos de tu video'],
+  },
+  lukas: {
+    id: 'lukas-film', order: ['team', 'telefon'] as FilmId[],
+    de: ['L.U.K.A.S. im Film', 'In 90 Sekunden erzählt er selbst, was er dir abnimmt.'],
+    en: ['L.U.K.A.S. on film', 'In 90 seconds he tells you himself what he takes off your hands.'],
+    es: ['L.U.K.A.S. en video', 'En 90 segundos te cuenta él mismo de qué se encarga.'],
+  },
+  telefon: {
+    id: 'telefon-film', order: ['telefon', 'team'] as FilmId[],
+    de: ['So klingt das am Telefon', 'Drei Anrufe, drei Anliegen. Mit Ton ansehen.'],
+    en: ['This is how it sounds', 'Three calls, three requests. Watch it with sound.'],
+    es: ['Así suena al teléfono', 'Tres llamadas, tres asuntos. Míralo con sonido.'],
+  },
+} satisfies Record<string, { id: string; order: FilmId[] } & Record<HdLang, string[]>>
 
-export function MotionFeature({ lang }: { lang: HdLang }) {
-  const t = COPY[lang]
-  const section = useRef<HTMLElement>(null)
-  const [visible, setVisible] = useState(false)
-  const [entered, setEntered] = useState(false)
-  const [motionAllowed, setMotionAllowed] = useState(false)
-  const [motionPaused, setMotionPaused] = useState(false)
-  const motionLabel = motionPaused
-    ? (lang === 'de' ? 'Hintergrund bewegen' : lang === 'en' ? 'Play background animation' : 'Reanudar animación de fondo')
-    : (lang === 'de' ? 'Hintergrund anhalten' : lang === 'en' ? 'Pause background animation' : 'Pausar animación de fondo')
-  useEffect(() => {
-    const area = section.current
-    if (!area) return
-    const preference = matchMedia('(prefers-reduced-motion: reduce)')
-    const sync = () => setMotionAllowed(!preference.matches)
-    const observer = new IntersectionObserver(([entry]) => {
-      setVisible(entry.isIntersecting)
-      if (entry.isIntersecting) setEntered(true)
-    }, { threshold: 0, rootMargin: '0px 0px -40px 0px' })
-    const visibility = () => { if (document.hidden) setVisible(false); else setVisible(area.getBoundingClientRect().bottom > 0 && area.getBoundingClientRect().top < innerHeight) }
-    observer.observe(area)
-    preference.addEventListener('change', sync)
-    document.addEventListener('visibilitychange', visibility)
-    sync()
-    return () => { observer.disconnect(); preference.removeEventListener('change', sync); document.removeEventListener('visibilitychange', visibility) }
-  }, [])
-
-  return <section data-track-section="motion-feature-section-1" ref={section} id="motion-design" className="motion-feature" aria-labelledby="motion-title" data-entered={entered} data-animate={visible && motionAllowed && !motionPaused} data-motion-allowed={motionAllowed && !motionPaused}>
-    <div className="motion-orbits" aria-hidden="true"><i /><i /><i /></div>
-    <div className="wrap">
-      <div className="motion-feature-heading">
-        <div className="motion-feature-title"><span className="eyebrow"><i className="motion-signal" aria-hidden="true" />{t.label}</span>
-          <h2 id="motion-title" aria-label={`${t.title} ${t.accent}`}><span className="motion-title-line" aria-hidden="true">{t.title}</span><span className="motion-accent" aria-hidden="true">{t.accent.split(' ').map((word, wi) => <span className="motion-word" key={wi}>{[...word].map((letter, i) => <span className="motion-letter" key={i} style={{ '--letter': i + t.accent.split(' ').slice(0, wi).join(' ').length + wi } as CSSProperties}>{letter}</span>)}{wi < t.accent.split(' ').length - 1 ? '\u00a0' : ''}</span>)}</span></h2>
-        </div>
-        <div className="motion-feature-copy"><p>{t.text}</p><Link data-track-id="motion-feature-link-2" href={lang === 'de' ? '/kontakt/' : `/${lang}/kontakt/`} className="motion-feature-cta">{t.cta}<ArrowUpRight size={20} aria-hidden /></Link></div>
-      </div>
-      <div className="motion-feature-caption"><button data-track-id="motion-feature-button-5" type="button" className="motion-feature-animation-toggle" onClick={() => setMotionPaused(value => !value)}><PlaybackIcon playing={!motionPaused} size={14} />{motionLabel}</button><ul>{t.tags.map(tag => <li key={tag}>{tag}</li>)}</ul></div>
-    </div>
-  </section>
+export function MotionFeature({ lang, place = 'motion' }: { lang: HdLang; place?: keyof typeof PLACES }) {
+  const spot = PLACES[place]
+  const [title, text, cta] = spot[lang]
+  return <>
+    <FilmGallery lang={lang} id={spot.id} order={spot.order} heading={<>
+      <h2>{title}</h2><p>{text}</p>
+      {cta && <Link data-track-id="motion-feature-link-2" href={lang === 'de' ? '/kontakt/?leistung=motion-design' : `/${lang}/kontakt/`} className="button button-dark">{cta}<ArrowUpRight size={20} aria-hidden /></Link>}
+    </>} />
+    <JsonLd data={{ '@context': 'https://schema.org', '@graph': spot.order.map(key => FILMS[key]).map(film => ({
+      '@type': 'VideoObject', '@id': `${DOMAIN}${film.src}#video`, name: film.title[lang], description: film.text[lang], thumbnailUrl: `${DOMAIN}${film.poster}`, contentUrl: `${DOMAIN}${film.src}`,
+      uploadDate: `${film.uploaded}T08:00:00+01:00`, duration: `PT${film.seconds}S`, inLanguage: film.spoken, publisher: { '@id': ORGANIZATION_ID },
+    })) }} />
+  </>
 }

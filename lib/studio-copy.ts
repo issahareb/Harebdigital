@@ -56,19 +56,19 @@ export type StudioCopy = {
 
 export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
   de: {
-    title: 'L.U.K.A.S., Software & Webdesign Essen | Hareb Digital',
+    title: 'Designstudio & Webdesign Essen | Hareb Digital',
     description:
-      'L.U.K.A.S. plant Aufgaben, recherchiert und prüft Ergebnisse. Hareb Digital entwickelt KI-Lösungen, individuelle Software und Onepager ab 490 €.',
+      'Designstudio in Essen für Websites ab 490 €, Software und Motion Design. Mit L.U.K.A.S., dem KI-Agenten, der in deinem Betrieb Routine übernimmt.',
     skip: 'Zum Inhalt springen',
     menu: 'Menü öffnen',
     close: 'Menü schließen',
     nav: ['Projekte', 'Leistungen', 'Über Hareb Digital'],
     project: 'Projekt anfragen',
     language: 'Sprache wählen',
-    kicker: 'KI, Software & Webdesign aus Essen',
+    kicker: 'Designstudio für Web, Software und KI in Essen',
     headline: ['Ich baue.', 'L.U.K.A.S. arbeitet.'],
     intro:
-      'Hareb Digital entwickelt Websites, Software und Videos für Betriebe. L.U.K.A.S., mein KI-Agent, nimmt dir Routinearbeit ab. Du bestimmst, was er ohne Rückfrage darf.',
+      'Ich gestalte und programmiere Websites, Software und Videos für Betriebe. L.U.K.A.S., mein KI-Agent, nimmt dir Routinearbeit ab. Du bestimmst, was er ohne Rückfrage darf.',
     scroll: 'Projekte ansehen',
     motionOff: 'Animation ausschalten',
     motionOn: 'Animation einschalten',
@@ -115,7 +115,7 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
       {
         question: 'Was macht Hareb Digital?',
         answer:
-          'Ich bin Issa Hareb und entwickle in Essen digitale Lösungen für Unternehmen. Im Mittelpunkt steht mein KI-Assistent L.U.K.A.S. Ich baue auch individuelle Anwendungen, Websites und Shops.',
+          'Hareb Digital ist das Designstudio von Issa Hareb in Essen. Ich gestalte und programmiere Websites, Shops, Anwendungen und Motion Design selbst. Dazu gehört mein KI-Agent L.U.K.A.S. Er übernimmt in Betrieben Telefon, Recherche, Automatisierungen und Arbeiten an der Website.',
       },
       {
         question: 'Was kann ich an L.U.K.A.S. abgeben?',
@@ -159,16 +159,16 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
       'Teste L.U.K.A.S. in deinem Unternehmen oder sprich mit Issa Hareb über ein Softwareprojekt, eine Website oder eine technische Zusammenarbeit.',
   },
   en: {
-    title: 'L.U.K.A.S., Software & Web Design in Essen | Hareb Digital',
+    title: 'Design Studio in Essen: Web, Software & AI | Hareb Digital',
     description:
-      'L.U.K.A.S. plans tasks, researches topics and checks results. Hareb Digital builds AI tools, custom software and websites in Essen.',
+      'Design studio in Essen, Germany, for websites, custom software and motion design. With L.U.K.A.S., the AI agent that takes over routine work.',
     skip: 'Skip to content',
     menu: 'Open menu',
     close: 'Close menu',
     nav: ['Work', 'Services', 'About Hareb Digital'],
     project: 'Start a project',
     language: 'Choose language',
-    kicker: 'AI, software & web design from Essen',
+    kicker: 'Design studio for web, software and AI in Essen',
     headline: ['I build.', 'L.U.K.A.S. works.'],
     intro:
       'Hareb Digital builds websites, software and videos for businesses. L.U.K.A.S., my AI agent, takes routine work off your hands. You decide what he may do without asking.',
@@ -217,7 +217,7 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
       {
         question: 'What does Hareb Digital do?',
         answer:
-          'I’m Issa Hareb. I build digital solutions for businesses in Essen and beyond. My main product is L.U.K.A.S., an AI assistant for teams. I also build custom applications, websites and online stores.',
+          'Hareb Digital is Issa Hareb’s design studio in Essen, Germany. I design and build websites, online stores, applications and motion design myself. My AI agent L.U.K.A.S. takes over phone calls, research, automation and website work for businesses.',
       },
       {
         question: 'What can I delegate to L.U.K.A.S.?',
@@ -261,16 +261,16 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
       'Try L.U.K.A.S. in your business or talk to Issa Hareb about custom software, a website or a technology partnership.',
   },
   es: {
-    title: 'L.U.K.A.S., software y diseño web en Essen | Hareb Digital',
+    title: 'Estudio de diseño en Essen: web, software e IA | Hareb Digital',
     description:
-      'L.U.K.A.S. planifica tareas, investiga y verifica resultados. Hareb Digital desarrolla soluciones de IA, software a medida y sitios web en Essen.',
+      'Estudio de diseño en Essen, Alemania: sitios web, software a medida y motion design. Con L.U.K.A.S., el agente de IA que asume la rutina.',
     skip: 'Saltar al contenido',
     menu: 'Abrir menú',
     close: 'Cerrar menú',
     nav: ['Proyectos', 'Servicios', 'Sobre Hareb Digital'],
     project: 'Iniciar un proyecto',
     language: 'Elegir idioma',
-    kicker: 'IA, software y diseño web desde Essen',
+    kicker: 'Estudio de diseño web, software e IA en Essen',
     headline: ['Yo construyo.', 'L.U.K.A.S. trabaja.'],
     intro:
       'Hareb Digital crea webs, software y vídeos para empresas. L.U.K.A.S., mi agente de IA, se ocupa de la rutina. Tú decides qué puede hacer sin preguntar.',
@@ -320,7 +320,7 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
       {
         question: '¿Qué hace Hareb Digital?',
         answer:
-          'Soy Issa Hareb y desarrollo soluciones digitales para empresas desde Essen. Mi producto principal es L.U.K.A.S., un asistente de IA para equipos. También creo aplicaciones a medida, webs y tiendas en línea.',
+          'Hareb Digital es el estudio de diseño de Issa Hareb en Essen, Alemania. Diseño y programo webs, tiendas, aplicaciones y motion design. Mi agente de IA L.U.K.A.S. se encarga en las empresas de llamadas, investigación, automatizaciones y trabajos en la web.',
       },
       {
         question: '¿Qué tareas puedo delegar en L.U.K.A.S.?',

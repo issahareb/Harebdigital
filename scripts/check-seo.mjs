@@ -14,6 +14,7 @@ const paths = [
 ]
 const languages = ['de', 'en', 'es']
 const germanOnlyPaths = [
+  '/designstudio-essen/',
   '/leistungen/social-media-marketing/',
   '/leistungen/webanwendungen/',
   '/leistungen/motion-design/',

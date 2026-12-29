@@ -1,13 +1,28 @@
 import type { ReactNode } from 'react'
 import { TinyFace } from './robot'
 
-/* Elf kleine Bühnen, eine je Einsatzbereich. In jeder steckt L.U.K.A.S. mit
+/* Dreizehn kleine Bühnen, eine je Einsatzbereich. In jeder steckt L.U.K.A.S. mit
    seinem Gesicht im Werkzeug. Bewegte Teile tragen data-a, die Bewegung selbst
    steht in capabilities.module.css. Keine Schrift, die übersetzt werden müsste. */
 const INK = '#12180f', LIME = '#c9f158', WHITE = '#fff'
 const line = { stroke: INK, strokeLinecap: 'round', strokeLinejoin: 'round', fill: 'none' } as const
 
 const ART: Record<string, ReactNode> = {
+  // Kalender, L.U.K.A.S. im Zahnrad, erledigter Brief: ein Ablauf auf einer Schiene
+  'lukas-ablaeufe': <>
+    <path d="M20 160h280" stroke={INK} strokeWidth="14" strokeLinecap="round" /><path data-a="waves" d="M34 160h252" stroke={LIME} strokeWidth="5" strokeLinecap="round" strokeDasharray="2 18" />
+    <g data-a="float"><rect x="18" y="66" width="74" height="74" rx="15" fill={WHITE} /><path d="M18 88V81a15 15 0 0 1 15-15h44a15 15 0 0 1 15 15v7Z" fill="#ff6a3d" /><path d="M37 58v14M73 58v14" stroke={INK} strokeWidth="7" strokeLinecap="round" /><path d="M36 106h.1M55 106h.1M74 106h.1M36 123h.1M55 123h.1" stroke={INK} strokeWidth="10" strokeLinecap="round" /></g>
+    <g data-a="spin"><circle cx="160" cy="88" r="47" fill="#7c5cff" /><path d="M160 34v108M106 88h108M121.800 49.800l76.400 76.400M198.200 49.800l-76.400 76.400" stroke="#7c5cff" strokeWidth="21" strokeLinecap="round" /></g><circle cx="160" cy="88" r="37" fill={INK} /><TinyFace x={131} y={69} w={58} face="happy" />
+    <g data-a="float-b"><rect x="228" y="72" width="78" height="62" rx="13" fill={WHITE} /><path d="m238 84 29 23 29-23" {...line} strokeWidth="6" /><circle cx="300" cy="72" r="17" fill="#7bb51f" /><path d="m292 72 6 6 10-12" stroke={WHITE} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" /></g>
+  </>,
+  // Eine Seite entsteht: Kopf mit Gesicht, der letzte Baustein wird gerade gesetzt
+  'lukas-website': <>
+    <rect x="34" y="16" width="212" height="170" rx="22" fill={INK} /><path d="M56 34h.1M74 34h.1M92 34h.1" stroke="#ff6a3d" strokeWidth="11" strokeLinecap="round" />
+    <rect x="44" y="50" width="192" height="126" rx="14" fill={WHITE} /><rect x="54" y="60" width="106" height="62" rx="12" fill="#ffd34f" /><TinyFace x={72} y={71} w={70} face="wink" />
+    <path data-a="write" d="M176 76h46" stroke={INK} strokeWidth="11" strokeLinecap="round" /><path data-a="write" d="M176 98h30" stroke="#d0d7c3" strokeWidth="9" strokeLinecap="round" />
+    <rect x="54" y="132" width="52" height="34" rx="9" fill="#ff9cc4" /><rect x="114" y="132" width="52" height="34" rx="9" fill="#a694ff" /><rect x="174" y="132" width="52" height="34" rx="9" fill="none" stroke="#c3ccb3" strokeWidth="4" strokeDasharray="7 7" />
+    <g data-a="card"><rect x="218" y="96" width="70" height="46" rx="12" fill="#ff6a3d" transform="rotate(8 253 119)" /><path d="m262 124 36 14-15 7-7 15Z" fill={WHITE} stroke={INK} strokeWidth="6" strokeLinejoin="round" /></g>
+  </>,
   // Kamera macht aus einem Foto zwei Beiträge
   'lukas-social': <>
     <g data-a="float"><rect x="22" y="40" width="92" height="116" rx="14" fill={WHITE} transform="rotate(-10 68 98)" /><g transform="rotate(-10 68 98)"><rect x="32" y="50" width="72" height="64" rx="8" fill="#ffd34f" /><path d="M32 100l22-24 17 17 12-11 21 21v3a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8Z" fill="#ff6a3d" /><circle cx="86" cy="66" r="8" fill={WHITE} /><path d="M36 128h48M36 141h30" stroke="#d7dccb" strokeWidth="7" strokeLinecap="round" /></g></g>

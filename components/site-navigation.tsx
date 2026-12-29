@@ -3,7 +3,8 @@ import { RollText } from './roll-text'
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { SERVICE_GROUPS } from '@/lib/service-links'
+import { ServicePanel, ServiceTiles, type MenuService } from './site-menu'
+import m from './site-menu.module.css'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { ArrowUpRight, ChevronDown } from 'lucide-react'
@@ -17,7 +18,7 @@ export function Wordmark({ light = false }: { light?: boolean }) {
   return (
     <span className="wordmark brand-image-frame">
       <Image
-        src={light ? '/brand/hareb-digital-menu-v3.png' : '/brand/hareb-digital-dark-v3.png'}
+        src={light ? '/brand/hareb-digital-light-v4.png' : '/brand/hareb-digital-dark-v3.png'}
         alt="Hareb Digital"
         fill
         sizes="(max-width: 360px) 140px, (max-width: 600px) 164px, 210px"
@@ -32,11 +33,13 @@ function MenuGlyph() {
   return <span className="menu-glyph" aria-hidden="true"><i /><i /><i /></span>
 }
 
-export function SiteNavigation({ lang, copy: t }: {
+export function SiteNavigation({ lang, copy: t, services }: {
   lang: HdLang
-  copy: Pick<StudioCopy, 'nav' | 'project' | 'language' | 'menu' | 'close' | 'home'>
+  services: MenuService[]
+  copy: Pick<StudioCopy, 'nav' | 'project' | 'language' | 'menu' | 'close' | 'home'> & { back: string }
 }) {
   const [open, setOpen] = useState(false)
+  const [visit, setVisit] = useState(0)
   const pathname = usePathname()
   const [query, setQuery] = useState('')
   const dialog = useRef<HTMLDialogElement>(null)
@@ -47,7 +50,7 @@ export function SiteNavigation({ lang, copy: t }: {
   const scrollLocked = useRef(false)
   const path = pathname.replace(/^\/(en|es)(?=\/|$)/, '') || '/'
   const isLegal = /^\/(impressum|datenschutz)/.test(path)
-  const germanOnly = /^\/(leistungen\/(social-media-marketing|webanwendungen|motion-design|ki-telefonie)|projekte\/(taxi-bb-essen|tensa)|branchen\/taxiunternehmen)\/?$/.test(path)
+  const germanOnly = /^\/(designstudio-essen|leistungen\/(social-media-marketing|webanwendungen|motion-design|ki-telefonie)|projekte\/(taxi-bb-essen|tensa)|branchen\/taxiunternehmen)\/?$/.test(path)
   const home = localizedPath(lang)
   // The hero owns its header until it has completely left the viewport.
   const header = useRef<HTMLElement>(null)
@@ -96,6 +99,7 @@ export function SiteNavigation({ lang, copy: t }: {
       scrollLocked.current = true
     }
     document.documentElement.style.overflow = 'hidden'
+    setVisit(count => count + 1)
     dialog.current?.showModal()
     // Mittelpunkt des Knopfes relativ zum Dialog: dort beginnt der Kreis.
     const panel = dialog.current
@@ -138,7 +142,7 @@ export function SiteNavigation({ lang, copy: t }: {
   }, [])
 
   const languages = (panel = false) => (
-    <nav className={`language-nav${panel ? ' menu-languages' : ''}`} aria-label={t.language}>
+    <nav className={`language-nav${panel ? ` ${m.languages}` : ''}`} aria-label={t.language}>
       {(['de', 'en', 'es'] as const).map(l => (
         <a data-track-id="site-navigation-a-1" key={l} href={`${localizedPath(l, isLegal || (germanOnly && l !== 'de') ? '/' : path)}${isLegal ? '' : query}`}
           lang={l} hrefLang={l} aria-current={lang === l ? 'page' : undefined}
@@ -153,9 +157,14 @@ export function SiteNavigation({ lang, copy: t }: {
     <header ref={header} data-track-section="site-navigation-header-2" className="site-header">
       <Link data-track-id="site-navigation-link-3" href={home} className="brand-link" aria-label={`hareb digital. · ${t.home}`}><Wordmark /><span className="sr-only">{t.home}</span></Link>
       <nav className="desktop-nav" aria-label={lang === 'de' ? 'Hauptnavigation' : lang === 'es' ? 'Navegación principal' : 'Main navigation'}>
-        {links.map(link => lang === 'de' && link.services ? <details className="service-menu" key={link.href} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node)) event.currentTarget.open = false }} onKeyDown={event => { if (event.key === 'Escape') { event.currentTarget.open = false; event.currentTarget.querySelector('summary')?.focus() } }}>
-          <summary onPointerEnter={warmGlass} onFocus={warmGlass}>{link.label}<ChevronDown size={12} aria-hidden /></summary><div className="service-menu-groups" data-glass-host=""><GlassSlot kind="popup" />{SERVICE_GROUPS.map(group => <div key={group.href} className="service-menu-group"><Link className="service-menu-group-title" href={group.href} onClick={event => { const menu = event.currentTarget.closest('details'); if (menu) menu.open = false }}>{group.label}</Link>{group.links.map(service => <Link key={service.href} href={service.href} transitionTypes={['nav-forward']} onClick={event => { const menu = event.currentTarget.closest('details'); if (menu) menu.open = false }}>{service.label}</Link>)}</div>)}</div>
-        </details> : <Link data-track-id="site-navigation-link-4" key={link.href} href={link.href} className={link.product ? 'nav-lukas' : undefined} aria-current={pathname === link.href ? 'page' : undefined}>{link.label}</Link>)}
+        {links.map(link => link.services
+          ? <details className={m.menu} key={link.href}
+              onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node)) event.currentTarget.open = false }}
+              onKeyDown={event => { if (event.key === 'Escape') { event.currentTarget.open = false; event.currentTarget.querySelector('summary')?.focus() } }}>
+              <summary>{link.label}<ChevronDown size={14} strokeWidth={2.4} aria-hidden /></summary>
+              <ServicePanel services={services} onNavigate={() => header.current?.querySelector<HTMLDetailsElement>(`.${m.menu}`)?.removeAttribute('open')} />
+            </details>
+          : <Link data-track-id="site-navigation-link-4" key={link.href} href={link.href} className={link.product ? 'nav-lukas' : undefined} aria-current={pathname === link.href ? 'page' : undefined}>{link.label}</Link>)}
       </nav>
       <div className="header-actions">
         {languages()}
@@ -163,26 +172,25 @@ export function SiteNavigation({ lang, copy: t }: {
         <button data-track-id="site-navigation-button-6" ref={toggle} type="button" className="menu-toggle lg-press" data-glass-host="" aria-label={t.menu}
           aria-controls="navigation-dialog" aria-haspopup="dialog" aria-expanded={open} onClick={openMenu} onPointerEnter={warmGlass}><GlassSlot kind="button" live /><MenuGlyph /></button>
       </div>
-      <dialog ref={dialog} id="navigation-dialog" className="navigation-dialog" data-open={open} aria-label={t.menu}
+      <dialog ref={dialog} id="navigation-dialog" className={m.dialog} data-open={open} aria-label={t.menu}
         onClick={event => { const rect = event.currentTarget.getBoundingClientRect(); if (event.target === event.currentTarget && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) closeMenu() }}
         onCancel={e => { e.preventDefault(); closeMenu() }}
         onClose={() => { setOpen(false); unlock() }}>
-        <div className="menu-topbar">
-          <span className="menu-eyebrow">HAREB DIGITAL</span>
-          <button data-track-id="site-navigation-button-8" type="button" className="menu-toggle menu-close" aria-label={t.close} aria-expanded={open} onClick={() => closeMenu()} autoFocus><MenuGlyph /></button>
+        <div className={m.top}>
+          <Wordmark light />
+          <button data-track-id="site-navigation-button-8" type="button" className="menu-toggle" aria-label={t.close} aria-expanded={open} onClick={() => closeMenu()} autoFocus><MenuGlyph /></button>
         </div>
-        <div className="menu-content">
-          <div className="menu-main">
-            <nav id="mobile-navigation" className="mobile-nav" aria-label={t.menu}>
-              {[...links, contact].map((link, i) => (
-                <Link data-track-id="site-navigation-link-9" key={link.href} href={link.href} aria-current={pathname === link.href ? 'page' : undefined} prefetch={false} onClick={() => closeMenu(true)} style={{ '--item': i } as React.CSSProperties}>
-                  <span className={`menu-link-label${'product' in link && link.product ? ' nav-lukas' : ''}`}>{link.label}</span><ArrowUpRight aria-hidden />
-                </Link>
-              ))}
-            </nav>
-            {lang === 'de' && <details className="mobile-service-menu"><summary>Leistungen entdecken<ChevronDown size={15} aria-hidden /></summary><nav aria-label="Leistungsunterseiten">{SERVICE_GROUPS.map(group => <div key={group.href} className="mobile-service-group"><span>{group.label}</span>{group.links.map(service => <Link key={service.href} href={service.href} transitionTypes={['nav-forward']} onClick={() => closeMenu(true)}>{service.label}<ArrowUpRight size={15} aria-hidden /></Link>)}</div>)}</nav></details>}
-            <div className="menu-bottom">{languages(true)}</div>
+        <div className={m.body}>
+        <nav id="mobile-navigation" className={`mobile-nav ${m.main}`} aria-label={t.menu}>
+          <ServiceTiles key={visit} services={services} back={t.back} onNavigate={() => closeMenu(true)} />
+          <div className={m.pagesMain}>
+            {links.filter(link => !link.product && !link.services).map(link => (
+              <Link data-track-id="site-navigation-link-9" key={link.href} href={link.href} aria-current={pathname === link.href ? 'page' : undefined} prefetch={false} onClick={() => closeMenu(true)}>{link.label}<ArrowUpRight size={22} aria-hidden /></Link>
+            ))}
           </div>
+          <Link data-track-id="site-navigation-link-9" className={m.go} href={contact.href} prefetch={false} onClick={() => closeMenu(true)}>{contact.label}<ArrowUpRight size={20} aria-hidden /></Link>
+        </nav>
+        {languages(true)}
         </div>
       </dialog>
     </header>
