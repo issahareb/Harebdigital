@@ -28,9 +28,15 @@
   border-radius: 50%;
   transition: background .25s, border-color .25s, transform .45s var(--ease-morph);
 }
-.home .disclosure-heading button:is(:hover, :focus-visible, [aria-expanded=true]) .disclosure-toggle svg {
+.home .home-together .disclosure-heading button:is(:focus-visible, [aria-expanded=true]) .disclosure-toggle svg {
   background: var(--accent);
   border-color: transparent;
+}
+@media (hover: hover) {
+  .home .home-together .disclosure-heading button:hover .disclosure-toggle svg {
+    background: var(--accent);
+    border-color: transparent;
+  }
 }
 .home-together .together-steps li::before {
   color: var(--ink);

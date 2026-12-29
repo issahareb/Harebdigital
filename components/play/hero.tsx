@@ -11,6 +11,7 @@ import { Robot, type Face, type Mood } from './robot'
 import { Toy } from './toys'
 import { SHIFT } from './shift-copy'
 import { TASKS, giveTask, type TaskId } from './shift-flow'
+import { useJourney } from './journey'
 import s from './hero.module.css'
 
 const COPY = {
@@ -41,7 +42,9 @@ export function PlayHero({ lang, copy: t }: { lang: HdLang; copy: HeroCopy }) {
   const [pokes, setPokes] = useState(0)
   const [still, setStill] = useState(false)
   const [canMove, setCanMove] = useState(false)
+  const [landing, setLanding] = useState(false)
   const head = useRef<HTMLButtonElement>(null)
+  const track = useRef<HTMLDivElement>(null)
   const drag = useRef<Drag | null>(null)
   const timers = useRef<ReturnType<typeof setTimeout>[]>([])
   const later = (fn: () => void, ms: number) => timers.current.push(setTimeout(fn, ms))
@@ -52,6 +55,13 @@ export function PlayHero({ lang, copy: t }: { lang: HdLang; copy: HeroCopy }) {
     preference.addEventListener('change', sync)
     return () => { preference.removeEventListener('change', sync); timers.current.forEach(clearTimeout) }
   }, [])
+
+  // In der Karte angekommen, zwinkert er einmal.
+  const land = useCallback((landed: boolean) => {
+    setLanding(landed)
+    if (landed) later(() => setLanding(false), 1100)
+  }, [])
+  useJourney(track, land)
 
   /* Der Gegenstand fliegt von dort, wo er gerade ist, in den Mund. */
   const feed = useCallback((id: TaskId, toy: HTMLElement) => {
@@ -103,7 +113,7 @@ export function PlayHero({ lang, copy: t }: { lang: HdLang; copy: HeroCopy }) {
     setTimeout(() => delete toy.dataset.dragged, 0)
   }
 
-  const face: Face = eaten ? (chew ? 'delighted' : 'hungry') : pokes ? (pokes % 4 === 3 ? 'puzzled' : 'delighted') : wanted ? 'surprised' : 'happy'
+  const face: Face = eaten ? (chew ? 'delighted' : 'hungry') : pokes ? (pokes % 4 === 3 ? 'puzzled' : 'delighted') : wanted ? 'surprised' : landing ? 'wink' : 'happy'
   const mood: Mood = chew ? 'chewing' : 'idle'
   const says = eaten ? c.take : pokes ? c.poke[(pokes - 1) % c.poke.length] : wanted ? c.want[wanted] : c.hello
   let word = 0
@@ -124,9 +134,15 @@ export function PlayHero({ lang, copy: t }: { lang: HdLang; copy: HeroCopy }) {
 
         <div className={s.counter}>
           <p className={s.bubble} key={says} aria-live="polite">{says}</p>
-          <button type="button" ref={head} className={s.head} aria-label={c.pokeLabel} onClick={() => setPokes(n => n + 1)}>
-            <Robot face={face} mood={mood} />
-          </button>
+          <div ref={track} className={s.track}>
+            <div className={s.stick}>
+              <div className={s.ride}>
+                <button type="button" ref={head} className={s.head} data-landing={landing || undefined} aria-label={c.pokeLabel} onClick={() => setPokes(n => n + 1)}>
+                  <Robot face={face} mood={mood} />
+                </button>
+              </div>
+            </div>
+          </div>
           <span className={s.hand} data-side="left" aria-hidden><i /><i /><i /></span>
           <span className={s.hand} data-side="right" aria-hidden><i /><i /><i /></span>
           <div className={s.toys}>
@@ -142,7 +158,7 @@ export function PlayHero({ lang, copy: t }: { lang: HdLang; copy: HeroCopy }) {
           </div>
         </div>
       </div>
-      <div className={s.edge}>
+      <div className={s.edge} data-counter-edge>
         <span>{c.hint}<span className={s.drag}>{c.drag}</span></span>
         {canMove && <button type="button" className={s.pause} aria-label={still ? t.motionOn : t.motionOff} onClick={() => setStill(!still)}><PlaybackIcon playing={!still} size={14} /></button>}
       </div>

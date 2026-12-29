@@ -72,13 +72,13 @@ export function Robot({ className = '', face = 'neutral', mood = 'idle', gaze = 
             <stop stopColor="#fff" stopOpacity=".2" /><stop offset="1" stopColor="#fff" stopOpacity="0" />
           </linearGradient>
           <linearGradient id={`${id}ear`} x1="0" y1="35" x2="0" y2="53" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#3a4233" /><stop offset="1" stopColor="#171d13" />
+            <stop className="robot-ear" stopColor="#3a4233" /><stop className="robot-ear" offset="1" stopColor="#171d13" />
           </linearGradient>
           <radialGradient id={`${id}glow`}><stop stopColor="var(--robot-accent)" stopOpacity=".45" /><stop offset="1" stopColor="var(--robot-accent)" stopOpacity="0" /></radialGradient>
           <clipPath id={`${id}clip`}><rect x="15" y="27" width="50" height="33" rx="14" /></clipPath>
         </defs>
         <g className="robot-head">
-          <path d="M42 17 46 9" stroke="#171d13" strokeWidth="2.2" strokeLinecap="round" />
+          <path className="robot-antenna" d="M42 17 46 9" stroke="#171d13" strokeWidth="2.2" strokeLinecap="round" />
           <circle className="robot-lamp" cx="47" cy="7.4" r="4" fill="var(--robot-lamp, #ff6a3d)" />
           <circle cx="45.7" cy="6.1" r="1.2" fill="#fff" opacity=".75" />
           <rect x="3.6" y="35" width="8.4" height="18" rx="4.2" fill={paint('ear')} />
