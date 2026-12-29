@@ -1,0 +1,15 @@
+.block { margin-top: clamp(44px, 6vw, 76px); }
+.block h2 { font-size: clamp(26px, 3vw, 40px); }
+.steps { counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 14px; margin: 24px 0 0; padding: 0; list-style: none; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; padding: 20px; border: 1px solid var(--line); border-radius: 22px; background: #fff; font-size: 17px; line-height: 1.55; }
+.steps li::before { content: counter(step); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #cdf24f; color: #17190f; font-weight: 700; }
+.faq { display: grid; gap: 0; margin: 20px 0 0; }
+.faq > div { display: grid; grid-template-columns: minmax(200px, 1fr) 2fr; gap: 10px 32px; padding: 22px 0; border-top: 1px solid var(--line); }
+.faq dt { font-weight: 700; font-size: 18px; line-height: 1.35; }
+.faq dd { margin: 0; font-size: 17px; line-height: 1.6; }
+.contact > p { max-width: 62ch; margin: 14px 0 22px; font-size: 17px; line-height: 1.6; }
+.intro { max-width: 60ch; margin-top: 28px; font-size: clamp(18px, 2vw, 22px); line-height: 1.55; }
+.text { display: grid; gap: 12px; }
+.links a { gap: 8px; }
+.links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 34px; }
+@media (max-width: 640px) { .faq > div { grid-template-columns: 1fr; } }
