@@ -4,7 +4,10 @@ import { VoiceStage } from '../voice-stage'
 import { CapabilityArt } from '../play/capability-art'
 import s from './capabilities.module.css'
 
-const capabilities = ['lukas-social', 'lukas-vertrieb', 'lukas-nachrichten', 'lukas-ablaeufe', 'lukas-website', 'lukas', 'lukas-werbung', 'lukas-recherche', 'lukas-buero', 'lukas-technik', 'lukas-aufgaben', 'lukas-gedaechtnis', 'lukas-freigaben'] as const
+const capabilities = ['lukas-social', 'lukas-vertrieb', 'lukas-nachrichten', 'lukas-video', 'lukas-ablaeufe', 'lukas-website', 'lukas', 'lukas-werbung', 'lukas-recherche', 'lukas-buero', 'lukas-technik', 'lukas-aufgaben', 'lukas-gedaechtnis', 'lukas-freigaben'] as const
+
+/* Karten über die ganze Breite. */
+const wide = new Set<string>(['lukas-video', 'lukas', 'lukas-freigaben'])
 
 type Row = [title: string, summary: string, example: string]
 type Copy = {
@@ -13,6 +16,7 @@ type Copy = {
   more: string
   less: string
   listen: string
+  films: string
   rows: Record<(typeof capabilities)[number], Row>
 }
 
@@ -24,6 +28,7 @@ const copy: Record<HdLang, Copy> = {
     more: 'Beispiel',
     less: 'Schließen',
     listen: 'Hörbeispiele',
+    films: 'Filme von L.U.K.A.S. ansehen',
     rows: {
       'lukas-social': [
         'Social Media',
@@ -39,6 +44,11 @@ const copy: Record<HdLang, Copy> = {
         'Kundenservice',
         'Anfragen aus Website-Chat, WhatsApp und E-Mail mit deinen Unterlagen beantworten.',
         'Eine Kundin fragt, ob die Montage im Preis steckt. L.U.K.A.S. prüft die freigegebene Leistungsbeschreibung. Fehlt darin der Preis, kann er eine Rückfrage für dein Team vorbereiten. Im Website-Chat kann eine zusätzliche Prüfung unbelegte Preisangaben vor der Antwort abfangen.',
+      ],
+      'lukas-video': [
+        'Motion-Videos',
+        'Aus der Adresse einer Website einen Werbefilm machen, vom Skript bis zum Schnitt.',
+        'Du gibst L.U.K.A.S. die Adresse deiner Website. Er liest die Seite, sammelt Angebot, Farben und Bilder, schreibt das Skript, animiert die Szenen und schneidet sie mit Ton zu einem Film. Ein Programm vergleicht Zitate und Zahlen im Film mit deiner Website. Für diese Arbeit nutzt er Claude Opus 5.6 oder GPT-6.3 Astra. Du siehst den Film, bevor er irgendwo erscheint.',
       ],
       'lukas-ablaeufe': [
         'Automatisierungen',
@@ -99,6 +109,7 @@ const copy: Record<HdLang, Copy> = {
     more: 'Example',
     less: 'Close',
     listen: 'Voice samples',
+    films: 'Watch films by L.U.K.A.S.',
     rows: {
       'lukas-social': [
         'Social media',
@@ -114,6 +125,11 @@ const copy: Record<HdLang, Copy> = {
         'Customer service',
         'Use your documents to answer website chats, WhatsApp messages and emails.',
         'A customer asks if installation is included. L.U.K.A.S. checks the service description you shared. If pricing is missing, he can prepare a question for your team. In website chat, an extra check can catch unsupported prices before a reply goes out.',
+      ],
+      'lukas-video': [
+        'Motion videos',
+        'Turn a website address into a promo film, from the script to the final cut.',
+        'You give L.U.K.A.S. the address of your website. He reads the page, collects your offer, colours and pictures, writes the script, animates the scenes and cuts them into a film with sound. A program compares quotes and numbers in the film with your website. He uses Claude Opus 5.6 or GPT-6.3 Astra for this work. You see the film before it appears anywhere.',
       ],
       'lukas-ablaeufe': [
         'Automation',
@@ -174,6 +190,7 @@ const copy: Record<HdLang, Copy> = {
     more: 'Ejemplo',
     less: 'Cerrar',
     listen: 'Escuchar ejemplos',
+    films: 'Ver videos de L.U.K.A.S.',
     rows: {
       'lukas-social': [
         'Redes sociales',
@@ -189,6 +206,11 @@ const copy: Record<HdLang, Copy> = {
         'Atención al cliente',
         'Responder por chat web, WhatsApp y correo con la información de tus documentos.',
         'Una clienta pregunta si el montaje está incluido. L.U.K.A.S. consulta la descripción del servicio y puede preparar una pregunta para tu equipo si falta el precio. En el chat web, una comprobación adicional puede detectar precios sin respaldo antes de responder.',
+      ],
+      'lukas-video': [
+        'Videos animados',
+        'Convertir la dirección de una web en un video publicitario, del guion al montaje.',
+        'Le das a L.U.K.A.S. la dirección de tu web. Lee la página, reúne tu oferta, los colores y las imágenes, escribe el guion, anima las escenas y las monta con sonido. Un programa compara las citas y las cifras del video con tu web. Para este trabajo usa Claude Opus 5.6 o GPT-6.3 Astra. Ves el video antes de que aparezca en ningún sitio.',
       ],
       'lukas-ablaeufe': [
         'Automatizaciones',
@@ -260,7 +282,7 @@ export function Capabilities({ lang }: { lang: HdLang }) {
             <Disclosure
               id={id}
               key={id}
-              className={`${s.card} ${phone || id === 'lukas-freigaben' ? s.wide : ''}`}
+              className={`${s.card} ${wide.has(id) ? s.wide : ''}`}
               title={
                 <>
                   <span className={s.art}><CapabilityArt id={id} /></span>
@@ -274,6 +296,7 @@ export function Capabilities({ lang }: { lang: HdLang }) {
               lazy={phone ? <VoiceStage lang={lang} /> : undefined}
             >
               <p className={s.example}>{example}</p>
+              {id === 'lukas-video' && <p className={s.films}><a className="text-link" href="#lukas-film">{t.films}</a></p>}
             </Disclosure>
           )
         })}

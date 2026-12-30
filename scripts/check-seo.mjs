@@ -200,7 +200,9 @@ assert(!sitemap.includes('<lastmod>'), 'No fabricated lastmod dates')
 const robots = await (await fetch(`${base}/robots.txt`)).text()
 assert(robots.includes(`Sitemap: ${origin}/sitemap.xml`), 'Sitemap declaration')
 assert(!robots.includes('Disallow: /impressum'), 'Legal noindex must be crawlable')
-for (const path of ['/impressum/', '/datenschutz/']) {
+// Hilfe und Datenschutz der iPhone-App: Beide Adressen stehen in der App und im App Store.
+const appPages = languages.flatMap((lang) => ['/lukas-app/', '/lukas-app/datenschutz/'].map((path) => at(lang, path)))
+for (const path of ['/impressum/', '/datenschutz/', ...appPages]) {
   const html = await (await fetch(`${base}${path}`)).text()
   assert(/name="robots" content="noindex, follow"/.test(html), `${path}: noindex`)
 }

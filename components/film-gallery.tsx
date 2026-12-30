@@ -1,9 +1,12 @@
 'use client'
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
+import Link from 'next/link'
 import { Maximize, Pause, Play, Volume2, VolumeX } from 'lucide-react'
-import { FILMS, type FilmId } from '@/lib/films'
+import { FILM_CREDIT, film as filmById, type FilmId } from '@/lib/films'
 import type { HdLang } from '@/lib/hd-texte'
+import { localizedPath } from '@/lib/locale'
+import { TinyFace } from './play/robot'
 import s from './film-gallery.module.css'
 
 const COPY = {
@@ -17,7 +20,8 @@ const clock = (n: number) => `${Math.floor(n / 60)}:${String(Math.round(n % 60))
    geladen wird der Film erst beim Antippen. */
 export function FilmGallery({ lang, order, heading, id }: { lang: HdLang; order: FilmId[]; heading: ReactNode; id: string }) {
   const t = COPY[lang]
-  const films = order.map(key => FILMS[key])
+  const credit = FILM_CREDIT[lang]
+  const films = order.map(filmById)
   const root = useRef<HTMLElement>(null)
   const videos = useRef<(HTMLVideoElement | null)[]>([])
   const bars = useRef<HTMLSpanElement>(null)
@@ -117,12 +121,17 @@ export function FilmGallery({ lang, order, heading, id }: { lang: HdLang; order:
         <div className={s.info}>
           <div className={s.choice} role="group" aria-label={t.choose}>{films.map((item, i) => <button key={item.id} type="button" aria-pressed={i === current} onClick={() => { if (i !== current) choose(i) }}>{item.title[lang]}</button>)}</div>
           <p key={film.id} className={s.about}>{film.text[lang]} <small>{clock(film.seconds)}, {t.spoken[film.spoken]}</small></p>
+          <p className={s.credit}>
+            <svg viewBox="0 0 64 56" aria-hidden><rect x="1" y="3" width="62" height="50" rx="21" fill="#f1f3ea" /><TinyFace x={6} y={10} w={52} face="happy" /></svg>
+            <span>{credit.role}<strong>L.U.K.A.S.</strong><small>{credit.by}</small></span>
+          </p>
           <div className={s.scenes} role="group" aria-label={t.scenes}>
             {film.scenes.map(({ at, label }, i) => (
               <button key={at} type="button" aria-current={scene === i || undefined} aria-label={`${label[lang]}. ${t.from}`} onClick={() => { setScene(i); start(current, at) }}
                 style={{ '--count': count, '--scene': i, '--sheet': near ? `url(${film.sheet})` : 'none' } as CSSProperties}><i aria-hidden /><span>{label[lang]}</span></button>
             ))}
           </div>
+          {film.note && <p className={s.note}>{film.note.text[lang]} <Link href={localizedPath(lang, film.note.href)} data-track-id={`film-note-${film.id}`}>{film.note.link[lang]}</Link></p>}
         </div>
       </div>
     </section>

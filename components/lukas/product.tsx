@@ -12,13 +12,14 @@ import { Benchmarks } from './benchmarks'
 import { Capabilities } from './capabilities'
 import { Robot } from '../play/robot'
 import { MotionFeature } from '../motion-feature'
+import { PhoneScene } from '@/components/lukas-app/phone-scene'
 import { ShiftDemo } from '../play/shift-demo'
 import s from './product.module.css'
 
 const copy = {
   de: {
     title: 'L.U.K.A.S. – KI-Agent für Unternehmen | Hareb Digital',
-    description: 'L.U.K.A.S. übernimmt Vertrieb, Kundenservice, Automatisierungen und Websites. Entdecke 13 Einsatzbereiche und gib ihm in der Demo vier Aufträge.',
+    description: 'L.U.K.A.S. übernimmt Vertrieb, Kundenservice, Automatisierungen und Websites. Entdecke 14 Einsatzbereiche und gib ihm in der Demo vier Aufträge.',
     label: 'KI-Agent von Hareb Digital',
     lead: 'Ein KI-Team für deinen Arbeitsalltag.',
     intro: 'L.U.K.A.S. nimmt Anrufe an, recherchiert für den Vertrieb, automatisiert Abläufe und baut an deiner Website mit. Vom Handwerksbetrieb bis zur Agentur: Er arbeitet überall dort, wo am Computer oder Telefon Routine anfällt.',
@@ -39,7 +40,7 @@ const copy = {
   },
   en: {
     title: 'L.U.K.A.S. – AI agent for businesses | Hareb Digital',
-    description: 'L.U.K.A.S. handles sales research, customer service, automation and websites. Explore 13 use cases and give him four tasks in the demo.',
+    description: 'L.U.K.A.S. handles sales research, customer service, automation and websites. Explore 14 use cases and give him four tasks in the demo.',
     label: 'AI agent by Hareb Digital',
     lead: 'An AI team for everyday work.',
     intro: 'L.U.K.A.S. answers calls, researches sales prospects, automates workflows and helps build your website. From trades to agencies, he works wherever routine piles up at the computer or on the phone.',
@@ -60,7 +61,7 @@ const copy = {
   },
   es: {
     title: 'L.U.K.A.S. – Agente de IA para empresas | Hareb Digital',
-    description: 'L.U.K.A.S. se encarga de ventas, atención al cliente, automatizaciones y webs. Descubre 13 usos y dale cuatro encargos en la demo.',
+    description: 'L.U.K.A.S. se encarga de ventas, atención al cliente, automatizaciones y webs. Descubre 14 usos y dale cuatro encargos en la demo.',
     label: 'Agente de IA de Hareb Digital',
     lead: 'Un equipo de IA para tu día a día.',
     intro: 'L.U.K.A.S. atiende llamadas, busca posibles clientes, automatiza procesos y ayuda a crear tu web. Del taller a la agencia: trabaja donde se acumula la rutina, en el ordenador o al teléfono.',
@@ -122,6 +123,7 @@ export function Product({ lang }: { lang: HdLang }) {
             </div>
           </section>
           <ShiftDemo lang={lang} />
+          <PhoneScene lang={lang} />
           <MotionFeature lang={lang} place="lukas" />
           <Capabilities lang={lang} />
           <Benchmarks lang={lang} />

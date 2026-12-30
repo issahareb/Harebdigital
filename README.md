@@ -48,7 +48,7 @@ Hareb Digital verkauft vier Leistungen, und L.U.K.A.S. führt sie an. Er ist Gas
 
 `components/play/` enthält alles Spielerische. `robot.tsx` zeichnet L.U.K.A.S. als SVG mit Gesichtsausdrücken und Blick zum Zeiger. `hero.tsx` ist das Startbild: Mail, Angebote, Anruf und Foto lassen sich antippen oder mit der Maus zu ihm ziehen und starten dann den passenden Auftrag. `shift-demo.tsx` spielt ihn durch. Die Ablauflogik steht getrennt von den Texten in `shift-flow.ts`, die Texte in `shift-copy.ts`. Jeder Auftrag hält mindestens einmal an und wartet auf eine Entscheidung. Alle Daten sind erfunden, die Demo sendet nichts. Solange sie nicht im Bild ist, steht sie still.
 
-L.U.K.A.S. ist auf der ganzen Website vielseitig beschrieben: 13 Einsatzbereiche in `components/lukas/capabilities.tsx`, darunter Automatisierungen und Arbeiten an Websites. Ein neuer Bereich braucht Texte in drei Sprachen, eine Zeichnung in `capability-art.tsx` und eine Farbe in `capabilities.module.css`.
+L.U.K.A.S. ist auf der ganzen Website vielseitig beschrieben: 14 Einsatzbereiche in `components/lukas/capabilities.tsx`, darunter Motion-Videos, Automatisierungen und Arbeiten an Websites. Ein neuer Bereich braucht Texte in drei Sprachen, eine Zeichnung in `capability-art.tsx` und eine Farbe in `capabilities.module.css`.
 
 Die Grafiken der Leistungen und Einsatzgebiete sind gezeichnete SVGs (`service-art.tsx`, `capability-art.tsx`), es werden dafür keine Bilder geladen. Unterseiten bekommen über `components/page-head.tsx` einen farbigen Kopf mit derselben Bildwelt.
 
