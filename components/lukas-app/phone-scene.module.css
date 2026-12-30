@@ -1,0 +1,137 @@
+/* L.U.K.A.S. tippt auf seinem iPhone, das große daneben ist deins.
+   --pt ist ein Punkt des echten Bildschirms (402 × 874), damit alle Maße aus der App stammen. */
+.scene { --out: cubic-bezier(.16, 1, .3, 1); position: relative; background: #8fd3ff; color: var(--ink); overflow: clip; }
+.inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2vw; width: min(1560px, 100% - clamp(40px, 7vw, 120px)); min-height: min(960px, 100svh - 60px); margin-inline: auto; padding-top: clamp(40px, 5vw, 76px); }
+.copy { padding-bottom: clamp(40px, 6vw, 96px); }
+.copy h2 { font-size: clamp(44px, 5.5vw, 92px); line-height: .94; text-wrap: balance; }
+.lead { max-width: 34ch; margin-top: clamp(18px, 2vw, 30px); font-size: clamp(17px, 1.35vw, 21px); font-weight: 500; line-height: 1.5; text-wrap: pretty; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; }
+.actions :global(.text-link) { min-height: 54px; gap: 8px; font-size: 17px; font-weight: 700; }
+.status { display: inline-flex; align-items: center; min-height: 54px; padding: 0 26px; border-radius: 40px; background: var(--ink); color: var(--accent); font-size: 17px; font-weight: 750; }
+.needs { max-width: 44ch; margin-top: 22px; font-size: 15px; font-weight: 500; line-height: 1.5; }
+
+.stage { display: flex; align-items: flex-end; align-self: stretch; }
+
+/* L.U.K.A.S. */
+.lukas { --w: clamp(300px, min(33vw, 56svh), 560px); --p: calc(var(--w) * .4); position: relative; align-self: flex-end; width: var(--w); margin-right: calc(var(--w) * -.06); padding-bottom: calc(var(--p) * 1.34); }
+.robot { position: relative; transform-origin: 46% 92%; transition: transform .55s var(--out); }
+.robot :global(.robot-look) { transition-duration: .3s; }
+/* Sein Bildschirm leuchtet ihm ins Gesicht. */
+.robot::after { content: ''; position: absolute; left: 24%; right: 34%; top: 69%; height: 14%; background: radial-gradient(60% 100% at 50% 100%, #d9f2ff70, transparent); opacity: 0; transition: opacity .4s; pointer-events: none; }
+.lukas:is([data-act='type'], [data-act='read'], [data-act='joy']) .robot::after { opacity: 1; }
+.lukas[data-act='type'] .robot { --gaze-x: -.55; --gaze-y: 1.75; transform: translateY(1.5%) rotate(-3deg); }
+.lukas[data-act='read'] .robot { --gaze-x: -.7; --gaze-y: 1.5; transform: rotate(-4deg); }
+.lukas[data-act='look'] .robot { --gaze-x: 0; --gaze-y: -.1; transform: translateY(-1.5%) rotate(1deg); }
+.lukas[data-act='across'] .robot { --gaze-x: 1.15; --gaze-y: .1; transform: translateY(-1%) rotate(3deg); }
+.lukas[data-act='think'] .robot { --gaze-x: -.8; --gaze-y: -1.3; transform: translateY(-1%) rotate(4deg); }
+.lukas[data-act='joy'] .robot { --gaze-x: -.2; --gaze-y: .3; transform: translateY(-3%) rotate(-1deg); }
+.lukas[data-act='photo'] .robot { --gaze-x: -.2; --gaze-y: -.1; transform: translateY(-1%) rotate(-7deg); }
+.lukas[data-act='rest'] .robot { --gaze-x: .2; --gaze-y: 0; }
+
+/* Sein iPhone von hinten, der untere Teil verschwindet hinter der Kante. */
+.his { position: absolute; left: 20%; bottom: calc(var(--p) * -.44); width: var(--p); height: calc(var(--p) * 2.06); transform: rotate(-7deg); transform-origin: 50% 80%; transition: transform .6s var(--out); }
+.lukas:is([data-act='look'], [data-act='across'], [data-act='think']) .his { transform: translateY(5%) rotate(-11deg); }
+.lukas[data-act='joy'] .his { transform: translateY(2%) rotate(-5deg); }
+.lukas[data-act='photo'] .his { transform: translate(-9%, -19%) rotate(-14deg); }
+.lukas[data-act='rest'] .his { transform: translateY(15%) rotate(-9deg); }
+.back { position: absolute; inset: 0; border-radius: calc(var(--p) * .17); background: linear-gradient(118deg, #ff9d78, #ff6a3d 34%, #e9542a 78%, #c9431d); box-shadow: inset 0 0 0 calc(var(--p) * .014) #ffb99e, inset 0 0 0 calc(var(--p) * .028) #c5451f, 0 calc(var(--p) * .1) calc(var(--p) * .16) #12304a45; }
+.back::after { content: ''; position: absolute; inset: 41% 10% 9%; border-radius: calc(var(--p) * .1); background: #ffffff1c; }
+.camera { position: absolute; inset: 3.4% 5.5% auto; height: 27%; border-radius: calc(var(--p) * .14); background: linear-gradient(135deg, #ff8f66, #f2602f); box-shadow: inset 0 0 0 calc(var(--p) * .008) #ffc2aa, 0 calc(var(--p) * .012) calc(var(--p) * .03) #7a240a66; }
+.camera i, .camera b { position: absolute; border-radius: 50%; }
+.camera i { width: 25%; aspect-ratio: 1; background: radial-gradient(circle at 36% 32%, #9fb7d1 0 7%, #2b3a4c 20%, #0a0e13 58%); box-shadow: 0 0 0 calc(var(--p) * .013) #b5401b, 0 0 0 calc(var(--p) * .021) #ff9d78; }
+.camera i:nth-child(1) { left: 7%; top: 9%; }
+.camera i:nth-child(2) { left: 7%; bottom: 9%; }
+.camera i:nth-child(3) { left: 36%; top: 32%; }
+.camera b { right: 9%; top: 15%; width: 10%; aspect-ratio: 1; background: #fff6dd; box-shadow: 0 0 0 calc(var(--p) * .008) #b5401b; }
+.flash { position: absolute; left: 88%; top: 7%; width: 340%; aspect-ratio: 1; margin: -170% 0 0 -170%; border-radius: 50%; background: radial-gradient(#fff 6%, #ffffffb0 20%, transparent 64%); opacity: 0; pointer-events: none; }
+.hand { position: absolute; top: 40%; display: flex; flex-direction: column; gap: 3.5%; width: 31%; height: 37%; }
+.hand[data-side='left'] { left: -15%; }
+.hand[data-side='right'] { right: -15%; align-items: flex-end; }
+.hand i { flex: 1; width: 100%; border-radius: 99px; background: linear-gradient(#fff, #eef0e7 45%, #c3cab4); box-shadow: 0 calc(var(--p) * .018) calc(var(--p) * .03) #5a1c0a59; }
+.hand i:nth-child(2) { width: 112%; }
+.hand i:nth-child(4) { width: 86%; }
+
+/* Dein iPhone */
+.phone { --pt: calc(clamp(268px, min(23vw, 37svh), 366px) / 402); --shape: calc(62 * var(--pt)); position: relative; z-index: 1; flex: none; width: calc(402 * var(--pt)); height: calc(874 * var(--pt)); margin: 0 calc(18 * var(--pt)) clamp(40px, 5vw, 76px); border-radius: var(--shape); background: #0c0e0b; box-shadow: 0 0 0 calc(9 * var(--pt)) #0c0e0b, 0 0 0 calc(11 * var(--pt)) #6f7a80, 0 0 0 calc(15 * var(--pt)) #2f363a, 0 calc(46 * var(--pt)) calc(70 * var(--pt)) #0f33505c; }
+.phone::before, .phone::after { content: ''; position: absolute; z-index: -1; width: calc(6 * var(--pt)); border-radius: 3px; background: #3a4247; }
+.phone::before { left: calc(-18.5 * var(--pt)); top: 21%; height: 7.5%; box-shadow: 0 calc(80 * var(--pt)) #3a4247; }
+.phone::after { right: calc(-18.5 * var(--pt)); top: 26%; height: 11%; }
+.screen { position: relative; display: flex; flex-direction: column; height: 100%; border-radius: inherit; background: #fefefc; color: #1d1e1b; overflow: hidden; font-size: calc(17 * var(--pt)); line-height: 1.32; letter-spacing: -.01em; }
+.bar { position: relative; z-index: 3; flex: none; display: flex; align-items: center; justify-content: space-between; height: calc(62 * var(--pt)); padding: calc(10 * var(--pt)) calc(34 * var(--pt)) 0 calc(56 * var(--pt)); }
+.bar svg { width: calc(76 * var(--pt)); }
+.island { position: absolute; left: 50%; top: calc(14 * var(--pt)); width: calc(122 * var(--pt)); height: calc(36 * var(--pt)); translate: -50% 0; border-radius: 40px; background: #000; }
+.title { position: relative; z-index: 3; flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: calc(10 * var(--pt)); padding: calc(3 * var(--pt)) calc(16 * var(--pt)) calc(10 * var(--pt)); }
+.title b { overflow: hidden; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.title i { display: grid; place-items: center; width: calc(44 * var(--pt)); aspect-ratio: 1; border-radius: 50%; background: #fff; color: #4f642b; box-shadow: 0 calc(3 * var(--pt)) calc(14 * var(--pt)) #1d1e1b1c; }
+.title svg { width: calc(21 * var(--pt)); height: auto; }
+.list { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: calc(16 * var(--pt)); padding: calc(12 * var(--pt)) calc(18 * var(--pt)) calc(176 * var(--pt)); overflow: hidden; mask: linear-gradient(transparent, #000 calc(14 * var(--pt))); }
+.list > * { flex: none; }
+.you { align-self: flex-end; max-width: 82%; padding: calc(10 * var(--pt)) calc(16 * var(--pt)); border-radius: calc(22 * var(--pt)); background: #eff9d3; }
+.said { max-width: 96%; margin: 0; min-height: 1.32em; }
+.photo { display: block; width: calc(206 * var(--pt)); margin: calc(-2 * var(--pt)) calc(-8 * var(--pt)) calc(8 * var(--pt)); border-radius: calc(15 * var(--pt)); }
+.card { display: grid; gap: calc(4 * var(--pt)); padding: calc(18 * var(--pt)); border: 1px solid #e3e4db; border-radius: calc(26 * var(--pt)); background: #fff; box-shadow: 0 calc(8 * var(--pt)) calc(24 * var(--pt)) #1d1e1b12; }
+.card > span { color: #575950; font-size: calc(15 * var(--pt)); }
+.card > div { display: grid; gap: calc(8 * var(--pt)); margin-top: calc(12 * var(--pt)); text-align: center; font-weight: 650; }
+.card strong, .card u { position: relative; padding: calc(11 * var(--pt)); border-radius: 40px; font-weight: inherit; text-decoration: none; }
+.card strong { background: #d2f36f; transition: scale .2s, background-color .2s; }
+.card u { border: 1px solid #e3e4db; }
+.card[data-state='tap'] strong { scale: .96; background: #bfe354; }
+.card[data-state='tap'] strong::after { content: ''; position: absolute; left: 62%; top: 50%; width: calc(46 * var(--pt)); aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; background: #1d1e1b38; }
+.card em { display: flex; align-items: center; gap: calc(7 * var(--pt)); margin-top: calc(9 * var(--pt)); color: #4f642b; font-style: normal; font-weight: 700; }
+.card em svg { width: calc(19 * var(--pt)); height: auto; stroke-width: 3; }
+.dots { display: flex; gap: calc(5 * var(--pt)); padding: calc(8 * var(--pt)) 0; }
+.dots i { width: calc(8 * var(--pt)); aspect-ratio: 1; border-radius: 50%; background: #a9c46a; }
+.dock { position: absolute; z-index: 2; inset: auto 0 0; display: grid; gap: calc(9 * var(--pt)); padding: calc(46 * var(--pt)) calc(12 * var(--pt)) calc(26 * var(--pt)); background: linear-gradient(transparent, #fefefcf2 30%, #e6f6b8); }
+.field, .tabs { border-radius: calc(29 * var(--pt)); background: linear-gradient(#f6fce4e6, #eff9d3e6); box-shadow: inset 0 0 0 1px #fff, 0 calc(6 * var(--pt)) calc(20 * var(--pt)) #4f642b24; }
+.field { display: flex; align-items: center; gap: calc(12 * var(--pt)); padding: calc(7 * var(--pt)); padding-left: calc(18 * var(--pt)); color: #a3a698; }
+.field svg { width: calc(22 * var(--pt)); height: auto; color: #1d1e1b; }
+.field span { flex: 1; }
+.field i { display: grid; place-items: center; width: calc(40 * var(--pt)); aspect-ratio: 1; border-radius: 50%; background: #dcf394; }
+.field i svg { color: #8c9b63; }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); padding: calc(5 * var(--pt)); font-size: calc(11 * var(--pt)); font-weight: 650; text-align: center; }
+.tabs span { display: grid; justify-items: center; gap: calc(2 * var(--pt)); padding: calc(6 * var(--pt)) 0 calc(7 * var(--pt)); border-radius: calc(25 * var(--pt)); }
+.tabs [data-on] { background: #d2f36f; }
+.tabs svg { width: calc(22 * var(--pt)); height: auto; }
+.tabs [data-on] svg { fill: currentColor; }
+
+.foot { position: absolute; z-index: 3; left: max(3.5vw, (100% - 1560px) / 2, 20px); bottom: 14px; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; }
+.foot button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #ffffff80; color: var(--ink); }
+.foot button:hover { background: #fff; }
+.scene :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Getippt wird in Schüben. Die Daumen sind auf der anderen Seite, von hier nickt das Gerät und die Finger gehen mit. */
+  .lukas[data-act='type'] .back { animation: nod 2.3s linear infinite; }
+  .lukas[data-act='type'] .hand[data-side='left'] { animation: tap 1.7s linear .1s infinite; }
+  .lukas[data-act='type'] .hand[data-side='right'] { animation: tap 1.3s linear infinite; }
+  .lukas[data-act='read'] .robot :global(.robot-look) { animation: read 1.5s ease-in-out infinite; }
+  .lukas[data-act='photo'] .flash { animation: flash .6s .75s var(--out); }
+  .you, .card { animation: come .45s var(--out); }
+  .dots i { animation: dot 1s infinite alternate ease-in-out; }
+  .dots i:nth-child(2) { animation-delay: .2s; }
+  .dots i:nth-child(3) { animation-delay: .4s; }
+}
+.scene[data-stopped] * { animation-play-state: paused !important; }
+@keyframes nod { 0%, 9%, 17%, 24%, 38%, 58%, 66%, 73%, 100% { transform: none; } 5%, 20% { transform: rotate(-.9deg) translateY(.8%); } 13%, 62% { transform: rotate(1deg) translateY(.6%); } 31%, 69% { transform: rotate(-.5deg) translateY(1%); } }
+@keyframes tap { 0%, 8%, 18%, 30%, 52%, 100% { transform: none; } 4%, 24% { transform: translateY(-4%); } 13%, 57% { transform: translateY(3.5%); } }
+@keyframes read { 0%, 12% { transform: translate(-5px, 3px); } 60% { transform: translate(0, 3.5px); } 72%, 100% { transform: translate(-5px, 4.5px); } }
+@keyframes flash { from { transform: scale(.3); } 16% { opacity: 1; } to { opacity: 0; transform: scale(1.1); } }
+@keyframes come { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+@keyframes dot { from { opacity: .35; } to { transform: translateY(-3px); } }
+
+@media (max-width: 1000px) {
+  .inner { grid-template-columns: minmax(0, 1fr); gap: 0; width: calc(100% - 40px); min-height: 0; padding-top: 52px; }
+  .copy { padding-bottom: 30px; }
+  .copy h2 { font-size: clamp(42px, 12.5vw, 92px); }
+  .stage { justify-content: center; }
+  .foot { position: static; margin: 18px 0 0 -8px; }
+}
+/* Am Telefon steht L.U.K.A.S. hinter deinem iPhone, und das ragt aus der Kante. */
+@media (max-width: 700px) {
+  .stage { flex-direction: column; align-items: center; }
+  .lukas { --w: min(72vw, 300px); align-self: center; margin: 0; padding-bottom: calc(var(--p) * 1.02); }
+  .his { bottom: calc(var(--p) * -.76); }
+  .phone { --pt: calc(min(76vw, 310px) / 402); height: calc(600 * var(--pt)); margin-bottom: 0; border-radius: var(--shape) var(--shape) 0 0; }
+  .list { padding-bottom: calc(70 * var(--pt)); }
+  .dock { display: none; }
+}

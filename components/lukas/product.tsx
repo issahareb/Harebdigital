@@ -12,6 +12,7 @@ import { Benchmarks } from './benchmarks'
 import { Capabilities } from './capabilities'
 import { Robot } from '../play/robot'
 import { MotionFeature } from '../motion-feature'
+import { PhoneScene } from '@/components/lukas-app/phone-scene'
 import { ShiftDemo } from '../play/shift-demo'
 import s from './product.module.css'
 
@@ -122,6 +123,7 @@ export function Product({ lang }: { lang: HdLang }) {
             </div>
           </section>
           <ShiftDemo lang={lang} />
+          <PhoneScene lang={lang} />
           <MotionFeature lang={lang} place="lukas" />
           <Capabilities lang={lang} />
           <Benchmarks lang={lang} />
