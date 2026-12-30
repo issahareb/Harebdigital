@@ -98,7 +98,7 @@ export function ShiftDemo({ lang, home = false }: { lang: HdLang; home?: boolean
   const mood = !poke && node?.type === 'work' ? node.mood ?? 'idle' : 'idle'
 
   return (
-    <section id="demo" ref={section} className={s.shift} data-home={home || undefined} data-task={run?.task ?? 'none'} aria-labelledby="demo-heading">
+    <section id="demo" data-lukas ref={section} className={s.shift} data-home={home || undefined} data-task={run?.task ?? 'none'} aria-labelledby="demo-heading">
       <div className={s.inner}>
         <header className={s.head}>
           <h2 id="demo-heading">{t.title}</h2>

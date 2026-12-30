@@ -82,7 +82,7 @@ export function PhoneScene({ lang }: { lang: HdLang }) {
   const TABS = [MessageCircle, Inbox, SlidersHorizontal]
 
   return (
-    <section ref={ref} id="iphone" className={s.scene} aria-labelledby="iphone-title" data-stopped={stopped || undefined}>
+    <section ref={ref} id="iphone" data-lukas className={s.scene} aria-labelledby="iphone-title" data-stopped={stopped || undefined}>
       <div className={s.inner}>
         <div className={s.copy}>
           <h2 id="iphone-title">L.U.K.A.S.<br />{t.title}</h2>

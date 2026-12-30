@@ -20,7 +20,7 @@
   overflow: clip;
 }
 .card:global(#lukas-social) { grid-column: span 5; }
-.card:global(#lukas-vertrieb) { --tone: #c9f158; }
+.card:global(#lukas-vertrieb) { --tone: var(--ice); }
 .card:global(#lukas-nachrichten) { --tone: #ff8a62; grid-column: span 3; }
 .card:global(#lukas-video) { --tone: #ffd34f; }
 .card:global(#lukas-ablaeufe) { --tone: #8fd3ff; grid-column: span 6; }
@@ -30,7 +30,7 @@
 .card:global(#lukas-recherche) { --tone: #8fd3ff; grid-column: span 5; }
 .card:global(#lukas-buero) { --tone: #b8ecc9; }
 .card:global(#lukas-technik) { --tone: #12180f; --drawer: #f7f9f1; --drawer-text: #12180f; grid-column: span 5; color: #f7f9f1; }
-.card:global(#lukas-aufgaben) { --tone: #c9f158; }
+.card:global(#lukas-aufgaben) { --tone: var(--ice); }
 .card:global(#lukas-gedaechtnis) { --tone: #ffd34f; grid-column: span 3; }
 .card:global(#lukas-freigaben) { --tone: #ffb59a; }
 

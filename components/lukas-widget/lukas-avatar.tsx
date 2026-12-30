@@ -15,7 +15,7 @@ const faces = {
 } satisfies Record<string, { eyes: [number, number]; brows: string; mouth: string }>;
 type Expression = keyof typeof faces;
 
-/** Live vector character: a tiny lime-eyed robot, never a video or GIF. */
+/** Live vector character: a tiny robot with ice blue eyes, never a video or GIF. */
 export function LukasAvatar({ className = "", mood = "idle", expression = "neutral" }: { className?: string; mood?: LukasMood; expression?: Expression }) {
   const face = faces[expression];
   return (

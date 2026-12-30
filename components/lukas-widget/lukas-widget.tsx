@@ -130,7 +130,7 @@ export function LukasWidget({ lang }: { lang: HdLang }) {
   }
 
   return (
-    <div data-track-ignore>
+    <div data-track-ignore data-lukas>
       <div className={styles.flight} data-chat-flight="">
         <button type="button" ref={launcher} className={styles.launcher} aria-label={copy.open}
           aria-haspopup="dialog" aria-controls="lukas-chat" aria-expanded={open}

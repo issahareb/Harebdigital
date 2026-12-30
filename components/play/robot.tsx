@@ -123,9 +123,9 @@ export function TinyFace({ x, y, w = 60, face = 'neutral', className }: { x: num
       <rect width="50" height="33" rx="14" fill="#12180f" />
       <g transform="translate(-15 -27)" data-face-parts>
         {f.eyes.map((height, i) => face === 'delighted'
-          ? <path key={i} transform={`translate(${i ? 51 : 29} 40)`} d="M-6.2 3.4Q0-7.4 6.2 3.4" fill="none" stroke="#c9f158" strokeWidth="3.6" strokeLinecap="round" />
-          : <rect key={i} x={i ? 46.3 : 24.3} y={40 - 6.2 * height} width="9.4" height={12.4 * height} rx={Math.min(4.7, 6.2 * height)} fill="#c9f158" />)}
-        <g stroke="#c9f158" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" fill="#c9f158">
+          ? <path key={i} transform={`translate(${i ? 51 : 29} 40)`} d="M-6.2 3.4Q0-7.4 6.2 3.4" fill="none" stroke="#a9c4ff" strokeWidth="3.6" strokeLinecap="round" />
+          : <rect key={i} x={i ? 46.3 : 24.3} y={40 - 6.2 * height} width="9.4" height={12.4 * height} rx={Math.min(4.7, 6.2 * height)} fill="#a9c4ff" />)}
+        <g stroke="#a9c4ff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" fill="#a9c4ff">
           {f.brows && <path d={f.brows} fill="none" />}
           <path d={f.mouth} transform="translate(-1 0)" />
         </g>

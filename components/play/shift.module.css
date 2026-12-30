@@ -80,7 +80,7 @@
 .doc em svg { width: 17px; }
 .doc li[data-gap] { background: #ffe0d4; font-weight: 700; animation: wobble .5s .1s; }
 .doc li[data-gap] em { color: #a52c08; }
-.doc ul[data-scan]::after { content: ''; position: absolute; inset: 0 0 auto; height: 46px; border-radius: 12px; background: #c9f158a6; mix-blend-mode: multiply; animation: scan 2.4s var(--ease-morph) both; }
+.doc ul[data-scan]::after { content: ''; position: absolute; inset: 0 0 auto; height: 46px; border-radius: 12px; background: #a9c4ffa6; mix-blend-mode: multiply; animation: scan 2.4s var(--ease-morph) both; }
 
 .offers { width: 100%; max-width: 700px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .offer:first-child { rotate: -1.4deg; }

@@ -2,7 +2,7 @@
   --primary: var(--ink);
   --secondary: #52564c;
   --rule: var(--line);
-  --highlight: #455e22;
+  --highlight: #3a5bc7;
   --active: var(--accent);
   --figure: 23%;
   --gap: clamp(18px, 2vw, 36px);
@@ -25,8 +25,8 @@
   height: 9px;
   margin-left: 4px;
   border-radius: 50%;
-  background: #597429;
-  box-shadow: 0 0 0 4px #c9f1588c;
+  background: #4a6bd6;
+  box-shadow: 0 0 0 4px #a9c4ff8c;
 }
 .intro h2 {
   margin-top: 16px;
@@ -227,7 +227,7 @@
   max-width: 17ch;
 }
 .panel {
-  --bright: #d9f590;
+  --bright: #c6d8ff;
   --contrast: #f7f8eb;
   --soft: #c5cfc8;
   --faint: #e1f3eb26;
