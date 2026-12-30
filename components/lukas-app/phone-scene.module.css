@@ -29,14 +29,14 @@
 .lukas[data-act='rest'] .robot { --gaze-x: .2; --gaze-y: 0; }
 
 /* Sein iPhone von hinten, der untere Teil verschwindet hinter der Kante. */
-.his { position: absolute; left: 20%; bottom: calc(var(--p) * -.44); width: var(--p); height: calc(var(--p) * 2.06); transform: rotate(-7deg); transform-origin: 50% 80%; transition: transform .6s var(--out); }
+.his { position: absolute; left: 20%; bottom: calc(var(--p) * -.74); width: var(--p); height: calc(var(--p) * 2.36); transform: rotate(-7deg); transform-origin: 50% 70%; transition: transform .6s var(--out); }
 .lukas:is([data-act='look'], [data-act='across'], [data-act='think']) .his { transform: translateY(5%) rotate(-11deg); }
 .lukas[data-act='joy'] .his { transform: translateY(2%) rotate(-5deg); }
-.lukas[data-act='photo'] .his { transform: translate(-9%, -19%) rotate(-14deg); }
+.lukas[data-act='photo'] .his { transform: translate(-9%, -16.5%) rotate(-14deg); }
 .lukas[data-act='rest'] .his { transform: translateY(15%) rotate(-9deg); }
 .back { position: absolute; inset: 0; border-radius: calc(var(--p) * .17); background: linear-gradient(118deg, #ff9d78, #ff6a3d 34%, #e9542a 78%, #c9431d); box-shadow: inset 0 0 0 calc(var(--p) * .014) #ffb99e, inset 0 0 0 calc(var(--p) * .028) #c5451f, 0 calc(var(--p) * .1) calc(var(--p) * .16) #12304a45; }
-.back::after { content: ''; position: absolute; inset: 41% 10% 9%; border-radius: calc(var(--p) * .1); background: #ffffff1c; }
-.camera { position: absolute; inset: 3.4% 5.5% auto; height: 27%; border-radius: calc(var(--p) * .14); background: linear-gradient(135deg, #ff8f66, #f2602f); box-shadow: inset 0 0 0 calc(var(--p) * .008) #ffc2aa, 0 calc(var(--p) * .012) calc(var(--p) * .03) #7a240a66; }
+.back::after { content: ''; position: absolute; inset: 36% 10% 8%; border-radius: calc(var(--p) * .1); background: #ffffff1c; }
+.camera { position: absolute; inset: 3% 5.5% auto; height: 23.6%; border-radius: calc(var(--p) * .14); background: linear-gradient(135deg, #ff8f66, #f2602f); box-shadow: inset 0 0 0 calc(var(--p) * .008) #ffc2aa, 0 calc(var(--p) * .012) calc(var(--p) * .03) #7a240a66; }
 .camera i, .camera b { position: absolute; border-radius: 50%; }
 .camera i { width: 25%; aspect-ratio: 1; background: radial-gradient(circle at 36% 32%, #9fb7d1 0 7%, #2b3a4c 20%, #0a0e13 58%); box-shadow: 0 0 0 calc(var(--p) * .013) #b5401b, 0 0 0 calc(var(--p) * .021) #ff9d78; }
 .camera i:nth-child(1) { left: 7%; top: 9%; }
@@ -44,7 +44,7 @@
 .camera i:nth-child(3) { left: 36%; top: 32%; }
 .camera b { right: 9%; top: 15%; width: 10%; aspect-ratio: 1; background: #fff6dd; box-shadow: 0 0 0 calc(var(--p) * .008) #b5401b; }
 .flash { position: absolute; left: 88%; top: 7%; width: 340%; aspect-ratio: 1; margin: -170% 0 0 -170%; border-radius: 50%; background: radial-gradient(#fff 6%, #ffffffb0 20%, transparent 64%); opacity: 0; pointer-events: none; }
-.hand { position: absolute; top: 40%; display: flex; flex-direction: column; gap: 3.5%; width: 31%; height: 37%; }
+.hand { position: absolute; top: 35%; display: flex; flex-direction: column; gap: 3.5%; width: 31%; height: 32.3%; }
 .hand[data-side='left'] { left: -15%; }
 .hand[data-side='right'] { right: -15%; align-items: flex-end; }
 .hand i { flex: 1; width: 100%; border-radius: 99px; background: linear-gradient(#fff, #eef0e7 45%, #c3cab4); box-shadow: 0 calc(var(--p) * .018) calc(var(--p) * .03) #5a1c0a59; }
@@ -130,7 +130,7 @@
 @media (max-width: 700px) {
   .stage { flex-direction: column; align-items: center; }
   .lukas { --w: min(72vw, 300px); align-self: center; margin: 0; padding-bottom: calc(var(--p) * 1.02); }
-  .his { bottom: calc(var(--p) * -.76); }
+  .his { bottom: calc(var(--p) * -1.06); }
   .phone { --pt: calc(min(76vw, 310px) / 402); height: calc(600 * var(--pt)); margin-bottom: 0; border-radius: var(--shape) var(--shape) 0 0; }
   .list { padding-bottom: calc(70 * var(--pt)); }
   .dock { display: none; }
