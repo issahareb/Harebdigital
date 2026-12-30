@@ -94,8 +94,8 @@ export function ShopPicture({ label, sign }: { label: string; sign: string }) {
     <path d="M0 156h320v44H0Z" fill="#d9dfcc" /><path d="M0 156h320v7H0Z" fill="#c0c8ae" />
     <rect x="72" y="42" width="176" height="116" rx="5" fill="#fff4dc" />
     <rect x="86" y="96" width="82" height="50" rx="4" fill="#25402f" /><path d="M86 130 128 96h18l-52 50h-8Z" fill="#fff" opacity=".18" />
-    <rect x="184" y="90" width="46" height="68" rx="4" fill="#12180f" /><circle cx="221" cy="126" r="3" fill="#c9f158" />
-    <rect x="98" y="50" width="124" height="18" rx="6" fill="#12180f" /><text x="160" y="63.500" textAnchor="middle" fontSize="13" fontWeight="800" fill="#c9f158" fontFamily="inherit">{sign}</text>
+    <rect x="184" y="90" width="46" height="68" rx="4" fill="#12180f" /><circle cx="221" cy="126" r="3" fill="var(--accent)" />
+    <rect x="98" y="50" width="124" height="18" rx="6" fill="#12180f" /><text x="160" y="63.500" textAnchor="middle" fontSize="13" fontWeight="800" fill="var(--accent)" fontFamily="inherit">{sign}</text>
     <path d="M66 72h188l8 22H58Z" fill="#ff6fa8" /><path d="M93 72h27l-4 22H86ZM147 72h26l1 22h-28ZM200 72h27l7 22h-30Z" fill="#fff" />
     <path d="M58 94h204c0 13-26 13-29 0-3 13-26 13-29 0-3 13-27 13-30 0-3 13-26 13-29 0-3 13-26 13-29 0-3 13-26 13-29 0-3 13-29 13-29 0Z" fill="#e24e87" />
     <path d="M36 158v-22M44 158v-28M28 158v-16" stroke="#3f9b5a" strokeWidth="4" strokeLinecap="round" /><circle cx="36" cy="132" r="8" fill="#ff6a3d" /><circle cx="46" cy="126" r="8" fill="#ffd34f" /><circle cx="26" cy="138" r="7" fill="#fff" />

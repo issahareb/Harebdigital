@@ -1,4 +1,4 @@
-.robot { --robot-accent: #c9f158; display: block; position: relative; }
+.robot { --robot-accent: #a9c4ff; display: block; position: relative; }
 .robot svg { display: block; width: 100%; height: 100%; overflow: visible; transition: transform .5s var(--ease-morph); transform: rotate(calc(var(--gaze-x, 0) * 3deg)); }
 .robot-look, .robot-shine { transition: transform .24s cubic-bezier(.2, .8, .2, 1); }
 .robot-look { transform: translate(calc(var(--gaze-x, 0) * 5px), calc(var(--gaze-y, 0) * 2.6px)); }

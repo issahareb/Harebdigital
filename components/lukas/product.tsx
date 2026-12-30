@@ -94,7 +94,7 @@ export function Product({ lang }: { lang: HdLang }) {
     <>
       <SiteHeader lang={lang} />
       <PageTransition>
-        <main id="main" className={s.page}>
+        <main id="main" className={s.page} data-lukas>
           <section className={s.hero} data-lime-hero aria-labelledby="product-name">
             <div className={s.intro}>
               <p className={s.label}>{t.label}</p>

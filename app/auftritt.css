@@ -13,7 +13,10 @@
   --lilac: #a694ff;
   --butter: #ffd34f;
   --pink: #ff9cc4;
+  --ice: #a9c4ff;
 }
+/* Eisblau gehört L.U.K.A.S., Lime der Agentur. Wo es um ihn geht, wechselt der ganze Akzent. */
+[data-lukas], body:has(main[data-lukas]) { --accent: var(--ice); --hd-accent: #3a5bc7; }
 /* Die Schrift hat das Format von L.U.K.A.S.' Visier: breit, rund, fest.
    Eine Regel für alle Überschriften ersetzt die alten Einzelwerte. */
 :is(h1, h2, h3, h4) { font-family: var(--font-display) !important; font-stretch: 88%; font-weight: 780 !important; letter-spacing: -.018em !important; }
@@ -198,7 +201,7 @@ details[open] > summary:not(:has(svg, [aria-hidden]))::after { background-size: 
 .service-page .service-buying-questions details p { margin: 0; padding-bottom: 24px; font-size: 17px; line-height: 1.6; color: inherit; }
 
 
-.service-page .service-lukas { display: grid; grid-template-columns: clamp(84px, 11vw, 150px) 1fr auto; align-items: center; gap: clamp(16px, 2.4vw, 36px); margin-top: 18px; padding: clamp(16px, 2vw, 28px) clamp(18px, 2.6vw, 40px); border-radius: clamp(26px, 3vw, 44px); background: var(--accent); color: var(--ink); font-size: clamp(15px, 1.2vw, 18px); line-height: 1.4; }
+.service-page .service-lukas { display: grid; grid-template-columns: clamp(84px, 11vw, 150px) 1fr auto; align-items: center; gap: clamp(16px, 2.4vw, 36px); margin-top: 18px; padding: clamp(16px, 2vw, 28px) clamp(18px, 2.6vw, 40px); border-radius: clamp(26px, 3vw, 44px); background: var(--ice); color: var(--ink); font-size: clamp(15px, 1.2vw, 18px); line-height: 1.4; }
 .service-page .service-lukas b { display: block; margin-bottom: 4px; font: 780 clamp(22px, 2.6vw, 38px)/1.05 var(--font-display); font-stretch: 88%; }
 .service-page .service-lukas > svg { transition: transform .3s var(--ease-morph); }
 @media (hover: hover) { .service-page .service-lukas:hover > svg { transform: translate(4px, -4px); } }

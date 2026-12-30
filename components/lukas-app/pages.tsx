@@ -28,7 +28,7 @@ export function AppHelp({ lang }: { lang: HdLang }) {
   const t = LUKAS_APP[lang].help
   return (
     <HdUnterseite lang={lang} motiv>
-      <PageHead tone="#cdf24f" art={<Robot face="happy" />}>
+      <PageHead tone="var(--ice)" art={<Robot face="happy" />}>
         <h1>{t.h1}</h1>
         <p>{t.lead}</p>
       </PageHead>
