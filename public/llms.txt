@@ -12,12 +12,13 @@
 - [Lukas im Unternehmen](https://hareb.digital/lukas/unternehmen/) mit Rollen, Dokumentrechten und einer fiktiven Kundenanfrage.
 - [Selbst hosten](https://hareb.digital/lukas/selbst-hosten/) und [iPhone-App](https://hareb.digital/lukas/iphone/).
 - [OpenClaw und L.U.K.A.S.](https://hareb.digital/lukas/openclaw-alternative/) und [Hermes Agent und L.U.K.A.S.](https://hareb.digital/lukas/hermes-agent-vergleich/).
-- [Benchmarks und Testfall](https://hareb.digital/lukas/benchmarks/) und [Dokumentation](https://hareb.digital/lukas/dokumentation/).
+- [Claw-SWE-Bench auf Deutsch](https://hareb.digital/lukas/benchmarks/) und [in English](https://hareb.digital/en/lukas/benchmarks/). Eigenmessung mit DeepSeek V4.1 Flash. 270/350 ursprünglich, 277/350 nach Nachprüfung unveränderter Patches. Separater adaptiver Lauf mit 278/350 vor und 289/350 nach 16 Wiederholungen.
+- [Dokumentation](https://hareb.digital/lukas/dokumentation/).
 - [Funktionen und Beispiele](https://hareb.digital/lukas/#funktionen) aus Vertrieb, Telefonie, Kundenservice, Recherche, Softwareentwicklung und weiteren Einsatzbereichen.
 - [Betrieb und Freigaben](https://hareb.digital/lukas/#fragen) für L.U.K.A.S. Personal auf dem eigenen Server, mit lokalem Modell oder externem Anbieter.
 - [Quellcode und Einrichtung](https://github.com/issahareb/Lukas_autonom) unter AGPL-3.0.
 - [Interaktive Demo](https://hareb.digital/lukas/#demo): vier Aufträge als Simulation mit fiktiven Daten.
-- [Vier eigene Tests](https://hareb.digital/lukas/#benchmarks) mit Messmethode, Grenzen und Originalberichten. Eine unabhängige Bestätigung steht noch aus.
+- [Eigene Tests](https://hareb.digital/lukas/#benchmarks) mit Messmethode, Grenzen und Originalberichten. Eine unabhängige Bestätigung steht noch aus.
 - [Pilotprojekt besprechen](https://hareb.digital/kontakt/?leistung=lukas-pilot)
 - [Technische Zusammenarbeit](https://hareb.digital/kontakt/?leistung=technologie)
 - [L.U.K.A.S. in English](https://hareb.digital/en/lukas/)

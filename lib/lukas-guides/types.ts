@@ -8,7 +8,12 @@ export type Guide = {
     description: string
     h1: string
     intro: string
-    sections: { heading: string; text: string }[]
-    table?: { columns: string[]; rows: string[][] }
+    article?: {
+      modified: string
+      version: string
+      sources: { href: string; label: string }[]
+    }
+    sections: { heading: string; text: string; id?: string; refs?: number[] }[]
+    table?: { caption?: string; columns: string[]; rows: string[][] }
   }>
 }

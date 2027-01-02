@@ -1,3 +1,5 @@
+import { Fragment } from 'react'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowDownToLine, ArrowLeft, ArrowUpRight, ArrowRight } from 'lucide-react'
@@ -40,11 +42,18 @@ export function getGuide(topic: string) {
   return match
 }
 
-export function guideMetadata(lang: HdLang, guide: Guide) {
+export function guideMetadata(lang: HdLang, guide: Guide): Metadata {
   const author = developer(lang)
-  const { title, description } = guide.content[lang]
+  const { title, description, article } = guide.content[lang]
+  const base = pageMetadata(lang, guidePath(guide.slug), title, description)
   return {
-    ...pageMetadata(lang, guidePath(guide.slug), title, description),
+    ...base,
+    ...(article && {
+      openGraph: {
+        ...base.openGraph, type: 'article' as const, authors: [author.url],
+        modifiedTime: article.modified, section: 'Benchmarks',
+      },
+    }),
     authors: [{ name: author.name, url: author.url }],
     creator: author.name,
     publisher: 'Hareb Digital',
@@ -79,8 +88,10 @@ function paragraph(text: string) {
 }
 
 export function GuidePage({ lang, guide }: { lang: HdLang; guide: Guide }) {
-  const { slug, sources } = guide
+  const { slug } = guide
   const t = guide.content[lang]
+  const { article } = t
+  const sources = article?.sources ?? guide.sources
   const u = ui[lang]
   const author = developer(lang)
   const root = localizedPath(lang, '/lukas/')
@@ -92,10 +103,17 @@ export function GuidePage({ lang, guide }: { lang: HdLang; guide: Guide }) {
   const isPhone = slug === 'iphone'
   const contact = localizedPath(lang, '/kontakt/')
   const related = guide.related.map(getGuide)
+  const date = article && new Intl.DateTimeFormat(lang === 'de' ? 'de-DE' : 'en-GB', {
+    dateStyle: 'long', timeZone: 'UTC',
+  }).format(new Date(article.modified))
+  const cite = article && (lang === 'de' ? 'Zitiervorschlag' : 'Suggested citation')
+  const sourceLabel = lang === 'de' ? 'Quelle' : 'Source'
+  const Container = article ? 'article' : Fragment
   return <>
     <SiteHeader lang={lang} />
     <PageTransition>
       <main id="main" className={s.article} data-lukas>
+        <Container>
         <header className={s.mast} data-lime-hero>
           <div className="wrap">
             <div className={s.crumb}>
@@ -104,8 +122,13 @@ export function GuidePage({ lang, guide }: { lang: HdLang; guide: Guide }) {
             </div>
             <h1>{t.h1}</h1>
             <p className={s.intro}>{t.intro}</p>
-            <p className={s.credit}>L.U.K.A.S. · {u.by} <a rel="author" href={author.url}>{author.name}</a> · <Link href={localizedPath(lang)}>Hareb Digital</Link></p>
+            {article ? <p className={s.credit}>
+              {lang === 'de' ? 'Von' : 'By'} <a rel="author" href={author.url}>{author.name}</a> · <Link href={localizedPath(lang)}>Hareb Digital</Link>
+              {' · '}{lang === 'de' ? 'Stand' : 'Updated'} <time dateTime={article.modified}>{date}</time>
+            </p> : <p className={s.credit}>L.U.K.A.S. · {u.by} <a rel="author" href={author.url}>{author.name}</a> · <Link href={localizedPath(lang)}>Hareb Digital</Link></p>}
             <div className={s.actions}>
+              {article && <a href="#results">{lang === 'de' ? 'Zur Ergebnistabelle' : 'View results'}</a>}
+              {article && <a href="#cite">{cite}</a>}
               {isBench ? (
                 <a className="button button-dark" download href={`/lukas/vergleich-${lang}.txt`}>{u.download} · TXT <ArrowDownToLine size={18} aria-hidden /></a>
               ) : isTeam ? (
@@ -121,9 +144,9 @@ export function GuidePage({ lang, guide }: { lang: HdLang; guide: Guide }) {
           </div>
         </header>
         <div className={`wrap ${s.body}`}>
-          {t.table && <div className={s.comparison}>
+          {t.table && <div id={article ? "results" : undefined} className={s.comparison}>
             <table role="table">
-              <caption>{u.table}</caption>
+              <caption>{t.table.caption ?? u.table}</caption>
               <thead role="rowgroup"><tr role="row">{t.table.columns.map(col => <th key={col} role="columnheader" scope="col">{col}</th>)}</tr></thead>
               <tbody role="rowgroup">{t.table.rows.map(([heading, ...cells]) => (
                 <tr key={heading} role="row">
@@ -136,17 +159,32 @@ export function GuidePage({ lang, guide }: { lang: HdLang; guide: Guide }) {
               ))}</tbody>
             </table>
           </div>}
-          {t.sections.map(({ heading, text }) => (
-            <section key={heading} className={s.row}>
+          {t.sections.map(({ id, heading, text, refs }) => (
+            <section key={heading} id={id} className={s.row}>
               <h2>{heading}</h2>
-              <p>{paragraph(text)}</p>
+              <p>{paragraph(text)}{refs?.map(n => (
+                <a className={s.note} key={n} href={`#ref-${n}`}
+                  aria-label={`${sourceLabel} ${n} · ${sources[n - 1].label}`}> [{n}]</a>
+              ))}</p>
             </section>
           ))}
+          {article && <section id="cite" className={s.row}>
+            <h2>{cite}</h2>
+            <div>
+              <p>{lang === 'de'
+                ? '„Im eigenen Claw-SWE-Bench-Lauf vom 19. Dezember 2026 löste L.U.K.A.S. mit DeepSeek V4.1 Flash bei der Erstwertung 270 von 350 Aufgaben (77,1 %).“'
+                : '“In Hareb Digital’s Claw-SWE-Bench run on 19 December 2026, L.U.K.A.S. with DeepSeek V4.1 Flash solved 270 of 350 tasks on first grading (77.1%).”'}</p>
+              <p className={s.credit}>Hareb, Issa ({date}). <cite>{t.h1}</cite> Hareb Digital. {url}
+                <br />{lang === 'de' ? 'Datenstand' : 'Data revision'} <a className={s.note} href={sources[0].href}>{article.version}</a>
+                <br />{lang === 'de' ? 'KI unterstützte die Auswertung und Übersetzung.' : 'AI assisted with the analysis and translation.'}
+              </p>
+            </div>
+          </section>}
           <section className={s.row}>
             <h2>{u.sources}</h2>
             <ul className={s.refs}>
-              {sources.map(({ label, href }) => <li key={href}>
-                <a href={href}>{label} <ArrowUpRight size={17} aria-hidden /></a>
+              {sources.map(({ label, href }, i) => <li id={article ? `ref-${i + 1}` : undefined} key={href}>
+                <a href={href}>{article ? <span>[{i + 1}] {label}</span> : label} <ArrowUpRight size={17} aria-hidden /></a>
               </li>)}
             </ul>
           </section>
@@ -155,6 +193,7 @@ export function GuidePage({ lang, guide }: { lang: HdLang; guide: Guide }) {
             <GuideLinks lang={lang} entries={related} />
           </nav>
         </div>
+        </Container>
       </main>
       <SiteFooter lang={lang} compact />
     </PageTransition>
@@ -165,10 +204,22 @@ export function GuidePage({ lang, guide }: { lang: HdLang; guide: Guide }) {
           '@type': 'WebPage', '@id': url + '#webpage', url, name: t.title, headline: t.h1,
           description: t.description, inLanguage: lang, about: { '@id': SOFTWARE_ID },
           author: { '@id': PERSON_ID }, publisher: { '@id': ORGANIZATION_ID },
+          ...(article && { mainEntity: { '@id': url + '#article' } }),
           isPartOf: { '@id': product + '#webpage', '@type': 'WebPage', name: 'L.U.K.A.S.', url: product },
           citation: sources.map(source => source.href),
           relatedLink: related.map(item => DOMAIN + localizedPath(lang, guidePath(item.slug))),
         },
+        ...(article ? [{
+          '@type': 'Article', '@id': url + '#article', url, headline: t.h1,
+          description: t.description, abstract: t.intro, inLanguage: lang, articleSection: 'Benchmarks',
+          dateModified: article.modified, mainEntityOfPage: { '@id': url + '#webpage' },
+          author: { '@id': PERSON_ID }, publisher: { '@id': ORGANIZATION_ID },
+          about: { '@id': SOFTWARE_ID }, citation: sources.map(source => source.href),
+          image: DOMAIN + '/studio/impulse/og-impulse.jpg',
+          hasPart: t.sections.filter(section => section.id).map(({ id, heading }) => ({
+            '@type': 'WebPageElement', '@id': url + '#' + id, name: heading,
+          })),
+        }] : []),
         {
           '@type': 'SoftwareApplication', '@id': SOFTWARE_ID, name: 'L.U.K.A.S.', alternateName: 'Lukas',
           url: product, creator: { '@id': PERSON_ID }, publisher: { '@id': ORGANIZATION_ID },

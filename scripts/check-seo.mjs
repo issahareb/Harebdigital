@@ -110,6 +110,25 @@ for (const lang of languages) {
       assert.equal(web.publisher['@id'], 'https://issahareb.me/#hareb-digital', route)
       assert(web.citation.length >= 2 && web.citation.every(url => html.includes(url.replaceAll('&', '&amp;'))), route)
       for (const code of languages) assert(html.includes('href="' + at(code, path) + '"'), route)
+      if (path === '/lukas/benchmarks/' && lang !== 'es') {
+        const article = graph.find(node => node['@id'] === origin + route + '#article')
+        assert.equal(article?.['@type'], 'Article', route)
+        assert.equal(web.mainEntity['@id'], article['@id'], route)
+        assert.equal(article.mainEntityOfPage['@id'], web['@id'], route)
+        assert.equal(article.inLanguage, lang, route)
+        assert.deepEqual(article.author, web.author, route)
+        assert.deepEqual(article.publisher, web.publisher, route)
+        assert.deepEqual(article.about, web.about, route)
+        assert.deepEqual(article.citation, web.citation, route)
+        assert.equal(meta.find(m => m.name === 'og:type')?.content, 'article', route)
+        for (const id of ['initial', 'reviewed', 'technical', 'adaptive', 'cite']) {
+          assert(html.includes('id="' + id + '"'), route + '#' + id)
+        }
+        for (const [i, href] of article.citation.entries()) {
+          assert(html.includes('href="#ref-' + (i + 1) + '"'), route)
+          assert(html.includes('href="' + href + '"'), route)
+        }
+      }
       if (path === '/lukas/benchmarks/') assert(html.includes(`href="/lukas/vergleich-${lang}.txt"`), route)
     }
     if (path === '/' || path === '/lukas/') {

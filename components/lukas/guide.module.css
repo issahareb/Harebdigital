@@ -40,3 +40,26 @@
   .cellLabel { display: block; font-weight: 750; margin-bottom: 4px; }
   .mast h1 { font-size: clamp(34px, 8.5vw, 56px); }
 }
+
+.refs li:target { background: var(--accent); color: var(--ink); }
+.note { display: inline-block; font-size: .82em; font-weight: 700; text-align: center; min-width: 32px; min-height: 32px; padding: 5px 4px; text-decoration: underline; text-underline-offset: .15em; white-space: nowrap; }
+.comparison[id] td:nth-child(2), .comparison[id] td:nth-child(3) { font-variant-numeric: tabular-nums; }
+
+.article article .refs a { max-width: 100%; }
+.article article .refs a span { min-width: 0; }
+.article article .credit time { white-space: nowrap; }
+.comparison[id] thead th:nth-child(2), .comparison[id] thead th:nth-child(3) { width: 16%; }
+@media (max-width: 760px) {
+  .article article .actions { gap: 8px 18px; }
+  .article article .actions :global(.button) { padding-inline: 8px; }
+  .comparison[id] tbody { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .comparison[id] tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .comparison[id] tbody th, .comparison[id] td:last-child { grid-column: 1 / -1; }
+  .comparison[id] td:nth-child(2), .comparison[id] td:nth-child(3) {
+    font-size: clamp(20px, 5.6vw, 26px);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .comparison[id] .cellLabel { font-size: 15px; }
+  .article article .note { min-width: 44px; min-height: 44px; padding: 10px 6px; }
+}
