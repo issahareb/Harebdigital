@@ -4,7 +4,7 @@ import { film as filmById, FILM_CREDIT, type FilmId } from '@/lib/films'
 import type { HdLang } from '@/lib/hd-texte'
 import { DOMAIN } from '@/lib/marke'
 import { FilmGallery } from './film-gallery'
-import { JsonLd, ORGANIZATION_ID } from './studio-schema'
+import { JsonLd, ORGANIZATION_ID, SOFTWARE_ID } from './studio-schema'
 
 const PLACES = {
   motion: {
@@ -37,6 +37,7 @@ export function MotionFeature({ lang, place = 'motion' }: { lang: HdLang; place?
     </>} />
     <JsonLd data={{ '@context': 'https://schema.org', '@graph': spot.order.map(filmById).map(film => ({
       '@type': 'VideoObject', '@id': `${DOMAIN}${film.src}#video`, name: film.title[lang], description: film.text[lang], thumbnailUrl: `${DOMAIN}${film.poster}`, contentUrl: `${DOMAIN}${film.src}`,
+      about: { '@id': SOFTWARE_ID },
       uploadDate: `${film.uploaded}T08:00:00+01:00`, duration: `PT${film.seconds}S`, inLanguage: film.spoken, creditText: FILM_CREDIT[lang].line, publisher: { '@id': ORGANIZATION_ID },
     })) }} />
   </>

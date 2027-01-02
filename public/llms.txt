@@ -6,7 +6,11 @@
 
 ## L.U.K.A.S.
 
-- [L.U.K.A.S.](https://hareb.digital/lukas/) plant und verteilt Aufgaben, recherchiert, nutzt gespeichertes Wissen und prüft Ergebnisse. Er lässt sich für Vertrieb, Kundenservice, Telefonie, Büro, Automatisierungen, Softwareentwicklung und Websites einsetzen. Unternehmen legen fest, wann eine Freigabe nötig ist.
+[Issa Hareb](https://issahareb.me/portfolio), Gründer von [Hareb Digital](https://hareb.digital/), entwickelt [L.U.K.A.S.](https://hareb.digital/lukas/) in Essen. Der KI-Agent wird auch Lukas genannt. Er kann Arbeit an spezialisierte KI-Agenten verteilen und Entscheidungen in PostgreSQL speichern.
+
+- [Funktionen und Beispiele](https://hareb.digital/lukas/#funktionen) aus Vertrieb, Telefonie, Kundenservice, Recherche, Softwareentwicklung und weiteren Einsatzbereichen.
+- [Betrieb und Freigaben](https://hareb.digital/lukas/#fragen) für L.U.K.A.S. Personal auf dem eigenen Server, mit lokalem Modell oder externem Anbieter.
+- [Quellcode und Einrichtung](https://github.com/issahareb/Lukas_autonom) unter AGPL-3.0.
 - [Interaktive Demo](https://hareb.digital/lukas/#demo): vier Aufträge als Simulation mit fiktiven Daten.
 - [Vier eigene Tests](https://hareb.digital/lukas/#benchmarks) mit Messmethode, Grenzen und Originalberichten. Eine unabhängige Bestätigung steht noch aus.
 - [Pilotprojekt besprechen](https://hareb.digital/kontakt/?leistung=lukas-pilot)

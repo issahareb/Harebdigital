@@ -1,6 +1,6 @@
 import { DOMAIN } from '@/lib/marke'
 import { localizedPath } from '@/lib/locale'
-import { developer, JsonLd } from '../studio-schema'
+import { developer, JsonLd, SOFTWARE_ID } from '../studio-schema'
 import { ArrowUpRight, Clock3, Plus } from 'lucide-react'
 import s from './benchmarks.module.css'
 
@@ -359,7 +359,7 @@ export function Benchmarks({ lang }: { lang: 'de' | 'en' | 'es' }) {
     name: evidence[lang].headline,
     inLanguage: lang,
     author,
-    about: { '@type': 'SoftwareApplication', '@id': 'https://hareb.digital/lukas/#software', name: 'L.U.K.A.S.' },
+    about: { '@type': 'SoftwareApplication', '@id': SOFTWARE_ID, name: 'L.U.K.A.S.' },
     citation: [...reports, ...tests.map(test => reportUrl(lang, test))],
   }
 

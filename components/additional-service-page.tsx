@@ -36,7 +36,7 @@ export function AdditionalServicePage({service:s}: {service:Service}) {
     <nav className="breadcrumbs" aria-label="Brotkrumennavigation"><Link data-track-id="additional-service-page-link-1" href="/" transitionTypes={['nav-back']}>Startseite</Link><span>/</span><Link data-track-id="additional-service-page-link-2" href="/#leistungen" transitionTypes={['nav-back']}>Leistungen</Link><span>/</span><span aria-current="page">{s.title}</span></nav>
     <PageHead {...HEADS[s.slug]}><div className="service-intro">
       <span className="eyebrow">Hareb Digital · Leistungen</span>
-      <ViewTransition name={`service--leistungen-${s.slug.replace(/[^a-z]+/g, '-')}-`} share="text-morph" default="none"><h1 className="mt-5">{s.title.replace('fonassistenz', 'fon\u00adassistenz')}</h1></ViewTransition>
+      <ViewTransition name={`service--leistungen-${s.slug.replace(/[^a-z]+/g, '-')}-`} share="text-morph" default="none"><h1 className="mt-5">{s.title.replace('fonassistent', 'fon\u00adassistent')}</h1></ViewTransition>
       <p className="service-detail-lead">{s.lead}</p>
       <Link data-track-id="service-intro-enquire" className="button button-dark" href={`/kontakt/?leistung=${s.slug}`}>
         Projekt anfragen <InlineArrow size={18} aria-hidden />
@@ -50,7 +50,7 @@ export function AdditionalServicePage({service:s}: {service:Service}) {
     {s.slug === 'ki-telefonie' && <>
       <MotionFeature lang="de" place="telefon" />
       <VoiceOffer lang="de" />
-      <Link className="service-lukas" href="/lukas/" data-track-id="phone-lukas"><Robot face="happy" gaze={false} /><span><b>Was L.U.K.A.S. noch kann</b>Mails beantworten, Angebote vergleichen, Termine eintragen</span><InlineArrow size={26} aria-hidden /></Link>
+      <Link className="service-lukas" href="/lukas/" data-track-id="phone-lukas"><Robot face="happy" gaze={false} /><span><b>L.U.K.A.S. als KI-Agent für dein Team</b>Anrufe annehmen, Mails vorbereiten und Angebote vergleichen</span><InlineArrow size={26} aria-hidden /></Link>
     </>}
     <section className="service-buying-questions" aria-label="Fragen zur Zusammenarbeit"><h2>Vor dem Projektstart</h2>{SERVICE_QUESTIONS[s.slug]?.map(item => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>
     <LocalServices currentPath={`/leistungen/${s.slug}/`} />
