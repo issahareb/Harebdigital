@@ -2,7 +2,7 @@ import type { Guide } from './types'
 
 export default {
   slug: 'hermes-agent-vergleich',
-  related: ['autonomer-ki-assistent', 'benchmarks', 'openclaw-alternative'],
+  related: ['agentenvergleich', 'autonomer-ki-assistent', 'benchmarks', 'openclaw-alternative'],
   sources: [
     { href: 'https://hermesagent.com/docs/user-guide/features/skills', label: 'Hermes Agent · Skills' },
     { href: 'https://hermesagent.com/docs/user-guide/features/memory', label: 'Hermes Agent · Memory' },

@@ -2,7 +2,7 @@ import type { Guide } from './types'
 
 export default {
   slug: 'unternehmen',
-  related: ['autonomer-ki-assistent', 'benchmarks', 'dokumentation'],
+  related: ['ki-telefonassistent-handwerk', 'autonomer-ki-assistent', 'benchmarks', 'dokumentation'],
   sources: [
     { href: 'https://lukas-enterprise-demo-production.up.railway.app/demo', label: 'Nordlicht Studio · Hotel Fjord' },
     { href: 'https://github.com/issahareb/Lukas_autonom/blob/main/services/enterprise/README.en.md', label: 'GitHub · Enterprise' },

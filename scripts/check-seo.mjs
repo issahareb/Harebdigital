@@ -2,10 +2,16 @@
 import assert from 'node:assert/strict'
 const base = process.env.SEO_BASE_URL || 'http://localhost:3000'
 const origin = 'https://hareb.digital'
+const examples = {
+  '/lukas/ki-telefonassistent-handwerk/': ['examples/phone-approval', '11:30', 'Telnyx'],
+  '/lukas/email-freigabe/': ['examples/phone-approval', 'pending', 'denied', 'used'],
+  '/lukas/n8n/': ['examples/n8n', '04-quote-comparison.json', 'budgetCents'],
+  '/lukas/agentenvergleich/': ['docs/benchmarks/assistant-comparison', 'Agent Zero', '120'],
+}
 const guidePaths = [
   'autonomer-ki-assistent', 'unternehmen', 'selbst-hosten', 'iphone',
   'openclaw-alternative', 'hermes-agent-vergleich', 'benchmarks', 'dokumentation',
-].map(slug => `/lukas/${slug}/`)
+].map(slug => `/lukas/${slug}/`).concat(Object.keys(examples))
 const paths = [
   ...guidePaths,
   '/',
@@ -110,6 +116,13 @@ for (const lang of languages) {
       assert.equal(web.publisher['@id'], 'https://issahareb.me/#hareb-digital', route)
       assert(web.citation.length >= 2 && web.citation.every(url => html.includes(url.replaceAll('&', '&amp;'))), route)
       for (const code of languages) assert(html.includes('href="' + at(code, path) + '"'), route)
+      if (examples[path]) {
+        const [directory, ...markers] = examples[path]
+        const source = web.citation.find(url => url.endsWith('/' + directory))
+        assert.match(source ?? '', /^https:\/\/github\.com\/issahareb\/Lukas_autonom\/tree\/[a-f0-9]{40}\//, route)
+        assert(html.includes('href="' + source + '"'), route)
+        for (const marker of markers) assert(html.includes(marker), route + ' ' + marker)
+      }
       if (path === '/lukas/benchmarks/' && lang !== 'es') {
         const article = graph.find(node => node['@id'] === origin + route + '#article')
         assert.equal(article?.['@type'], 'Article', route)

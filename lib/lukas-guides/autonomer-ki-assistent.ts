@@ -2,7 +2,7 @@ import type { Guide } from './types'
 
 export default {
   slug: 'autonomer-ki-assistent',
-  related: ['unternehmen', 'selbst-hosten', 'openclaw-alternative'],
+  related: ['email-freigabe', 'unternehmen', 'selbst-hosten', 'openclaw-alternative'],
   sources: [
     { href: 'https://github.com/issahareb/Lukas_autonom#what-it-can-do', label: 'GitHub · L.U.K.A.S.' },
     { href: 'https://github.com/issahareb/Lukas_autonom#try-a-checkout', label: 'GitHub · Checkout' },

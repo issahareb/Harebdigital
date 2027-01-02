@@ -249,7 +249,7 @@ function Comparison({ lang, author }: { lang: keyof typeof evidence; author: { n
           {lang !== 'es' && <a className={s.directory} href={localizedPath(lang, guidePath('benchmarks'))}>
             {lang === 'de' ? 'Warum 270, 277 und 289 Lösungen?' : 'Why 270, 277 and 289 passes?'}
             <ArrowUpRight size={16} aria-hidden />
-          </a>
+          </a>}
           <p className={s.credit}>
             {copy[lang].credit}{' '}
             <a href={author.url} rel="author">{author.name}</a>

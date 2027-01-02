@@ -10,6 +10,10 @@
 
 - [Autonomer KI-Assistent](https://hareb.digital/lukas/autonomer-ki-assistent/) mit persistentem Gedächtnis und Freigaben.
 - [Lukas im Unternehmen](https://hareb.digital/lukas/unternehmen/) mit Rollen, Dokumentrechten und einer fiktiven Kundenanfrage.
+- [KI-Telefonassistent fürs Handwerk](https://hareb.digital/lukas/ki-telefonassistent-handwerk/) mit einem Beispiel für eine geänderte Rückrufzeit.
+- [E-Mails mit Freigabe](https://hareb.digital/lukas/email-freigabe/) mit Prüfkriterien für einen lokalen Testpostausgang.
+- [Fünf n8n-Vorlagen](https://hareb.digital/lukas/n8n/) mit fiktiven Anfragen, Angeboten und einem Tagesplan.
+- [L.U.K.A.S., OpenClaw, Hermes Agent und Agent Zero](https://hareb.digital/lukas/agentenvergleich/) mit einem gemeinsamen Testplan. Ergebnisse stehen aus.
 - [Selbst hosten](https://hareb.digital/lukas/selbst-hosten/) und [iPhone-App](https://hareb.digital/lukas/iphone/).
 - [OpenClaw und L.U.K.A.S.](https://hareb.digital/lukas/openclaw-alternative/) und [Hermes Agent und L.U.K.A.S.](https://hareb.digital/lukas/hermes-agent-vergleich/).
 - [Claw-SWE-Bench auf Deutsch](https://hareb.digital/lukas/benchmarks/) und [in English](https://hareb.digital/en/lukas/benchmarks/). Eigenmessung mit DeepSeek V4.1 Flash. 270/350 ursprünglich, 277/350 nach Nachprüfung unveränderter Patches. Separater adaptiver Lauf mit 278/350 vor und 289/350 nach 16 Wiederholungen.

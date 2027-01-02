@@ -7,7 +7,14 @@ import openclaw from './openclaw-alternative'
 import hermes from './hermes-agent-vergleich'
 import benchmarks from './benchmarks'
 import docs from './dokumentation'
+import callbacks from './ki-telefonassistent-handwerk'
+import email from './email-freigabe'
+import workflows from './n8n'
+import comparison from './agentenvergleich'
 
-export const guides: Guide[] = [assistant, teams, hosting, iphone, openclaw, hermes, benchmarks, docs]
+export const guides: Guide[] = [
+  assistant, teams, callbacks, email, workflows, hosting, iphone,
+  openclaw, hermes, comparison, benchmarks, docs,
+]
 export const guidePath = (slug: string) => `/lukas/${slug}/`
 export const guideParams = () => guides.map(({ slug }) => ({ topic: slug }))

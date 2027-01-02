@@ -22,7 +22,7 @@ npm run check:lukas
 npm run pruefen
 ```
 
-`SEO_BASE_URL` kann für `check:seo` einen anderen Testserver setzen. Der Test prüft die tatsächlich ausgelieferte HTML-Ausgabe der 48 mehrsprachigen Seiten (16 Adressen in drei Sprachen): Status, Sprache, genau eine H1, individuelle Titel, Beschreibungen, Canonicals, wechselseitige hreflang-Links, Open Graph, sichtbare FAQ-Inhalte und JSON-LD. Auf den acht ausschließlich deutschen Seiten (`germanOnlyPaths` im Test) prüft er zusätzlich Status, Sprache, Canonical und die Sprachschalter: EN und ES führen auf vorhandene Startseiten. Sitemap, Robots, interne Links, Fehlerseiten und Asset-Caching werden ebenfalls geprüft.
+`SEO_BASE_URL` kann für `check:seo` einen anderen Testserver setzen. Der Test prüft die tatsächlich ausgelieferte HTML-Ausgabe der 60 mehrsprachigen Seiten (20 Adressen in drei Sprachen): Status, Sprache, genau eine H1, individuelle Titel, Beschreibungen, Canonicals, wechselseitige hreflang-Links, Open Graph, sichtbare FAQ-Inhalte und JSON-LD. Auf den acht ausschließlich deutschen Seiten (`germanOnlyPaths` im Test) prüft er zusätzlich Status, Sprache, Canonical und die Sprachschalter: EN und ES führen auf vorhandene Startseiten. Sitemap, Robots, interne Links, Fehlerseiten und Asset-Caching werden ebenfalls geprüft.
 
 ## Adressen und Sprachen
 
@@ -34,7 +34,7 @@ npm run pruefen
 
 `app/(de)` und `app/[lang]` haben eigene Root-Layouts mit korrektem HTML-Sprachattribut. Die Adresse legt die Sprache fest; Cookies, Geolocation und Accept-Language ändern den Seiteninhalt nicht. Alte deutsche Leistungsadressen bleiben erhalten. Impressum und Datenschutz bleiben deutsch und tragen `noindex, follow`; sie sind crawlbar, damit dieses Signal gelesen werden kann.
 
-Die Sitemap enthält die 48 mehrsprachigen und die acht ausschließlich deutschen Seiten. Eine neue deutsche Seite braucht einen Eintrag in `app/sitemap.ts`, in `germanOnlyPaths` und mindestens einen Link von einer bestehenden Seite. Kein künstliches `lastmod` bei jedem Build. `public/llms.txt` ist eine zusätzliche Navigationshilfe, kein Ranking-Signal und keine AEO-Garantie.
+Die Sitemap enthält die 60 mehrsprachigen und die acht ausschließlich deutschen Seiten. Eine neue deutsche Seite braucht einen Eintrag in `app/sitemap.ts`, in `germanOnlyPaths` und mindestens einen Link von einer bestehenden Seite. Kein künstliches `lastmod` bei jedem Build. `public/llms.txt` ist eine zusätzliche Navigationshilfe, kein Ranking-Signal und keine AEO-Garantie.
 
 ## Auffindbarkeit in Essen
 
@@ -48,7 +48,7 @@ Hareb Digital verkauft vier Leistungen, und L.U.K.A.S. führt sie an. Er ist Gas
 
 `components/play/` enthält alles Spielerische. `robot.tsx` zeichnet L.U.K.A.S. als SVG mit Gesichtsausdrücken und Blick zum Zeiger. `hero.tsx` ist das Startbild: Mail, Angebote, Anruf und Foto lassen sich antippen oder mit der Maus zu ihm ziehen und starten dann den passenden Auftrag. `shift-demo.tsx` spielt ihn durch. Die Ablauflogik steht getrennt von den Texten in `shift-flow.ts`, die Texte in `shift-copy.ts`. Jeder Auftrag hält mindestens einmal an und wartet auf eine Entscheidung. Alle Daten sind erfunden, die Demo sendet nichts. Solange sie nicht im Bild ist, steht sie still.
 
-Die acht Ratgeber in `lib/lukas-guides/` haben je eine deutsche, englische und spanische Fassung. Die statischen Routen und die Sitemap verwenden dieselbe Themenliste. Die drei Dateien `public/lukas/vergleich-*.txt` enthalten synthetische Aufgaben und Auswertungsbögen. Bei Änderungen alle drei Fassungen und die erwarteten Pfade im SEO-Test abgleichen.
+Die zwölf Ratgeber in `lib/lukas-guides/` haben je eine deutsche, englische und spanische Fassung. Die statischen Routen und die Sitemap verwenden dieselbe Themenliste. Die drei Dateien `public/lukas/vergleich-*.txt` enthalten synthetische Aufgaben und Auswertungsbögen. Bei Änderungen alle drei Fassungen und die erwarteten Pfade im SEO-Test abgleichen. Die Beispiele für Rückrufe, E-Mail, n8n und den Vergleich von vier Assistenten verlinken feste GitHub-Versionen. Beim Aktualisieren die Anleitungen und die erwarteten Ergebnisse mit der neuen Version vergleichen.
 
 L.U.K.A.S. ist auf der ganzen Website vielseitig beschrieben: 14 Einsatzbereiche in `components/lukas/capabilities.tsx`, darunter Motion-Videos, Automatisierungen und Arbeiten an Websites. Ein neuer Bereich braucht Texte in drei Sprachen, eine Zeichnung in `capability-art.tsx` und eine Farbe in `capabilities.module.css`.
 

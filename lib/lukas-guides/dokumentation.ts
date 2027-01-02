@@ -4,7 +4,7 @@ const repo = 'https://github.com/issahareb/Lukas_autonom'
 
 export default {
   slug: 'dokumentation',
-  related: ['selbst-hosten', 'unternehmen', 'benchmarks'],
+  related: ['n8n', 'selbst-hosten', 'unternehmen', 'benchmarks'],
   sources: [
     { href: repo + '/blob/main/docs/README.md', label: 'GitHub · Docs' },
     { href: repo + '#try-a-checkout', label: 'GitHub · Quick start' },

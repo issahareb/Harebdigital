@@ -21,18 +21,21 @@ const ui = {
     by: 'Entwickelt von', demo: 'Demo ohne Anmeldung', pilot: 'Pilot besprechen',
     download: 'Vergleichsfall laden', reports: 'Alle Testergebnisse', company: 'Nordlicht Studio öffnen',
     table: 'Entscheidungshilfe', topics: 'Themen', access: 'TestFlight anfragen',
+    example: 'Beispiel auf GitHub',
   },
   en: {
     index: 'Explore Lukas', sources: 'Sources and examples', more: 'Further reading',
     by: 'Developed by', demo: 'Try the demo without signing in', pilot: 'Plan a pilot',
     download: 'Download the test case', reports: 'All test results', company: 'Open Nordlicht Studio',
     table: 'How to choose', topics: 'Topics', access: 'Request TestFlight access',
+    example: 'Open example on GitHub',
   },
   es: {
     index: 'Lukas en detalle', sources: 'Fuentes y ejemplos', more: 'Sigue leyendo',
     by: 'Desarrollado por', demo: 'Probar sin registrarse', pilot: 'Planificar una prueba',
     download: 'Descargar el caso de prueba', reports: 'Todos los resultados', company: 'Abrir Nordlicht Studio',
     table: 'Cómo elegir', topics: 'Temas', access: 'Solicitar acceso a TestFlight',
+    example: 'Ver ejemplo en GitHub',
   },
 }
 
@@ -101,6 +104,7 @@ export function GuidePage({ lang, guide }: { lang: HdLang; guide: Guide }) {
   const isComparison = slug === 'openclaw-alternative' || slug === 'hermes-agent-vergleich'
   const isTeam = slug === 'unternehmen'
   const isPhone = slug === 'iphone'
+  const hasExample = ['ki-telefonassistent-handwerk', 'email-freigabe', 'n8n', 'agentenvergleich'].includes(slug)
   const contact = localizedPath(lang, '/kontakt/')
   const related = guide.related.map(getGuide)
   const date = article && new Intl.DateTimeFormat(lang === 'de' ? 'de-DE' : 'en-GB', {
@@ -136,6 +140,7 @@ export function GuidePage({ lang, guide }: { lang: HdLang; guide: Guide }) {
               ) : (
                 <Link className="button button-dark" href={root + '#demo'}>{u.demo} <ArrowRight size={18} aria-hidden /></Link>
               )}
+              {hasExample && <a href={sources[0].href}>{u.example} <ArrowUpRight size={18} aria-hidden /></a>}
               {isComparison && <a download href={`/lukas/vergleich-${lang}.txt`}>{u.download} · TXT</a>}
               {isBench && <Link href={root + '#benchmarks'}>{u.reports}</Link>}
               {isTeam && <Link href={contact + '?leistung=lukas-pilot'}>{u.pilot}</Link>}

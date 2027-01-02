@@ -2,7 +2,7 @@ import type { Guide } from './types'
 
 export default {
   slug: 'openclaw-alternative',
-  related: ['unternehmen', 'selbst-hosten', 'hermes-agent-vergleich', 'benchmarks'],
+  related: ['agentenvergleich', 'unternehmen', 'selbst-hosten', 'hermes-agent-vergleich', 'benchmarks'],
   sources: [
     { href: 'https://docs.openclaw.ai/concepts/multi-agent', label: 'OpenClaw · Multi-agent routing' },
     { href: 'https://docs.openclaw.ai/tools/exec-approvals', label: 'OpenClaw · Exec approvals' },

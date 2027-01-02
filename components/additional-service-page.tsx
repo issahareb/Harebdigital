@@ -50,6 +50,7 @@ export function AdditionalServicePage({service:s}: {service:Service}) {
     {s.slug === 'ki-telefonie' && <>
       <MotionFeature lang="de" place="telefon" />
       <VoiceOffer lang="de" />
+      <Link className="text-link" href="/lukas/ki-telefonassistent-handwerk/" data-track-id="phone-lukas-callback">Wie Lukas einen geänderten Rückruf im Handwerk plant <InlineArrow size={16} aria-hidden /></Link>
       <Link className="service-lukas" href="/lukas/" data-track-id="phone-lukas"><Robot face="happy" gaze={false} /><span><b>L.U.K.A.S. als KI-Agent für dein Team</b>Anrufe annehmen, Mails vorbereiten und Angebote vergleichen</span><InlineArrow size={26} aria-hidden /></Link>
     </>}
     <section className="service-buying-questions" aria-label="Fragen zur Zusammenarbeit"><h2>Vor dem Projektstart</h2>{SERVICE_QUESTIONS[s.slug]?.map(item => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>
