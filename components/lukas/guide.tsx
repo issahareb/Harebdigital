@@ -1,0 +1,182 @@
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { ArrowDownToLine, ArrowLeft, ArrowUpRight, ArrowRight } from 'lucide-react'
+import type { HdLang } from '@/lib/hd-texte'
+import { localizedPath } from '@/lib/locale'
+import { DOMAIN } from '@/lib/marke'
+import { pageMetadata } from '@/lib/seo'
+import { guides, guidePath } from '@/lib/lukas-guides'
+import type { Guide } from '@/lib/lukas-guides/types'
+import { SiteHeader } from '../site-header'
+import { SiteFooter } from '../site-footer'
+import { PageTransition } from '../page-transition'
+import { developer, JsonLd, ORGANIZATION_ID, PERSON_ID, SOFTWARE_ID } from '../studio-schema'
+import s from './guide.module.css'
+
+const ui = {
+  de: {
+    index: 'Lukas im Detail', sources: 'Quellen und Beispiele', more: 'Weiterlesen',
+    by: 'Entwickelt von', demo: 'Demo ohne Anmeldung', pilot: 'Pilot besprechen',
+    download: 'Vergleichsfall laden', reports: 'Alle Testergebnisse', company: 'Nordlicht Studio öffnen',
+    table: 'Entscheidungshilfe', topics: 'Themen', access: 'TestFlight anfragen',
+  },
+  en: {
+    index: 'Explore Lukas', sources: 'Sources and examples', more: 'Further reading',
+    by: 'Developed by', demo: 'Try the demo without signing in', pilot: 'Plan a pilot',
+    download: 'Download the test case', reports: 'All test results', company: 'Open Nordlicht Studio',
+    table: 'How to choose', topics: 'Topics', access: 'Request TestFlight access',
+  },
+  es: {
+    index: 'Lukas en detalle', sources: 'Fuentes y ejemplos', more: 'Sigue leyendo',
+    by: 'Desarrollado por', demo: 'Probar sin registrarse', pilot: 'Planificar una prueba',
+    download: 'Descargar el caso de prueba', reports: 'Todos los resultados', company: 'Abrir Nordlicht Studio',
+    table: 'Cómo elegir', topics: 'Temas', access: 'Solicitar acceso a TestFlight',
+  },
+}
+
+export function getGuide(topic: string) {
+  const match = guides.find(({ slug }) => slug === topic)
+  if (!match) notFound()
+  return match
+}
+
+export function guideMetadata(lang: HdLang, guide: Guide) {
+  const author = developer(lang)
+  const { title, description } = guide.content[lang]
+  return {
+    ...pageMetadata(lang, guidePath(guide.slug), title, description),
+    authors: [{ name: author.name, url: author.url }],
+    creator: author.name,
+    publisher: 'Hareb Digital',
+  }
+}
+
+function GuideLinks({ lang, entries }: { lang: HdLang; entries: Guide[] }) {
+  return <ul className={s.directory}>
+    {entries.map(({ slug, content }) => (
+      <li key={slug}>
+        <Link prefetch={false} href={localizedPath(lang, guidePath(slug))}>
+          {content[lang].label}
+          <ArrowRight size={20} aria-hidden />
+        </Link>
+      </li>
+    ))}
+  </ul>
+}
+
+export function GuideIndex({ lang }: { lang: HdLang }) {
+  return (
+    <nav className={`wrap ${s.hub}`} id="themen" aria-labelledby="topics-heading">
+      <h2 id="topics-heading">{ui[lang].index}</h2>
+      <GuideLinks lang={lang} entries={guides} />
+    </nav>
+  )
+}
+
+const commands = /(npm ci --no-audit --no-fund|npx playwright install chromium|npm run demo:approval|bash install\.sh|docker compose version|LUKAS_BROWSER_BILDER=aus|127\.0\.0\.1:8080|install\.sh)/
+function paragraph(text: string) {
+  return text.split(commands).map((part, i) => i % 2 ? <code key={i}>{part}</code> : part)
+}
+
+export function GuidePage({ lang, guide }: { lang: HdLang; guide: Guide }) {
+  const { slug, sources } = guide
+  const t = guide.content[lang]
+  const u = ui[lang]
+  const author = developer(lang)
+  const root = localizedPath(lang, '/lukas/')
+  const url = DOMAIN + localizedPath(lang, guidePath(slug))
+  const product = DOMAIN + root
+  const isBench = slug === 'benchmarks'
+  const isComparison = slug === 'openclaw-alternative' || slug === 'hermes-agent-vergleich'
+  const isTeam = slug === 'unternehmen'
+  const isPhone = slug === 'iphone'
+  const contact = localizedPath(lang, '/kontakt/')
+  const related = guide.related.map(getGuide)
+  return <>
+    <SiteHeader lang={lang} />
+    <PageTransition>
+      <main id="main" className={s.article} data-lukas>
+        <header className={s.mast} data-lime-hero>
+          <div className="wrap">
+            <div className={s.crumb}>
+              <Link href={root}><ArrowLeft size={17} aria-hidden /> L.U.K.A.S.</Link>
+              <Link href={root + '#themen'}>{u.topics}</Link>
+            </div>
+            <h1>{t.h1}</h1>
+            <p className={s.intro}>{t.intro}</p>
+            <p className={s.credit}>L.U.K.A.S. · {u.by} <a rel="author" href={author.url}>{author.name}</a> · <Link href={localizedPath(lang)}>Hareb Digital</Link></p>
+            <div className={s.actions}>
+              {isBench ? (
+                <a className="button button-dark" download href={`/lukas/vergleich-${lang}.txt`}>{u.download} · TXT <ArrowDownToLine size={18} aria-hidden /></a>
+              ) : isTeam ? (
+                <a className="button button-dark" href={sources[0].href}>{u.company} <ArrowUpRight size={18} aria-hidden /></a>
+              ) : (
+                <Link className="button button-dark" href={root + '#demo'}>{u.demo} <ArrowRight size={18} aria-hidden /></Link>
+              )}
+              {isComparison && <a download href={`/lukas/vergleich-${lang}.txt`}>{u.download} · TXT</a>}
+              {isBench && <Link href={root + '#benchmarks'}>{u.reports}</Link>}
+              {isTeam && <Link href={contact + '?leistung=lukas-pilot'}>{u.pilot}</Link>}
+              {isPhone && <Link href={contact}>{u.access}</Link>}
+            </div>
+          </div>
+        </header>
+        <div className={`wrap ${s.body}`}>
+          {t.table && <div className={s.comparison}>
+            <table role="table">
+              <caption>{u.table}</caption>
+              <thead role="rowgroup"><tr role="row">{t.table.columns.map(col => <th key={col} role="columnheader" scope="col">{col}</th>)}</tr></thead>
+              <tbody role="rowgroup">{t.table.rows.map(([heading, ...cells]) => (
+                <tr key={heading} role="row">
+                  <th role="rowheader" scope="row">{heading}</th>
+                  {cells.map((cell, index) => <td role="cell" key={index}>
+                    <span className={s.cellLabel} aria-hidden>{t.table?.columns[index + 1]}</span>
+                    {cell}
+                  </td>)}
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>}
+          {t.sections.map(({ heading, text }) => (
+            <section key={heading} className={s.row}>
+              <h2>{heading}</h2>
+              <p>{paragraph(text)}</p>
+            </section>
+          ))}
+          <section className={s.row}>
+            <h2>{u.sources}</h2>
+            <ul className={s.refs}>
+              {sources.map(({ label, href }) => <li key={href}>
+                <a href={href}>{label} <ArrowUpRight size={17} aria-hidden /></a>
+              </li>)}
+            </ul>
+          </section>
+          <nav aria-labelledby="related-guides" className={s.hub}>
+            <h2 id="related-guides">{u.more}</h2>
+            <GuideLinks lang={lang} entries={related} />
+          </nav>
+        </div>
+      </main>
+      <SiteFooter lang={lang} compact />
+    </PageTransition>
+    <JsonLd data={{
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebPage', '@id': url + '#webpage', url, name: t.title, headline: t.h1,
+          description: t.description, inLanguage: lang, about: { '@id': SOFTWARE_ID },
+          author: { '@id': PERSON_ID }, publisher: { '@id': ORGANIZATION_ID },
+          isPartOf: { '@id': product + '#webpage', '@type': 'WebPage', name: 'L.U.K.A.S.', url: product },
+          citation: sources.map(source => source.href),
+          relatedLink: related.map(item => DOMAIN + localizedPath(lang, guidePath(item.slug))),
+        },
+        {
+          '@type': 'SoftwareApplication', '@id': SOFTWARE_ID, name: 'L.U.K.A.S.', alternateName: 'Lukas',
+          url: product, creator: { '@id': PERSON_ID }, publisher: { '@id': ORGANIZATION_ID },
+          applicationCategory: 'BusinessApplication',
+        },
+        author,
+        { '@type': 'Organization', '@id': ORGANIZATION_ID, name: 'Hareb Digital', url: DOMAIN + '/', founder: { '@id': PERSON_ID } },
+      ],
+    }} />
+  </>
+}

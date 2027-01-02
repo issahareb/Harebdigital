@@ -2,7 +2,12 @@
 import assert from 'node:assert/strict'
 const base = process.env.SEO_BASE_URL || 'http://localhost:3000'
 const origin = 'https://hareb.digital'
+const guidePaths = [
+  'autonomer-ki-assistent', 'unternehmen', 'selbst-hosten', 'iphone',
+  'openclaw-alternative', 'hermes-agent-vergleich', 'benchmarks', 'dokumentation',
+].map(slug => `/lukas/${slug}/`)
 const paths = [
+  ...guidePaths,
   '/',
   '/kontakt/',
   '/lukas/',
@@ -96,6 +101,17 @@ for (const lang of languages) {
       if (href?.startsWith('/') && !href.startsWith('//'))
         internal.add(href.split('#')[0].split('?')[0] || '/')
     }
+    if (guidePaths.includes(path)) {
+      const graph = schemas.flatMap(s => s['@graph'] || [s])
+      const web = graph.find(s => s['@id'] === origin + route + '#webpage')
+      assert.equal(web?.about?.['@id'], origin + '/lukas/#software', route)
+      assert.equal(web.inLanguage, lang, route)
+      assert.equal(web.author['@id'], 'https://issahareb.me/#issa-hareb', route)
+      assert.equal(web.publisher['@id'], 'https://issahareb.me/#hareb-digital', route)
+      assert(web.citation.length >= 2 && web.citation.every(url => html.includes(url.replaceAll('&', '&amp;'))), route)
+      for (const code of languages) assert(html.includes('href="' + at(code, path) + '"'), route)
+      if (path === '/lukas/benchmarks/') assert(html.includes(`href="/lukas/vergleich-${lang}.txt"`), route)
+    }
     if (path === '/' || path === '/lukas/') {
       const product = at(lang, '/lukas/')
       const anchors = (fragment) => [...fragment.matchAll(/<a\b[^>]*>/g)].map(([tag]) => decode(attr(tag, 'href')))
@@ -105,6 +121,7 @@ for (const lang of languages) {
         assert(nav && anchors(nav[1]).includes(product), `${route}: ${name} links to ${product}`)
       }
       if (path === '/lukas/') {
+        for (const guide of guidePaths) assert(anchors(html).includes(at(lang, guide)), route + guide)
         const graph = schemas.flatMap((s) => s['@graph'] || [s])
         assert(graph.some((s) => [s['@type']].flat().includes('SoftwareApplication')), `${route}: product schema`)
         const switchers = navs.filter(([markup]) => attr(markup, 'class')?.includes('language-nav'))
@@ -206,7 +223,7 @@ for (const path of ['/impressum/', '/datenschutz/', ...appPages]) {
   const html = await (await fetch(`${base}${path}`)).text()
   assert(/name="robots" content="noindex, follow"/.test(html), `${path}: noindex`)
 }
-for (const path of ['/fr/', '/en/leistungen/does-not-exist/'])
+for (const path of ['/fr/', '/en/leistungen/does-not-exist/', '/lukas/does-not-exist/', '/en/lukas/does-not-exist/'])
   assert.equal((await fetch(`${base}${path}`)).status, 404, `${path}: true 404`)
 const asset = await fetch(`${base}/studio/h-monolith-v1-1920.webp`)
 assert.equal(asset.status, 200)
