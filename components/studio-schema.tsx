@@ -9,6 +9,7 @@ import { ONE_PAGER_PRICE, HOSTING_MONTHLY_PRICE } from '@/lib/pricing'
 // Preserve the entity IDs already used by the portfolio and Taxi B&B.
 export const ORGANIZATION_ID = `${PORTFOLIO}/#hareb-digital`
 export const PERSON_ID = `${PORTFOLIO}/#issa-hareb`
+export const SOFTWARE_ID = `${DOMAIN}/lukas/#software`
 /* Themen, für die das Studio und Issa Hareb als Quelle gelten sollen.
    Hilft Such- und Antwortsystemen, die Entität einzuordnen. */
 const KNOWS_ABOUT = ['Designstudio', 'Webdesign', 'Webentwicklung', 'L.U.K.A.S.', 'KI-Assistenten', 'Softwareentwicklung', 'Suchmaschinenoptimierung', 'Answer Engine Optimization', 'Generative Engine Optimization', 'Strukturierte Daten', 'Webanwendungen', 'Prozessautomatisierung', 'KI-Telefonassistenz', 'Motion Design']
@@ -87,6 +88,14 @@ export function StudioSchema({ lang }: { lang: HdLang }) {
             inLanguage: lang,
             isPartOf: { '@id': `${DOMAIN}/#website` },
             about: { '@id': ORGANIZATION_ID },
+            mentions: {
+              '@type': 'SoftwareApplication',
+              '@id': SOFTWARE_ID,
+              name: 'L.U.K.A.S.',
+              url: DOMAIN + localizedPath(lang, '/lukas/'),
+              creator: { '@id': PERSON_ID },
+              publisher: { '@id': ORGANIZATION_ID },
+            },
             author: { '@id': PERSON_ID },
             mainEntity: { '@id': `${url}#services` },
           },

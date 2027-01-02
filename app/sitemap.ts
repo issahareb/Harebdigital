@@ -1,3 +1,4 @@
+import { guidePath, guides } from '@/lib/lukas-guides'
 import type { MetadataRoute } from 'next'
 import { HD_SPRACHEN, HD_TEXTE } from '@/lib/hd-texte'
 import { DOMAIN } from '@/lib/marke'
@@ -8,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/',
     ...HD_TEXTE.de.leistungen.punkte.map((l) => `/leistungen/${l.slug}/`),
     '/lukas/',
+    ...guides.map(({ slug }) => guidePath(slug)),
     '/kontakt/',
     '/zusammenarbeit/',
   ]

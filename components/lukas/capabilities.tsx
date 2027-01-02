@@ -266,6 +266,11 @@ const copy: Record<HdLang, Copy> = {
   },
 }
 
+// Keep structured product features in sync with the visible card summaries.
+export function capabilitySummaries(lang: HdLang) {
+  return capabilities.map(id => copy[lang].rows[id][1])
+}
+
 export function Capabilities({ lang }: { lang: HdLang }) {
   const t = copy[lang]
   return (

@@ -1,6 +1,7 @@
+import { guidePath } from '@/lib/lukas-guides'
 import { DOMAIN } from '@/lib/marke'
 import { localizedPath } from '@/lib/locale'
-import { developer, JsonLd } from '../studio-schema'
+import { developer, JsonLd, SOFTWARE_ID } from '../studio-schema'
 import { ArrowUpRight, Clock3, Plus } from 'lucide-react'
 import s from './benchmarks.module.css'
 
@@ -129,7 +130,7 @@ const evidence = {
   de: {
     headline: 'Wie schneidet L.U.K.A.S. ab?',
     intro:
-      'L.U.K.A.S. erreicht im eigenen Programmiertest ähnliche Lösungsquoten wie Hermes und OpenClaw. Die beiden führen den veröffentlichten Vergleich für dieses Modell an.',
+      'Bei einem Versuch pro Aufgabe löste L.U.K.A.S. in der Erstwertung 270 von 350 Aufgaben. Der hier gezeigte adaptive Lauf enthält Wiederholungen und folgt anderen Regeln.',
     own: 'Eigener adaptiver Lauf',
     solved: 'Aufgaben gelöst',
     start: '278 im ersten Durchgang, 289 nach 16 Wiederholungen wegen einer Unterbrechung.',
@@ -160,7 +161,7 @@ const evidence = {
   en: {
     headline: 'How does L.U.K.A.S. compare?',
     intro:
-      'In a self-reported coding run, L.U.K.A.S. performed in the same range as Hermes and OpenClaw, the two leaders for this model.',
+      'With one attempt per task, L.U.K.A.S. solved 270 of 350 on first grading. The adaptive run shown below includes retries and uses a different protocol.',
     own: 'In-house adaptive run',
     solved: 'tasks solved',
     start: '278 on the first pass, 289 after 16 retries following an interruption.',
@@ -245,6 +246,10 @@ function Comparison({ lang, author }: { lang: keyof typeof evidence; author: { n
         </div>
         <div className={s.context}>
           <p>{t.intro}</p>
+          {lang !== 'es' && <a className={s.directory} href={localizedPath(lang, guidePath('benchmarks'))}>
+            {lang === 'de' ? 'Warum 270, 277 und 289 Lösungen?' : 'Why 270, 277 and 289 passes?'}
+            <ArrowUpRight size={16} aria-hidden />
+          </a>}
           <p className={s.credit}>
             {copy[lang].credit}{' '}
             <a href={author.url} rel="author">{author.name}</a>
@@ -359,7 +364,7 @@ export function Benchmarks({ lang }: { lang: 'de' | 'en' | 'es' }) {
     name: evidence[lang].headline,
     inLanguage: lang,
     author,
-    about: { '@type': 'SoftwareApplication', '@id': 'https://hareb.digital/lukas/#software', name: 'L.U.K.A.S.' },
+    about: { '@type': 'SoftwareApplication', '@id': SOFTWARE_ID, name: 'L.U.K.A.S.' },
     citation: [...reports, ...tests.map(test => reportUrl(lang, test))],
   }
 

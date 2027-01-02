@@ -125,7 +125,16 @@ export function PlayHero({ lang, copy: t }: { lang: HdLang; copy: HeroCopy }) {
           <h1 id="hero-title">
             {t.headline.map((line, row) => <span key={line} className={s.line}>{line.split(' ').map((w, i) => <Fragment key={w}>{i > 0 && ' '}<span className={s.word}><span style={{ '--w': word++ } as CSSProperties}>{w}</span></span></Fragment>)}{row === 0 && ' '}</span>)}
           </h1>
-          <p className={s.intro}>{t.intro}</p>
+          <p className={s.intro}>
+            {t.intro.split('L.U.K.A.S.').map((part, i) => (
+              <Fragment key={i}>
+                {i > 0 && (
+                  <Link href={localizedPath(lang, '/lukas/')} className="underline underline-offset-4" data-track-id="hero-lukas-product">L.U.K.A.S.</Link>
+                )}
+                {part}
+              </Fragment>
+            ))}
+          </p>
           <div className={s.actions}>
             <a className={s.primary} href="#demo" data-track-id="hero-lukas-demo">{c.demo}<ArrowDown size={20} aria-hidden /></a>
             <Link className={s.secondary} href={localizedPath(lang, '/kontakt/')} prefetch={false} data-track-id="hero-project">{t.project}<ArrowUpRight size={18} aria-hidden /></Link>

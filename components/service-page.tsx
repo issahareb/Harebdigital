@@ -111,7 +111,11 @@ export function ServicePage({ lang, slug }: { lang: HdLang; slug: string }) {
       {i === 3 && <AiDiscovery lang={lang} />}
       {slug === 'automatisierung' && (
         <Link className="text-link" href={localizedPath(lang, '/lukas/')} data-track-id="automation-lukas">
-          {{de: 'Aufgaben an L.U.K.A.S. abgeben', en: 'Delegate tasks to L.U.K.A.S.', es: 'Delegar tareas en L.U.K.A.S.'}[lang]}
+          {{
+            de: 'L.U.K.A.S. als KI-Agent für deine Abläufe',
+            en: 'See how the L.U.K.A.S. AI agent handles workflows',
+            es: 'Conoce a L.U.K.A.S., el agente de IA que automatiza tareas',
+          }[lang]}
         </Link>
       )}
       {lang === 'de' && <LocalServices currentPath={`/leistungen/${slug}/`} />}

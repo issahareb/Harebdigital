@@ -68,7 +68,7 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
     kicker: 'Designstudio für Web, Software und KI in Essen',
     headline: ['Ich baue.', 'L.U.K.A.S. arbeitet.'],
     intro:
-      'Ich gestalte und programmiere Websites, Software und Videos für Betriebe. L.U.K.A.S., mein KI-Agent, nimmt dir Routinearbeit ab. Du bestimmst, was er ohne Rückfrage darf.',
+      'Ich bin Issa Hareb, Gründer von Hareb Digital. Ich entwickle Websites, Software und den KI-Agenten L.U.K.A.S. Er nimmt Anrufe an, recherchiert und erstellt Videos.',
     scroll: 'Projekte ansehen',
     motionOff: 'Animation ausschalten',
     motionOn: 'Animation einschalten',
@@ -171,7 +171,7 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
     kicker: 'Design studio for web, software and AI in Essen',
     headline: ['I build.', 'L.U.K.A.S. works.'],
     intro:
-      'Hareb Digital builds websites, software and videos for businesses. L.U.K.A.S., my AI agent, takes routine work off your hands. You decide what he may do without asking.',
+      'I’m Issa Hareb, founder of Hareb Digital. I build websites, software and an AI agent called L.U.K.A.S. He answers calls, researches leads and makes videos.',
     scroll: 'View projects',
     motionOff: 'Turn animation off',
     motionOn: 'Turn animation on',
@@ -273,7 +273,7 @@ export const STUDIO_COPY: Record<HdLang, StudioCopy> = {
     kicker: 'Estudio de diseño web, software e IA en Essen',
     headline: ['Yo construyo.', 'L.U.K.A.S. trabaja.'],
     intro:
-      'Hareb Digital crea webs, software y vídeos para empresas. L.U.K.A.S., mi agente de IA, se ocupa de la rutina. Tú decides qué puede hacer sin preguntar.',
+      'Soy Issa Hareb, fundador de Hareb Digital. Desarrollo webs, software y un agente de IA llamado L.U.K.A.S. Atiende llamadas, investiga y crea vídeos.',
     scroll: 'Ver proyectos',
     motionOff: 'Desactivar animación',
     motionOn: 'Activar animación',

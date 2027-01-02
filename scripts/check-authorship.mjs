@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 
 const personId = 'https://issahareb.me/#issa-hareb'
 const organizationId = 'https://issahareb.me/#hareb-digital'
+const softwareId = 'https://hareb.digital/lukas/#software'
 const profiles = ['https://github.com/issahareb', 'https://www.linkedin.com/in/issa-hareb-10a61642b']
 
 function read(path) {
@@ -32,13 +33,50 @@ for (const lang of ['de', 'en', 'es']) {
   const page = read((prefix ? lang + '/' : '') + 'lukas')
   const benchmarkUrl = 'https://hareb.digital' + prefix + '/lukas/#benchmarks'
   checkPerson(home.nodes.find(node => node['@id'] === personId), url)
-  checkPerson(page.nodes.find(node => node['@type'] === 'SoftwareApplication').author, url)
+  const productUrl = 'https://hareb.digital' + prefix + '/lukas/'
+  const app = page.nodes.find(node => node['@id'] === softwareId)
+  checkPerson(app.author, url)
+  assert.equal(app['@type'], 'SoftwareApplication')
+  assert.equal(app.alternateName, 'Lukas')
+  assert.equal(app.url, productUrl)
+  assert.equal(app.creator['@id'], personId)
+  assert.equal(app.publisher['@id'], organizationId)
+  assert.equal(page.nodes.find(node => node['@id'] === organizationId).founder['@id'], personId)
+  const web = page.nodes.find(node => node['@id'] === productUrl + '#webpage')
+  assert.equal(web.inLanguage, lang)
+  assert.equal(web.mainEntity['@id'], softwareId)
+  assert.equal(home.nodes.find(node => node['@type'] === 'WebPage').mentions['@id'], softwareId)
+  const code = page.nodes.find(node => node['@type'] === 'SoftwareSourceCode')
+  assert.equal(code.targetProduct['@id'], softwareId)
+  assert(page.links.includes(code.codeRepository))
+  const intro = page.html.match(/<section\b[^>]*aria-labelledby="product-name"[^>]*>(.*?)<\/section>/s)?.[1]
+  assert(intro?.includes('Issa Hareb') && intro.includes('Hareb Digital') && intro.includes(url))
+  const title = intro.match(/<h1\b[^>]*>(.*?)<\/h1>/s)?.[1].replace(/<[^>]+>/g, '')
+  assert(title?.includes('L.U.K.A.S.') && title.includes({ de: 'KI-Agent', en: 'AI agent', es: 'Agente de IA' }[lang]))
+  const features = [...page.html.matchAll(/<span class="disclosure-summary">([^<]+)<\/span>/g)]
+    .map(match => match[1].replaceAll('&amp;', '&').replaceAll('&#x27;', "'").replaceAll('&quot;', '"'))
+  assert.equal(new Set(app.featureList).size, 14)
+  assert.deepEqual(app.featureList, features)
+  const videos = page.nodes.filter(node => node['@type'] === 'VideoObject')
+  assert(videos.length > 0)
+  for (const video of videos) assert.equal(video.about['@id'], softwareId)
+  const guide = page.html.match(/<section\b[^>]*id="fragen"[^>]*>(.*?)<\/section>/s)?.[1]
+  assert(guide?.includes('href="' + prefix + '/leistungen/automatisierung/"'))
+  if (!prefix) assert(guide.includes('href="/leistungen/ki-telefonie/"'))
+  const service = read((prefix ? lang + '/' : '') + 'leistungen/automatisierung')
+  assert(service.html.match(/<a\b[^>]*data-track-id="automation-lukas"[^>]*>/)?.[0].includes('href="' + prefix + '/lukas/"'))
+  if (!prefix) {
+    const phone = read('leistungen/ki-telefonie')
+    assert(phone.html.match(/<a\b[^>]*data-track-id="phone-lukas"[^>]*>/)?.[0].includes('href="/lukas/"'))
+  }
+  assert(home.html.match(/<a\b[^>]*data-track-id="hero-lukas-product"[^>]*>/)?.[0].includes('href="' + prefix + '/lukas/"'))
   for (const link of [url, ...profiles]) assert(home.links.includes(link), link)
   assert(page.links.includes(url))
   const summary = page.nodes.find(node => node['@id'] === benchmarkUrl)
   assert.equal(summary?.author['@id'], personId)
   assert.equal(summary.inLanguage, lang)
-  assert.equal(summary.about['@id'], 'https://hareb.digital/lukas/#software')
+  assert.equal(summary.about['@id'], softwareId)
+  assert.equal(app.subjectOf['@id'], benchmarkUrl)
   assert.equal(new Set(summary.citation).size, 8)
   for (const source of summary.citation) assert(page.links.includes(source), source)
   assert(page.html.includes(note), lang)
